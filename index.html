@@ -674,11 +674,54 @@ body.noscroll{overflow:hidden}
 .sgcard .pd{font-size:13.5px;color:var(--ink-2)}
 .sgbtns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
 @media (max-width:760px){.sgcols{grid-template-columns:1fr}}
+/* Loading screen */
+#sbLoad{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 80% at 50% 35%,#1C2430 0%,var(--bg) 70%);color:var(--ink);text-align:center;transition:opacity .5s ease,visibility .5s}
+#sbLoad.done{opacity:0;visibility:hidden}
+#sbLoad .lw{width:min(340px,100%);display:flex;flex-direction:column;align-items:center;gap:14px}
+#sbLoad svg{width:128px;height:128px;overflow:visible}
+#sbLoad .br{fill:none;stroke:var(--lime);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;opacity:.85;animation:lgrow 2.8s ease-in-out infinite}
+#sbLoad .nd{fill:var(--lime);transform-box:fill-box;transform-origin:center;transform:scale(0);animation:lpop 2.8s ease-in-out infinite}
+#sbLoad .rt{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;opacity:.45}
+@keyframes lgrow{0%{stroke-dashoffset:60}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes lpop{0%,30%{transform:scale(0)}45%,80%{transform:scale(1)}100%{transform:scale(1);opacity:0}}
+#sbLoad .lt{font-size:28px;font-weight:800;letter-spacing:-.03em;margin:4px 0 0}
+#sbLoad .lt i{font-style:normal;font-family:inherit;font-weight:800;color:var(--lime)}
+#sbLoad .ls{font-size:14px;color:var(--ink-2);margin:0;max-width:30ch}
+#sbLoad .lbar{width:100%;height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin-top:8px}
+#sbLoad .lfill{height:100%;width:0;border-radius:inherit;background:var(--lime);transition:width .35s ease}
+#sbLoad .lmeta{display:flex;justify-content:space-between;width:100%;font-size:12.5px;color:var(--muted)}
+#sbLoad .lerr{display:none;font-size:13.5px;color:#F38C75;margin:0}
+#sbLoad .lbtn{display:none;background:var(--lime);color:var(--lime-ink);border:0;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
+#sbLoad.err .lerr,#sbLoad.err .lbtn{display:block}
+#sbLoad.err .lbar,#sbLoad.err .lmeta{display:none}
+@media (prefers-reduced-motion:reduce){#sbLoad .br{animation:none;stroke-dashoffset:0}#sbLoad .nd{animation:none;transform:scale(1)}#sbLoad .lfill{transition:none}}
 </style>
 <!-- GoatCounter: privacy-friendly visitor analytics -->
 <script data-goatcounter="https://jejaksamawi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
-<body><div id="sbLoad" style="position:fixed;inset:0;display:grid;place-items:center;background:var(--bg,#fff);z-index:9999;font:16px/1.5 system-ui,sans-serif;padding:24px;text-align:center"><p>Memuatkan Jejak Samawi…</p></div>
+<body><div id="sbLoad" role="status" aria-live="polite"><div class="lw">
+  <svg viewBox="0 0 120 120" aria-hidden="true">
+    <path class="rt" d="M60 104 C52 110 44 112 36 112 M60 104 C68 110 76 112 84 112"/>
+    <path class="br" d="M60 104 V62"/>
+    <path class="br" style="animation-delay:.25s" d="M60 70 C48 62 38 54 30 42"/>
+    <path class="br" style="animation-delay:.25s" d="M60 70 C72 62 82 54 90 42"/>
+    <path class="br" style="animation-delay:.5s" d="M60 62 V24"/>
+    <path class="br" style="animation-delay:.6s" d="M30 42 C26 34 22 28 16 24"/>
+    <path class="br" style="animation-delay:.6s" d="M90 42 C94 34 98 28 104 24"/>
+    <circle class="nd" cx="60" cy="104" r="5"/>
+    <circle class="nd" style="animation-delay:.3s" cx="30" cy="42" r="4.5"/>
+    <circle class="nd" style="animation-delay:.3s" cx="90" cy="42" r="4.5"/>
+    <circle class="nd" style="animation-delay:.55s" cx="60" cy="24" r="4.5"/>
+    <circle class="nd" style="animation-delay:.7s" cx="16" cy="24" r="4"/>
+    <circle class="nd" style="animation-delay:.7s" cx="104" cy="24" r="4"/>
+  </svg>
+  <h1 class="lt">Jejak <i>Samawi</i></h1>
+  <p class="ls">Salasilah tradisi samawi, dari Adam hingga hari ini</p>
+  <div class="lbar"><div class="lfill" id="lFill"></div></div>
+  <div class="lmeta"><span id="lStep">Menyambung ke pangkalan data…</span><span id="lPct">0%</span></div>
+  <p class="lerr" id="lErr"></p>
+  <button class="lbtn" type="button" onclick="location.reload()">Cuba lagi</button>
+</div></div>
 <nav class="topnav"><div class="in">
   <span class="brand">Jejak <i>Samawi</i></span>
   <div class="ntabs" role="tablist">
@@ -2836,18 +2879,44 @@ const SB_URL = 'https://gukykienfnnuimflrzha.supabase.co';
 const SB_KEY = 'sb_publishable_h41g-8AFkr7OYcFJYoNgtw_6bmYIlPQ';
 const PAGE = 1000;
 
+async function sbPage(table, order, from, withCount) {
+  const url = `${SB_URL}/rest/v1/${table}?select=*&order=${order}&limit=${PAGE}&offset=${from}`;
+  const headers = { apikey: SB_KEY };
+  if (withCount) headers.Prefer = 'count=exact';
+  const res = await fetch(url, { headers });
+  if (!res.ok) throw new Error(`${table}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
+  const total = withCount ? +((res.headers.get('content-range') || '').split('/')[1]) || null : null;
+  return { rows: await res.json(), total };
+}
+
+// First page asks for the row total; remaining pages are fetched in parallel.
 async function sbAll(table, order, onPage) {
-  const rows = [];
-  for (let from = 0; ; from += PAGE) {
-    const url = `${SB_URL}/rest/v1/${table}?select=*&order=${order}&limit=${PAGE}&offset=${from}`;
-    const res = await fetch(url, { headers: { apikey: SB_KEY } });
-    if (!res.ok) throw new Error(`${table}: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
-    const chunk = await res.json();
-    rows.push(...chunk);
-    if (onPage) onPage(table, rows.length);
-    if (chunk.length < PAGE) break;
+  const first = await sbPage(table, order, 0, true);
+  let loaded = first.rows.length;
+  if (first.rows.length < PAGE) { if (onPage) onPage(table, loaded, loaded); return first.rows; }
+  if (!first.total) {
+    // Row total not readable (header hidden): fall back to sequential paging.
+    const rows = first.rows.slice();
+    for (let from = PAGE; ; from += PAGE) {
+      if (onPage) onPage(table, rows.length, rows.length + PAGE);
+      const p = await sbPage(table, order, from, false);
+      rows.push(...p.rows);
+      if (p.rows.length < PAGE) break;
+    }
+    if (onPage) onPage(table, rows.length, rows.length);
+    return rows;
   }
-  return rows;
+  const total = first.total;
+  if (onPage) onPage(table, loaded, total);
+  const offsets = [];
+  for (let from = PAGE; from < total; from += PAGE) offsets.push(from);
+  const pages = await Promise.all(offsets.map(async from => {
+    const p = await sbPage(table, order, from, false);
+    loaded += p.rows.length;
+    if (onPage) onPage(table, loaded, total);
+    return p.rows;
+  }));
+  return first.rows.concat(...pages);
 }
 
 // Rebuild the exact globals the app expects from database rows.
@@ -2909,25 +2978,41 @@ function rebuildData(t) {
 if (typeof module !== 'undefined') module.exports = { rebuildData };
 
 if (typeof document !== 'undefined') (async () => {
-  const msg = document.getElementById('sbLoad');
-  const say = s => { if (msg) msg.querySelector('p').textContent = s; };
+  const box = document.getElementById('sbLoad');
+  const $ = id => document.getElementById(id);
+  const LABEL = { nodes: 'Menyusun tokoh', relations: 'Menyambung salasilah', node_refs: 'Memadankan rujukan',
+                  refs: 'Memuatkan rujukan', sources: 'Memuatkan sumber', geo: 'Memuatkan peta' };
   try {
-    const counts = {};
-    const show = (tb, n) => { counts[tb] = n;
-      say('Memuatkan data… ' + Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(' · ')); };
+    const done = {}, total = {};
+    const show = (tb, n, t) => {
+      done[tb] = n; total[tb] = t;
+      const sumD = Object.values(done).reduce((a, b) => a + b, 0);
+      const sumT = Object.values(total).reduce((a, b) => a + b, 0) || 1;
+      const pct = Math.min(99, Math.round(sumD / sumT * 100));
+      $('lFill').style.width = pct + '%';
+      $('lPct').textContent = pct + '%';
+      const pending = Object.keys(total).find(k => done[k] < total[k]);
+      $('lStep').textContent = (LABEL[pending || tb] || 'Memuatkan data') + '…';
+    };
     const [geo, refs, nodes, node_refs, relations, sources] = await Promise.all([
       sbAll('geo', 'id.asc', show), sbAll('refs', 'id.asc', show),
       sbAll('nodes', 'ord.asc.nullslast,id.asc', show),
       sbAll('node_refs', 'node_id.asc,pos.asc', show), sbAll('relations', 'id.asc', show),
       sbAll('sources', 'id.asc', show).catch(() => [])
     ]);
+    $('lStep').textContent = 'Melukis pokok induk…';
+    $('lFill').style.width = '100%'; $('lPct').textContent = '100%';
+    await new Promise(r => requestAnimationFrame(() => setTimeout(r, 30)));
     window.D = rebuildData({ geo, refs, nodes, node_refs, relations, sources });
     const s = document.createElement('script');
     s.textContent = document.getElementById('app').textContent;
     document.body.appendChild(s);
-    if (msg) msg.remove();
+    box.classList.add('done');
+    setTimeout(() => box.remove(), 600);
   } catch (e) {
-    say('Gagal memuatkan data dari Supabase: ' + (e && e.message || e) + (location.protocol === 'file:' ? ' (dibuka sebagai fail tempatan)' : ''));
+    box.classList.add('err');
+    $('lErr').textContent = 'Maaf, data tidak dapat dimuatkan. Semak sambungan internet anda dan cuba lagi.'
+      + (location.protocol === 'file:' ? ' (Laman dibuka sebagai fail tempatan.)' : '');
     console.error(e);
   }
 })();
