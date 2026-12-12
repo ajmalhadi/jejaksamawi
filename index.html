@@ -1349,7 +1349,7 @@ const NLGS={
   lud:["Lydia (Encyclopedia of the Bible; Josephus)", null, "Encyclopedia of the Bible, “Lud, Ludim”; Josephus, Antiquitates I.6.4", "Nas tidak menyebut bahasa keturunan Lud."]
 };
 // Resolve nation and language for a card: nearest rule on the card itself or up its ancestry.
-function nlOf(id){ if(NLGS[id]){ const r=NLGS[id]; return {nat:r[0],lang:r[1],src:r[2],note:r[3]||'',from:id,own:true}; } let i=id, g=0; while(i&&by[i]&&g++<400){ const r=NLG[i]; if(r) return {nat:r[0],lang:r[1],src:r[2],note:r[3]||'',from:i,own:i===id}; const q=by[i]; i=q.parent||q.side||SPOUSE[i]; } return null; }
+function nlOf(id){ if(NLGS[id]){ const r=NLGS[id]; return {nat:r[0],lang:r[1],src:r[2],note:r[3]||'',from:id,own:true}; } let i=id, g=0; while(i&&by[i]&&g++<400){ const r=NLG[i]||(Array.isArray(by[i].nl)?by[i].nl:null); if(r) return {nat:r[0],lang:r[1],src:r[2],note:r[3]||'',from:i,own:i===id}; const q=by[i]; i=q.parent||q.side||SPOUSE[i]; } return null; }
 const asTag=(k,t)=>`<span class="ast ${k}">${t}</span>`;
 function asasHTML(p){
   const id=p.id, nl=nlOf(id);
