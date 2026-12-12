@@ -4,6 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jejak Samawi</title>
+<meta name="description" content="Pokok salasilah interaktif tradisi samawi, dari Adam hingga hari ini. Lebih 5,000 tokoh, setiap satu dengan rujukan.">
+<meta name="theme-color" content="#141A22">
+<link rel="canonical" href="https://jejaksamawi.my/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jejak Samawi">
+<meta property="og:locale" content="ms_MY">
+<meta property="og:url" content="https://jejaksamawi.my/">
+<meta property="og:title" content="Jejak Samawi: Pokok Salasilah Samawi">
+<meta property="og:description" content="Dari Adam hingga hari ini. Lebih 5,000 tokoh, setiap satu dengan rujukan.">
+<meta property="og:image" content="https://jejaksamawi.my/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jejak Samawi: pokok salasilah samawi, dari Adam hingga hari ini">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jejak Samawi: Pokok Salasilah Samawi">
+<meta name="twitter:description" content="Dari Adam hingga hari ini. Lebih 5,000 tokoh, setiap satu dengan rujukan.">
+<meta name="twitter:image" content="https://jejaksamawi.my/og-image.png">
 <meta name="claude:search" content="Peta salasilah interaktif tradisi samawi: pokok induk dari Adam dan Nuh hingga dinasti Islam, dengan kad bersumber bagi setiap tokoh. Tab Jadual Bangsa memaparkan Sungai Bangsa, jalur masa bangsa-bangsa dari zaman purba hingga kini dengan perubahan nama, bahasa dan hubungan antara bangsa. Ada peta dunia dan senarai rujukan. Seumpama pokok keluarga dan atlas sejarah bertema gelap. Tab Evolusi Bahasa memaparkan keluarga bahasa Afro-Asiatik, termasuk Semitik, Mesir, Berber, Kushitik dan Chadik, sebagai model neuron 3D bersumber.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap">
 <style>
@@ -2977,6 +2997,42 @@ function rebuildData(t) {
 
 if (typeof module !== 'undefined') module.exports = { rebuildData };
 
+// Local cache (IndexedDB): reuse data between visits; re-download only when
+// the database fingerprint (rpc/data_version) changes.
+const CACHE_DB = 'jejaksamawi', CACHE_STORE = 'cache', CACHE_KEY = 'tables-v1';
+function idb() {
+  return new Promise((ok, no) => {
+    const r = indexedDB.open(CACHE_DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(CACHE_STORE);
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  });
+}
+async function cacheGet() {
+  const db = await idb();
+  return new Promise((ok, no) => {
+    const q = db.transaction(CACHE_STORE).objectStore(CACHE_STORE).get(CACHE_KEY);
+    q.onsuccess = () => ok(q.result || null); q.onerror = () => no(q.error);
+  });
+}
+async function cachePut(val) {
+  const db = await idb();
+  return new Promise((ok, no) => {
+    const tx = db.transaction(CACHE_STORE, 'readwrite');
+    tx.objectStore(CACHE_STORE).put(val, CACHE_KEY);
+    tx.oncomplete = ok; tx.onerror = () => no(tx.error);
+  });
+}
+async function dataVersion() {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 5000);
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/rpc/data_version`, {
+      method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+      body: '{}', signal: ctl.signal });
+    if (!res.ok) throw new Error('data_version HTTP ' + res.status);
+    return await res.json();
+  } finally { clearTimeout(t); }
+}
+
 if (typeof document !== 'undefined') (async () => {
   const box = document.getElementById('sbLoad');
   const $ = id => document.getElementById(id);
@@ -2994,16 +3050,34 @@ if (typeof document !== 'undefined') (async () => {
       const pending = Object.keys(total).find(k => done[k] < total[k]);
       $('lStep').textContent = (LABEL[pending || tb] || 'Memuatkan data') + '…';
     };
-    const [geo, refs, nodes, node_refs, relations, sources] = await Promise.all([
-      sbAll('geo', 'id.asc', show), sbAll('refs', 'id.asc', show),
-      sbAll('nodes', 'ord.asc.nullslast,id.asc', show),
-      sbAll('node_refs', 'node_id.asc,pos.asc', show), sbAll('relations', 'id.asc', show),
-      sbAll('sources', 'id.asc', show).catch(() => [])
+    const [cached, version] = await Promise.all([
+      cacheGet().catch(() => null),
+      dataVersion().catch(() => null)
     ]);
+    let tables;
+    if (cached && (version === null || cached.version === version)) {
+      // Unchanged since last visit (or offline): use the saved copy.
+      tables = cached.tables;
+      $('lStep').textContent = 'Memuatkan dari simpanan…';
+    } else {
+      try {
+        const [geo, refs, nodes, node_refs, relations, sources] = await Promise.all([
+          sbAll('geo', 'id.asc', show), sbAll('refs', 'id.asc', show),
+          sbAll('nodes', 'ord.asc.nullslast,id.asc', show),
+          sbAll('node_refs', 'node_id.asc,pos.asc', show), sbAll('relations', 'id.asc', show),
+          sbAll('sources', 'id.asc', show).catch(() => [])
+        ]);
+        tables = { geo, refs, nodes, node_refs, relations, sources };
+        if (version !== null) cachePut({ version, tables, savedAt: Date.now() }).catch(() => {});
+      } catch (err) {
+        if (!cached) throw err;
+        tables = cached.tables; // network failed: fall back to the older saved copy
+      }
+    }
     $('lStep').textContent = 'Melukis pokok induk…';
     $('lFill').style.width = '100%'; $('lPct').textContent = '100%';
     await new Promise(r => requestAnimationFrame(() => setTimeout(r, 30)));
-    window.D = rebuildData({ geo, refs, nodes, node_refs, relations, sources });
+    window.D = rebuildData(tables);
     const s = document.createElement('script');
     s.textContent = document.getElementById('app').textContent;
     document.body.appendChild(s);
