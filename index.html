@@ -241,6 +241,14 @@ main.tabs{position:relative;display:block;padding-block:0 60px}
 .legend-tags{gap:6px 16px}
 .legend-tags .tag{font-size:12.5px;font-weight:600}
 @media (max-width:700px){.brand{display:none}}
+/* Refresh button: only in the installed app (no browser reload button there) */
+.nrefresh{display:none;margin-left:auto;flex:none;width:36px;height:36px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink-2);cursor:pointer}
+.nrefresh:hover{color:var(--lime);border-color:var(--lime)}
+.nrefresh.spin svg{animation:nspin .6s linear infinite}
+@keyframes nspin{to{transform:rotate(360deg)}}
+@media (display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui){.nrefresh{display:inline-flex}}
+html.app-mode .nrefresh{display:inline-flex}
+
 .refbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .refbar input{flex:1;min-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink);font:inherit;font-size:14px}
 .refbar input:focus{outline:none;border-color:var(--lime)}
@@ -740,6 +748,7 @@ body.noscroll{overflow:hidden}
   <button data-tab="peta" role="tab">Peta</button>
   <button data-tab="rujukan" role="tab">Rujukan</button>
  </div>
+  <button class="nrefresh" type="button" aria-label="Muat semula" title="Muat semula" onclick="this.classList.add('spin');setTimeout(()=>location.reload(),150)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5"/></svg></button>
 </div></nav>
 <main class="in tabs">
 
@@ -3030,6 +3039,7 @@ function rebuildData(t) {
 if (typeof module !== 'undefined') module.exports = { rebuildData };
 
 // Installable app + offline page (see sw.js).
+if (typeof navigator !== 'undefined' && navigator.standalone) document.documentElement.classList.add('app-mode');
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && location.protocol === 'https:') {
   addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
