@@ -1531,7 +1531,7 @@ function mtRender(focusId){
 function mtNodeHtml(n,lod){ const p=by[n.id], y=mgy(n.d), x=n.x;
   const cls=`tn s-${p.src}${mt.sel===p.id?' sel':''}${mt.MP&&mt.MP.has(p.id)?' mpart':''}${mt.BP&&mt.BP.has(p.id)?' bpart':''}`;
   if(lod) return `<g class="${cls} lod" data-id="${p.id}"><rect class="box" x="${x}" y="${y}" width="${TT.NW}" height="${TT.NH}" rx="16"/><title>${esc(p.n)}</title></g>`;
-  const ar=p.ar.split(' ')[0], short=ar.length<=4;
+  const ar=(p.ar||'').split(' ')[0], short=ar.length<=4;
   const sub=(p.prophet==='y'?'Nabi · ':p.prophet==='b'?'Nabi (Bible) · ':p.prophet==='bf'?'Nabiah (Bible) · ':'')+p.alt.split(' / ')[0];
   const tr=(s,k)=>s.length>k?s.slice(0,k-1)+'…':s;
   return `<g class="${cls}" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.n)}">
