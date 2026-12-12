@@ -283,6 +283,16 @@ html.app-mode .nrefresh{display:inline-flex}
 .rlist .vs{font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.6}
 .rnode,.rmore{background:none;border:0;padding:0 2px;margin:0 3px 0 0;font:inherit;font-size:12.5px;color:#9CC8FF;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(156,200,255,.35);text-underline-offset:2px}
 .rnode:hover{color:var(--ink)}
+.xsrch{position:relative;min-width:200px}
+.xsq{width:100%;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 13px;font:inherit;font-size:13px}
+.xsq:focus{outline:none;border-color:var(--lime)}
+.xsl{position:absolute;z-index:60;top:calc(100% + 4px);left:0;min-width:100%;width:max-content;max-width:min(380px,92vw);max-height:340px;overflow:auto;background:#141A22;border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.xsi{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:7px 10px;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.xsi small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px;white-space:normal}
+.xsi.on,.xsi:hover{background:rgba(220,235,148,.12)}
+.xsn{padding:8px 10px;color:var(--muted);font-size:12.5px}
+.sgsrch{max-width:380px;margin:0 0 12px}
+@media (max-width:640px){.ebctl .xsrch{flex:1 1 100%}.xsl{width:100%;max-width:none}}
 .rnode.rext{color:#DCEB94;text-decoration-color:rgba(220,235,148,.35)}
 .rchip.rsec{border-style:dashed}
 .rnode+.rnode::before{content:"·";color:var(--muted);margin-right:5px;display:inline-block;text-decoration:none}
@@ -2263,6 +2273,26 @@ document.getElementById('gdetail').addEventListener('click',e=>{ const b=e.targe
     const gr=P.filter(p=>dn(p.id)>=3||p.grp||p.src==='b').map(p=>[p.id,p.n.slice(0,40),regOf(p.id),(by[p.parent||p.side]||{}).id||'',(km[p.id]||[]).length,dn(p.id),p.src||'',(p.era||p.yr||'').slice(0,30)]);
     await ph.db.collection('findings').doc('audit_groups').set({rows:JSON.stringify(gr),n:gr.length,t:Date.now()}); }
 })();
+// ---------- Search box with a suggestion list (Jadual Bangsa, Evolusi Bahasa) ----------
+// items(): [{id, n (name), sub (second line), txt (extra searchable text)}]; pick(id) opens the card.
+function xSearch(host,ph,items,pick){
+  host.innerHTML=`<input type="search" class="xsq" placeholder="${esc(ph)}" aria-label="${esc(ph)}" autocomplete="off" spellcheck="false"><div class="xsl" role="listbox" hidden></div>`;
+  const inp=host.querySelector('input'), box=host.querySelector('.xsl'); let hits=[], act=0;
+  const norm=x=>(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[‘’ʿʾ'`ʻ]/g,'').replace(/-/g,' ');
+  const mark=()=>box.querySelectorAll('.xsi').forEach((b,i)=>b.classList.toggle('on',i===act));
+  const draw=()=>{ const q=norm(inp.value.trim()); if(!q){ box.hidden=true; hits=[]; return; }
+    hits=items().map(it=>{ const n=norm(it.n); return [n.startsWith(q)?0:n.includes(q)?1:norm(it.sub+' '+(it.txt||'')).includes(q)?2:9,it]; })
+      .filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1].n.localeCompare(b[1].n,'ms')).slice(0,12).map(x=>x[1]); act=0;
+    box.innerHTML=hits.length?hits.map((it,i)=>`<button type="button" class="xsi" role="option" data-i="${i}"><b>${esc(it.n)}</b>${it.sub?`<small>${esc(it.sub)}</small>`:''}</button>`).join(''):'<div class="xsn">Tiada padanan.</div>';
+    box.hidden=false; mark(); };
+  const go=i=>{ const it=hits[i]; if(!it) return; box.hidden=true; inp.value=it.n; inp.blur(); pick(it.id); };
+  inp.addEventListener('input',draw); inp.addEventListener('focus',()=>{ if(inp.value.trim()) draw(); });
+  inp.addEventListener('keydown',e=>{ e.stopPropagation();
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(hits.length){ act=(act+(e.key==='ArrowDown'?1:hits.length-1))%hits.length; mark(); } }
+    else if(e.key==='Enter'){ e.preventDefault(); go(act); } else if(e.key==='Escape') box.hidden=true; });
+  box.addEventListener('pointerdown',e=>{ const b=e.target.closest('.xsi'); if(b){ e.preventDefault(); go(+b.dataset.i); } });
+  document.addEventListener('pointerdown',e=>{ if(!host.contains(e.target)) box.hidden=true; });
+}
 // ---------- Jadual Bangsa: 70 nama Kejadian 10, three family colours ----------
 const BR={sam:{n:'Sam',c:'#6FD3C1',ar:'سام'},ham:{n:'Ham',c:'#F2A65A',ar:'حام'},yafith:{n:'Yafith',c:'#9DB0FF',ar:'يافث'}};
 const BRC={};
@@ -2456,7 +2486,7 @@ function sgCard(id){ const pn=document.getElementById('sgCard'); const l=sgBy[id
    </div></div>`;
 }
 function sgInit(){ const host=document.getElementById('sgHost'); if(!host) return; if(sg.built){ sgDraw(); return; } sg.built=true;
-  host.innerHTML=`<div class="sgbar"><span class="sgcount">Warna jalur ikut keluarga bahasa</span><span class="sgcount">${SG.length} bangsa · ${SGL.length} hubungan · hubungan merentas kawasan dipaparkan bila jalur ditekan</span></div>
+  host.innerHTML=`<div class="xsrch sgsrch" id="sgSearch"></div><div class="sgbar"><span class="sgcount">Warna jalur ikut keluarga bahasa</span><span class="sgcount">${SG.length} bangsa · ${SGL.length} hubungan · hubungan merentas kawasan dipaparkan bila jalur ditekan</span></div>
    <div class="sgleg" id="sgLeg"></div>
    <div class="sgscroll card"><svg id="sgSvg" role="img" aria-label="Sungai Bangsa: jalur masa bangsa-bangsa Timur Tengah, Afrika Utara dan Nusantara dari 3500 SM hingga 2026"></svg></div>
    <div class="card sgcard" id="sgCard" aria-live="polite"></div>`;
@@ -2470,6 +2500,11 @@ function sgInit(){ const host=document.getElementById('sgHost'); if(!host) retur
     const t=e.target.closest('[data-tok]'); if(t){ showTab('pokok',true); setTimeout(()=>mtSelect(t.dataset.tok,true),80); return; } });
   sg.ro=new ResizeObserver(()=>sgDraw()); sg.ro.observe(s.parentNode);
   sgLegend(); sgDraw(); sgCard(null);
+  const grp=Object.fromEntries(SG_GRP);
+  xSearch(document.getElementById('sgSearch'),'Cari bangsa, nama lain atau bahasa…',
+    ()=>SG.map(l=>{ const ph=[...new Set(l.ph.map(p=>p.n).filter(x=>x&&x!==l.n))];
+      return {id:l.id,n:l.n,sub:[grp[l.g],ph.join(' · ')].filter(Boolean).join(' · '),txt:[(SG_FAM[l.fam]||[])[0],l.note,l.end].join(' ')}; }),
+    id=>{ sg.sel=id; sgDraw(); sgCard(id); const c=document.getElementById('sgCard'); if(c) c.scrollIntoView({behavior:'smooth',block:'center'}); });
 }
 // ---------- Evolusi Bahasa: "hutan neuron" 3D (data from Supabase; Three.js r128 loaded on first visit) ----------
 // One neuron per language family, side by side. Focus levels: forest -> family -> branch.
@@ -2754,6 +2789,7 @@ function ebInit(){ const pane=document.getElementById('tab-bahasa'); if(!pane||e
   <div class="ebbar">
    <div class="ttl"><span class="eyebrow" style="color:var(--lime)">Jejak Samawi</span><b>Evolusi Bahasa</b><small id="ebCount">Memuatkan data…</small></div>
    <div class="ebctl">
+    <div class="xsrch" id="ebSearch"></div>
     <button type="button" class="rchip" id="ebTrad">Lapisan tradisi</button>
     <select id="ebLab" class="rsort" aria-label="Label"><option value="auto" selected>Label: automatik</option><option value="all">Label: semua</option><option value="none">Label: tiada</option></select>
     <button type="button" class="rchip" id="ebRot">⟳ Putar 3D</button>
@@ -2776,6 +2812,11 @@ function ebInit(){ const pane=document.getElementById('tab-bahasa'); if(!pane||e
   <p class="ebmuted">Tarikh hanya dipaparkan bila ada sumber. Cabang tanpa tarikh bersumber diletakkan mengikut susunan sahaja, dan kadnya menyatakan perkara itu.</p></details>
 </section>`;
   ebCard(null);
+  xSearch(document.getElementById('ebSearch'),'Cari bahasa atau kumpulan…',
+    ()=>EB.map(n=>{ const f=n.famRoot&&n.famRoot!==n?(n.famRoot.short||n.famRoot.n).replace(/^Proto-/,''):'';
+      return {id:n.id,n:n.n,sub:[f,n.depth===0?'keluarga bahasa':n.kids&&n.kids.length?'kumpulan':'',n.dead?'pupus':'',n.place].filter(Boolean).join(' · '),txt:[n.short,n.nat,n.script].join(' ')}; })
+      .concat(EB_TRAD.map(t=>({id:t.id,n:t.n,sub:'Nota tradisi',txt:t.s}))),
+    id=>{ if(!eb.R) return; if(EB_TRAD.some(x=>x.id===id)){ eb.sel=id; ebCard(id); } else ebSelect(id,true); document.getElementById('ebCard').classList.add('open'); });
   pane.addEventListener('click',e=>{ const t=e.target.closest('[data-tok]'); if(t){ if(eb.full) document.getElementById('ebFull').click(); showTab('pokok',true); setTimeout(()=>mtSelect(t.dataset.tok,true),80); return; }
     const fc=e.target.closest('[data-focus]'); if(fc&&eb.R){ const id=fc.dataset.focus; if(id===EB_FOREST||eb.by[id]&&!eb.by[id].p){ eb.sel=id===EB_FOREST?null:id; ebCard(eb.sel); ebFocus(id,true); } else ebSelect(id); return; }
     const b=e.target.closest('[data-eb]'); if(b&&eb.R){ const id=b.dataset.eb; if(EB_TRAD.some(x=>x.id===id)){ eb.sel=id; ebCard(id); document.getElementById('ebCard').classList.add('open'); return; } ebSelect(id); } });
