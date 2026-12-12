@@ -23,6 +23,10 @@ TABLES = {
     'node_refs': 'node_id.asc,pos.asc,ref_id.asc',
     'geo': 'id.asc',
     'sources': 'id.asc',
+    'languages': 'family.asc,ord.asc',
+    'lang_refs': 'id.asc',
+    'lang_contacts': 'id.asc',
+    'lang_traditions': 'ord.asc',
 }
 
 
