@@ -2453,7 +2453,7 @@ async function ebLoad(){
   const [L,R,C,T]=await Promise.all([get('languages','family.asc,ord.asc'),get('lang_refs','id.asc'),get('lang_contacts','id.asc'),get('lang_traditions','ord.asc')]);
   EB_REFS=[]; R.forEach(r=>{ EB_REFS[r.id]=r.citation; });
   EB=L.map(r=>({id:r.id,p:r.parent_id||undefined,fam:r.family,n:r.name,short:r.short_name,nat:r.native,col:r.colour,y0:r.y0,y1:r.y1,yq:r.year_sourced?'s':'v',yl:r.year_label,ys:r.year_refs||[],
-    trunk:r.trunk,dead:r.dead,lit:r.liturgical,disp:r.disputed,stage:r.stage,place:r.place,script:r.script,speakers:r.speakers,status:r.status,notes:r.notes||[],tok:r.tokoh,refs:r.refs||[]}));
+    trunk:r.trunk,dead:r.dead,lit:r.liturgical,disp:r.disputed,stage:r.stage,place:r.place,script:r.script,speakers:r.speakers,status:r.status,notes:r.notes||[],tok:r.tokoh,refs:r.refs||[],geo:r.geo||null,geonote:r.geonote||null}));
   EB_CONTACT=C.map(c=>[c.from_id,c.to_id,c.note,c.refs||[]]);
   EB_TRAD=T.map(t=>({id:t.id,s:t.short_name,n:t.name,to:t.target_id,tok:t.tokoh,pos:t.pos,txt:t.body,refs:t.refs||[]}));
 }
@@ -2682,10 +2682,20 @@ function ebCard(id){ const box=document.getElementById('ebCardBody'); if(!box) r
    ${row('Tarikh',yr)}${row('Kawasan',esc(n.place||''))}${row('Tulisan',esc(n.script||''))}${row('Status',esc(n.status||(n.dead?'Pupus':'Hidup')))}${row('Penutur',esc(n.speakers||''))}
    ${(n.notes||[]).map(x=>`<p class="ebnote">${esc(x)}</p>`).join('')}
    ${EB_CONTACT.filter(x=>x[0]===id||x[1]===id).map(x=>`<p class="ebnote ebcontact">↔ <b>Sentuhan:</b> ${esc((eb.by[x[0]]||{}).n)} → ${esc((eb.by[x[1]]||{}).n)}. ${esc(x[2])} <span class="ebsrc">[${x[3].map(i=>i+1).join(', ')}]</span></p>`).join('')}
+   <div id="ebGeo"></div>
    ${n.tok&&n.tok.length?`<div class="ebtok"><b>Tokoh berkaitan dalam Pokok Induk:</b> ${n.tok.map(([tid,why])=>`<button type="button" class="rchip" data-tok="${esc(tid)}">${esc(eb.tokName(tid))} · ${esc(why)} →</button>`).join(' ')}</div>`:''}
    ${n.kids.length?`<div class="ebrow"><span>Cabang</span><div>${kids}</div></div>`:''}
    ${n.refs&&n.refs.length?`<div class="eyebrow" style="margin-top:12px">Rujukan</div>${ebRefs(n.refs)}`:''}`;
+  ebGeo(n);
 }
+// Map of where a language was written or spoken. Groups without their own map combine their languages' places.
+function ebGeoOf(n){ if(n.geo&&n.geo.length) return {geo:n.geo,note:n.geonote};
+  const out=[], seen=new Set(); const ac=k=>{ (k.geo||[]).forEach(g=>{ const key=g.lat==null?'c'+g.iso:g.lat+','+g.lon; if(!seen.has(key)){ seen.add(key); out.push(g); } }); k.kids.forEach(ac); }; n.kids.forEach(ac);
+  return out.length?{geo:out,note:'Gabungan kawasan bahasa-bahasa di bawah kumpulan ini yang sudah dipetakan. Sebahagian bahasa dalam kumpulan ini belum dipetakan.'}:null; }
+function ebGeo(n){ const box=document.getElementById('ebGeo'); if(!box||typeof geoMap!=='function') return; const r=ebGeoOf(n); if(!r){ box.innerHTML=''; return; }
+  const pl={id:'bahasa-'+n.id,n:n.n,geo:r.geo,geonote:r.note};
+  box.innerHTML=geoMap(pl).replace(/<p[^>]*>\s*<button type="button" class="ghostbtn pmgo"[\s\S]*?<\/p>/,'').replace('>Peta lokasi<','>Peta kawasan bahasa<');
+  try{ geoInit(box.querySelector('.geomap'),pl); }catch(err){ console.error(err); box.innerHTML=''; } }
 function ebRotBtn(){ const b=document.getElementById('ebRot'); if(b){ b.classList.toggle('on',eb.rot); b.textContent=eb.rot?'⏸ Henti putaran':'⟳ Putar 3D'; } }
 function ebList(){ const li=n=>`<li><button type="button" data-eb="${esc(n.id)}" class="${n.dead?'dead':''}"><i style="background:${ebCol(n)}"></i>${esc(n.n)}${n.yq==='s'?` <small>${esc(ebYr(n.y0))}</small>`:''}</button>${n.kids.length?`<ul>${n.kids.map(li).join('')}</ul>`:''}</li>`;
   return eb.roots.map(r=>`<ul class="ebtree">${li(r)}</ul>`).join(''); }
