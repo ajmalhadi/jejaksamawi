@@ -698,12 +698,12 @@ body.noscroll{overflow:hidden}
 #sbLoad{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(120% 80% at 50% 35%,#1C2430 0%,var(--bg) 70%);color:var(--ink);text-align:center;transition:opacity .5s ease,visibility .5s}
 #sbLoad.done{opacity:0;visibility:hidden}
 #sbLoad .lw{width:min(340px,100%);display:flex;flex-direction:column;align-items:center;gap:14px}
-#sbLoad svg{width:128px;height:128px;overflow:visible}
-#sbLoad .br{fill:none;stroke:var(--lime);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;opacity:.85;animation:lgrow 2.8s ease-in-out infinite}
-#sbLoad .nd{fill:var(--lime);transform-box:fill-box;transform-origin:center;transform:scale(0);animation:lpop 2.8s ease-in-out infinite}
-#sbLoad .rt{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;opacity:.45}
-@keyframes lgrow{0%{stroke-dashoffset:60}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes lpop{0%,30%{transform:scale(0)}45%,80%{transform:scale(1)}100%{transform:scale(1);opacity:0}}
+#sbLoad .lmark{width:112px;height:112px;border-radius:25px;box-shadow:0 0 0 1px var(--line)}
+#sbLoad .lj,#sbLoad .ls2{opacity:0;animation:lrise .7s cubic-bezier(.2,.8,.2,1) forwards}
+#sbLoad .ls2{animation-delay:.18s}
+#sbLoad .lmark{animation:lbreathe 2.4s ease-in-out 1s infinite}
+@keyframes lrise{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@keyframes lbreathe{0%,100%{transform:scale(1)}50%{transform:scale(.96)}}
 #sbLoad .lt{font-size:28px;font-weight:800;letter-spacing:-.03em;margin:4px 0 0}
 #sbLoad .lt i{font-style:normal;font-family:inherit;font-weight:800;color:var(--lime)}
 #sbLoad .ls{font-size:14px;color:var(--ink-2);margin:0;max-width:30ch}
@@ -714,27 +714,13 @@ body.noscroll{overflow:hidden}
 #sbLoad .lbtn{display:none;background:var(--lime);color:var(--lime-ink);border:0;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
 #sbLoad.err .lerr,#sbLoad.err .lbtn{display:block}
 #sbLoad.err .lbar,#sbLoad.err .lmeta{display:none}
-@media (prefers-reduced-motion:reduce){#sbLoad .br{animation:none;stroke-dashoffset:0}#sbLoad .nd{animation:none;transform:scale(1)}#sbLoad .lfill{transition:none}}
+@media (prefers-reduced-motion:reduce){#sbLoad .lj,#sbLoad .ls2{animation:none;opacity:1}#sbLoad .lmark{animation:none}#sbLoad .lfill{transition:none}}
 </style>
 <!-- GoatCounter: privacy-friendly visitor analytics -->
 <script data-goatcounter="https://jejaksamawi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body><div id="sbLoad" role="status" aria-live="polite"><div class="lw">
-  <svg viewBox="0 0 120 120" aria-hidden="true">
-    <path class="rt" d="M60 104 C52 110 44 112 36 112 M60 104 C68 110 76 112 84 112"/>
-    <path class="br" d="M60 104 V62"/>
-    <path class="br" style="animation-delay:.25s" d="M60 70 C48 62 38 54 30 42"/>
-    <path class="br" style="animation-delay:.25s" d="M60 70 C72 62 82 54 90 42"/>
-    <path class="br" style="animation-delay:.5s" d="M60 62 V24"/>
-    <path class="br" style="animation-delay:.6s" d="M30 42 C26 34 22 28 16 24"/>
-    <path class="br" style="animation-delay:.6s" d="M90 42 C94 34 98 28 104 24"/>
-    <circle class="nd" cx="60" cy="104" r="5"/>
-    <circle class="nd" style="animation-delay:.3s" cx="30" cy="42" r="4.5"/>
-    <circle class="nd" style="animation-delay:.3s" cx="90" cy="42" r="4.5"/>
-    <circle class="nd" style="animation-delay:.55s" cx="60" cy="24" r="4.5"/>
-    <circle class="nd" style="animation-delay:.7s" cx="16" cy="24" r="4"/>
-    <circle class="nd" style="animation-delay:.7s" cx="104" cy="24" r="4"/>
-  </svg>
+  <svg class="lmark" viewBox="0 0 1000 1000" aria-hidden="true"><rect width="1000" height="1000" rx="220" fill="#1E2633"/><path stroke="#FFFFFF" stroke-opacity=".06" stroke-width="5" fill="none" d="M111.1 0V1000M0 111.1H1000M222.2 0V1000M0 222.2H1000M333.3 0V1000M0 333.3H1000M444.4 0V1000M0 444.4H1000M555.6 0V1000M0 555.6H1000M666.7 0V1000M0 666.7H1000M777.8 0V1000M0 777.8H1000M888.9 0V1000M0 888.9H1000M1000.0 0V1000M0 1000.0H1000"/><g class="lj"><path fill="#F1F3EE" transform="translate(248.76 693.76) scale(0.52016 -0.52016)" d="M33 0V140H78Q123 140 150.5 165.5Q178 191 178 233V745H333V240Q333 168 302.0 114.0Q271 60 213.5 30.0Q156 0 78 0Z"/></g><g class="ls2"><path fill="#DCEB94" transform="translate(420.42 693.76) scale(0.52016 -0.52016)" d="M337 -12Q267 -12 205.5 13.5Q144 39 99.5 86.0Q55 133 33 197L160 254Q188 193 237.5 158.0Q287 123 347 123Q379 123 402.0 133.0Q425 143 438.0 160.5Q451 178 451 202Q451 228 435.0 246.5Q419 265 385 276L239 324Q150 353 105.0 406.5Q60 460 60 535Q60 601 92.5 651.0Q125 701 183.5 729.0Q242 757 318 757Q385 757 442.0 734.0Q499 711 540.5 669.0Q582 627 603 568L477 511Q456 563 414.0 592.5Q372 622 318 622Q287 622 263.0 612.0Q239 602 226.0 583.5Q213 565 213 541Q213 515 230.0 495.5Q247 476 281 465L424 419Q514 390 558.5 338.0Q603 286 603 211Q603 146 569.0 95.5Q535 45 475.5 16.5Q416 -12 337 -12Z"/></g></svg>
   <h1 class="lt">Jejak <i>Samawi</i></h1>
   <p class="ls">Salasilah tradisi samawi, dari Adam hingga hari ini</p>
   <div class="lbar"><div class="lfill" id="lFill"></div></div>
