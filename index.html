@@ -10,6 +10,11 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jejak Samawi">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jejak Samawi">
 <meta property="og:locale" content="ms_MY">
@@ -3009,6 +3014,11 @@ function rebuildData(t) {
 }
 
 if (typeof module !== 'undefined') module.exports = { rebuildData };
+
+// Installable app + offline page (see sw.js).
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && location.protocol === 'https:') {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 
 // Local cache (IndexedDB): reuse data between visits; re-download only when
 // the database fingerprint (rpc/data_version) changes.
