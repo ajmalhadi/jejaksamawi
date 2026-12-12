@@ -283,6 +283,8 @@ html.app-mode .nrefresh{display:inline-flex}
 .rlist .vs{font-size:12.5px;color:var(--ink-2);margin-top:3px;line-height:1.6}
 .rnode,.rmore{background:none;border:0;padding:0 2px;margin:0 3px 0 0;font:inherit;font-size:12.5px;color:#9CC8FF;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(156,200,255,.35);text-underline-offset:2px}
 .rnode:hover{color:var(--ink)}
+.rnode.rext{color:#DCEB94;text-decoration-color:rgba(220,235,148,.35)}
+.rchip.rsec{border-style:dashed}
 .rnode+.rnode::before{content:"·";color:var(--muted);margin-right:5px;display:inline-block;text-decoration:none}
 .rmore{color:var(--lime);text-decoration:none;font-weight:700}
 .rlocs{margin:4px 0 0;padding-left:16px;font-size:12.5px;color:var(--ink-2);line-height:1.55}
@@ -808,7 +810,7 @@ body.noscroll{overflow:hidden}
   </div>
   <div class="rchips" id="refchips" role="group" aria-label="Tapis ikut tamadun"></div>
   <div id="refgroups"></div>
-  <div class="refwarn">Senarai ini dijana daripada semua rujukan yang dipetik dalam nod Pokok Induk (disusun semula ikut karya, 12 Disember 2026). Sumber dikumpul ikut jenis; penapis tamadun ditentukan oleh cabang pokok tempat nod yang memetiknya berada, jadi satu sumber boleh muncul di bawah lebih daripada satu tamadun. Klik nama tokoh untuk membuka kadnya. Rujukan ayat dan bab kitab boleh disemak terus; butiran terbitan (tahun, edisi, halaman) bagi sebahagian kajian moden perlu disemak semula sebelum dipetik dalam kerja akademik.</div>
+  <div class="refwarn">Senarai ini dijana daripada semua rujukan yang dipetik dalam kad Pokok Induk, Evolusi Bahasa dan Jadual Bangsa. Rujukan yang sama dalam bahagian berlainan disatukan dalam satu baris. Sumber dikumpul ikut jenis; penapis tamadun ditentukan oleh cabang pokok tempat tokoh yang memetiknya berada, manakala penapis Evolusi Bahasa dan Jadual Bangsa memaparkan sumber bahagian itu, jadi satu sumber boleh muncul di bawah lebih daripada satu penapis. Klik nama tokoh, bahasa atau bangsa untuk membuka kadnya. Rujukan ayat dan bab kitab boleh disemak terus; butiran terbitan (tahun, edisi, halaman) bagi sebahagian kajian moden perlu disemak semula sebelum dipetik dalam kerja akademik.</div>
 </section>
 <footer>Draf pertama, 24 November 2026. Umur ikut teks Ibrani (Masoretik) Kitab Kejadian bab 5 dan 11; versi Yunani (Septuaginta) memberi angka berbeza. Ejaan nama Melayu ikut kelaziman karya sejarah Islam; ejaan lain wujud.</footer>
 </div>
@@ -1773,8 +1775,8 @@ const RX={
  muzium:/British Museum Blog|Cuneiform Digital Library|Mission française des fouilles|Our China Story|Egyptian Museum Cairo|Theban Mapping Project|Hittite Monuments|Bibliothèque nationale|Ministère de la Culture|Zona Arqueológica|Arqueológic|Museen|Penn Libraries|ICOMOS|Urkesh\.org|Harappa\.com|Museum|Muzium|Louvre|Metropolitan|Met Museum|Smarthistory|UNESCO|Giza Project|Theban Mapping|Petrie|museum-digital|Google Arts|Oriental Institute|ISAC|Excavation|Ekskavasi|penggalian|Penggalian|harappa\.com|Antiquities|Antikuiti|Heritage|Warisan Dunia|Digital Egypt|ARCE|Supreme Council|Kementerian Pelancongan|arkeologi|Archaeological Survey|Fouilles|Projek Göbekli|projek Göbekli|Göbekli Tepe Project|DAI\b|Deutsches Archäologisches/,
  kronik:/Asser|Li Kai \(Dinasti Qing\)|\bVita |Bede,|Gregory of Tours|Einhard|Genealogia regum|Commemoratio|Textus Roffensis|Joinville|Sebeos|Movses|Nikephoros|Secret History of the Mongols|Shajrat|Mingshi|Jiu Tangshu|Kongzi shijia|孔|Benjamin of Tudela|Mahaparinibbana|Digha Nikaya|Śatapatha|Brāhmaṇa|Edik |Ashoka|Anglo-Saxon|Fredegar|Liber Historiae|Acta Murensia|Chronicon|Chronica\b|Annales|Annals of|Sphrantzes|Chronographia|Theophanes|Psellos|Gesta|Hikayat|Sulalatus|Sejarah Melayu|Misa Melayu|Tuhfat|Batu Tarsilah|Silsilah|Salasilah|Babad|Serat|Pararaton|Nagarakretagama|Nāgarakṛtāgama|Desawarnana|Carita|Tomé Pires|Suma Oriental|Ming Shi|Ming shilu|Shiji|Sima Qian|Hanshu|Ban Gu|Hou Hanshu|Zuo zhuan|Bamboo Annals|Mahavamsa|Mahāvaṃsa|Rajatarangini|Purana|Rigveda|Rgveda|Mahabharata|Mahābhārata|Ramayana|Rāmāyaṇa|Epigraphia Indica|Kebra Nagast|Mashafa|Makhzan|Tarikh-i|Shahnameh|Shahnama|Firdausi|Ferdowsi|Baburnama|Bāburnāma|Akbarnama|Ain-i|Niane|Sundiata|Saxo|Gesta Danorum|Snorri|Heimskringla|Beowulf|Geoffrey of Monmouth|Historia Regum|Nennius|Historia Brittonum|Gur-e Amir|batu nisan|Batu nisan|Kronik(?!el)|Chronicle of|Primary Chronicle|Widsith|Ynglinga|Prose Edda|Edda|Liber Pontificalis|Annals|Batu Bersurat|batu bersurat|Prasasti|prasasti|Tarikh al-Sudan|Tarikh al-Fattash|Kilwa|Kano Chronicle|Shu ?jing|Shangshu|Lüshi|Huainanzi|Lunyu|Analects|Mengzi|Kojiki|Nihon Shoki|Samguk/,
  kuno:/Athenaeus|Kar-Namag|Procopius|Plato,|Thesaurus Linguae Aegyptiae|ETCSL|CDLI|Oracc|ORACC|\bRIM[ABE]?\b|RINAP|RINBE|ANET|Pritchard|Kronikel|Babylonian Chronicle|\bABC \d|Silinder|Prisma|Stela|Stele|inskripsi|Inskripsi|inscription|Inscription|Meterai|Papirus|Papyrus|Pyramid Text|Teks Piramid|Coffin Text|Book of the Dead|Lichtheim|Urk\.|Behistun|Bisotun|Herodot|Thucydides|Xenophon|Ctesias|Berossus|Manetho|Diodorus|Strabo|Plutarch|Arrian|Justin, Epitome|Livy|Polybius|Josephus|Eusebius|Syncellus|Africanus|Pausanias|Homer|Iliad|Odyssey|Hesiod|Apollodorus|Sutta|Purāṇa|Atharvaveda|Upaniṣad|Brāhmaṇa|Rigveda|Pliny|Tacitus|Suetonius|Cassius Dio|Appian|Amarna|\bEA \d|Ugarit|\bKTU\b|\bCTH\b|Sumerian King List|Senarai Raja|King List|Kanon Turin|Turin|Palermo|Gilgamesh|Atrahasis|Atraḫasis|Enuma|Enūma|\bARM\b|Kod Hammurabi|Code of Hammurabi|Undang-undang Hammurabi|tablet|Tablet|Persepolis|Legend of|Lagenda|Legenda|Lament|Ratapan (Ur|Sumer)|Curse of Agade|Kutukan Agade|Instructions of|Ajaran|Hymn|Himne|Epic of|Epik|Poem of|Enmerkar|Lugalbanda|Ziusudra|Eridu Genesis|terj\. ETCSL|Ptolemy|Canon|Kanun Ptolemy|Dynastic Prophecy|Uruk List|Sargon and|Ur-Zababa|Mesilim|Gudea|Eannatum|Shalmaneser|Tiglath|Ashurbanipal|Nabonidus|Cyrus Cylinder|Silinder Koresy|Persons and Names|Annals of Thutmose|Wenamun|Sinuhe|Merneptah|Bubastite|Kadesh|Qadesh|Hittite|Hatti/,
- akademik:/Society of Biblical Literature|West Semitic Research Project|DergiPark|Üniversitesi|Ägypten und Levante|Dartmouth|Pleiades|ARCHIBAB|Boileau, G\.|Chang Yuzhi|Cammarosano|Devecchi|Thomas, C\.N\.|Hethitologie-Portal|Universitat de Barcelona|Universiti Ankara|Anatolian Studies|Chatreššar|Kültepe Tabletleri|Ex Oriente Lux|academia\.edu|Universiteit|Assyriology|SciELO|História \(|Early China|^[A-Z][\w'’-]+(?: [A-Z][\w'’-]+){0,3}, (?:[A-Z]\.[\s-]?){1,3}(?:[A-Z][a-z]|“)|^(Caroe|Bahru Zewde|Taddesse Tamrat|Julie Tang|Tun Suzana|Leidholm)|MBRAS|GRBS|ResearchGate|DocsLib|History in Africa|Antiguo Oriente|Isimu|Scripta|kertas kajian|Universidad|Universität|Projek Kronologi|Journal|Jurnal|University Press|Universiti|University|Press\b|Brill|Routledge|De Gruyter|Harrassowitz|Peeters|Ugarit-Verlag|Eisenbrauns|Blackwell|Springer|Palgrave|doi|Studies|Studia|Tesis|thesis|Thesis|Dissertation|Disertasi|Proceedings|Cambridge Ancient History|Archipel|Bulletin|BIFAO|JNES|JAOS|JCS|BASOR|Orientalia|Iraq \d|Iranica Antiqua|Revue|Varia|Zeitschrift|Mitteilungen|Akten|Handbook|Handbuch|Oxford Handbook|Companion|Antiquity|Nehet|Religions \d|MDPI|JSTOR|Academia|Cahiers|Göttinger|ISEAS|Dewan Bahasa|DBP|Monograph|Papers on|Series|siri|Siri|Vol\.|jil\.|ed\.\)|\(ed\.|\(eds\.|\(peny\.|Dalam |\bdlm\. /,
- ens:/Encyclopaedia|Encyclopedia|Ensiklopedia|Iranica|Reallexikon|Lexikon|Dictionary|Kamus|Stanford Encyclopedia|Oxford Reference|Jewish Encyclopedia|Judaica|Catholic Encyclopedia|Brill Online|Oxford Classical Dictionary|Who's Who|Prosopograph|Livius|Britannica/,
+ akademik:/Glottolog|Hammarström|Basic Vocabulary Database|Pacific Linguistics|Taylor & Francis|\bDOI\b|Society of Biblical Literature|West Semitic Research Project|DergiPark|Üniversitesi|Ägypten und Levante|Dartmouth|Pleiades|ARCHIBAB|Boileau, G\.|Chang Yuzhi|Cammarosano|Devecchi|Thomas, C\.N\.|Hethitologie-Portal|Universitat de Barcelona|Universiti Ankara|Anatolian Studies|Chatreššar|Kültepe Tabletleri|Ex Oriente Lux|academia\.edu|Universiteit|Assyriology|SciELO|História \(|Early China|^[A-Z][\w'’-]+(?: [A-Z][\w'’-]+){0,3}, (?:[A-Z]\.[\s-]?){1,3}(?:[A-Z][a-z]|“)|^(Caroe|Bahru Zewde|Taddesse Tamrat|Julie Tang|Tun Suzana|Leidholm)|MBRAS|GRBS|ResearchGate|DocsLib|History in Africa|Antiguo Oriente|Isimu|Scripta|kertas kajian|Universidad|Universität|Projek Kronologi|Journal|Jurnal|University Press|Universiti|University|Press\b|Brill|Routledge|De Gruyter|Harrassowitz|Peeters|Ugarit-Verlag|Eisenbrauns|Blackwell|Springer|Palgrave|doi|Studies|Studia|Tesis|thesis|Thesis|Dissertation|Disertasi|Proceedings|Cambridge Ancient History|Archipel|Bulletin|BIFAO|JNES|JAOS|JCS|BASOR|Orientalia|Iraq \d|Iranica Antiqua|Revue|Varia|Zeitschrift|Mitteilungen|Akten|Handbook|Handbuch|Oxford Handbook|Companion|Antiquity|Nehet|Religions \d|MDPI|JSTOR|Academia|Cahiers|Göttinger|ISEAS|Dewan Bahasa|DBP|Monograph|Papers on|Series|siri|Siri|Vol\.|jil\.|ed\.\)|\(ed\.|\(eds\.|\(peny\.|Dalam |\bdlm\. /,
+ ens:/National Library Board|BiblioAsia|National Geographic|Encyclopaedia|Encyclopedia|Ensiklopedia|Iranica|Reallexikon|Lexikon|Dictionary|Kamus|Stanford Encyclopedia|Oxford Reference|Jewish Encyclopedia|Judaica|Catholic Encyclopedia|Brill Online|Oxford Classical Dictionary|Who's Who|Prosopograph|Livius|Britannica/,
  rasmi:/Casa de Su Majestad|Pertubuhan Bangsa-Bangsa Bersatu|Dar al-Ifta|^(The )?Royal|Royal (Household|Court|Hashemite|Collection|Family)|royal\.uk|Istana|Crown Council|Kabinet|Jabatan|Pejabat|Warta Kerajaan|Penyimpan Mohor|rasmi|Government|Kerajaan Negeri|Parlimen|Parliament|Kementerian|Development Network|Aga Khan|\.gov|gov\.|Monarchy|Monarki|Royal Household|Imperial Household|Kunaichō|Westminster Abbey|Hashemite|Diwan/
 };
 function refType(r){
@@ -1800,7 +1802,8 @@ const REGIONS=[
  {k:'nabi',t:'Para nabi & asal manusia'},{k:'arab',t:'Arab & dunia Islam'},{k:'levant',t:'Levant & Bani Israil'},
  {k:'meso',t:'Mesopotamia & Anatolia'},{k:'mesir',t:'Mesir'},{k:'afrika',t:'Afrika'},{k:'parsi',t:'Elam & Parsi'},
  {k:'yunani',t:'Yunani, Rom & Byzantium'},{k:'eropah',t:'Eropah'},{k:'asias',t:'Asia Tengah & Selatan'},
- {k:'timur',t:'Asia Timur'},{k:'amerika',t:'Amerika'},{k:'nusa',t:'Nusantara'},{k:'pra',t:'Prasejarah'}];
+ {k:'timur',t:'Asia Timur'},{k:'amerika',t:'Amerika'},{k:'nusa',t:'Nusantara'},{k:'pra',t:'Prasejarah'},
+ {k:'bahasa',t:'Evolusi Bahasa'},{k:'bangsa',t:'Jadual Bangsa'}];
 const REGANCH={adam:'nabi',prasejarah:'pra',indusmature:'asias',manu:'asias',alulim:'meso',enmengalana:'meso',iapetus:'yunani',
  kayumars:'parsi',nurcahya:'nusa',hyangtunggal:'nusa',sceaf:'eropah',aethelred2:'eropah',elam:'parsi',asyur:'meso',
  tiglathpileser3:'meso',kasdim:'meso',iram:'arab',qahtan:'arab',aditya1chola:'asias',haran:'levant',nahur2:'levant',
@@ -1811,8 +1814,13 @@ const REGANCH={adam:'nabi',prasejarah:'pra',indusmature:'asias',manu:'asias',alu
 const NODEBYID=new Map(P.map(p=>[p.id,p]));
 const regOf=id=>{ let i=id,g=0; while(i&&NODEBYID.has(i)&&g++<400){ if(REGANCH[i]) return REGANCH[i]; const q=NODEBYID.get(i); i=q.parent||q.side; } return 'nabi'; };
 const normRef=r=>r.toLowerCase().replace(/^the /,'').replace(/[“”"'‘’«»]/g,'').replace(/\bentri /g,'').replace(/[\s.,;:]+/g,' ').trim();
-const REFS=RGROUPS.map(g=>({...g,items:[]}));
-(()=>{
+// Citers outside the tree: 'L:<id>' = Evolusi Bahasa language or tradition note, 'B:<id>' = Jadual Bangsa people.
+const REFEXT=new Map(); let REFEXTRA=[];
+const REFKIND={t:'tokoh',L:'bahasa',B:'bangsa'};
+const citer=i=>REFEXT.get(i)||{n:NODEBYID.get(i).n,reg:regOf(i),kind:'t'};
+const REFS=[]; let allRefs=0;
+function refBuild(){
+  REFS.length=0; RGROUPS.forEach(g=>REFS.push({...g,items:[]}));
   // 1. Collect every reference cited by tree nodes (placeholders skipped).
   //    Works from the sources table are grouped into one row per work, with the cited
   //    locators (volume, entry, page) listed inside; scripture is handled in step 3.
@@ -1823,6 +1831,8 @@ const REFS=RGROUPS.map(g=>({...g,items:[]}));
       let w=works.get(sid); if(!w){ w={sid,cites:[],locs:new Set(),ids:new Set()}; works.set(sid,w); }
       w.cites.push(r); if(REFLOC[i]) w.locs.add(REFLOC[i]); w.ids.add(p.id); return; }
     if(!raw.has(r)) raw.set(r,new Set()); raw.get(r).add(p.id); }));
+  // 1b. References cited by language and people cards (plain citation text).
+  REFEXTRA.forEach(({key,text})=>{ if(!raw.has(text)) raw.set(text,new Set()); raw.get(text).add(key); });
   // 2. Merge spelling variants of the same reference (refs without a work record).
   const merged=new Map();
   raw.forEach((ids,r)=>{ const k=normRef(r); let e=merged.get(k);
@@ -1861,22 +1871,29 @@ const REFS=RGROUPS.map(g=>({...g,items:[]}));
   const vkey=v=>{ const m=v.match(/(\d+)(?::(\d+))?/); return m?(+m[1])*10000+(+(m[2]||0)):1e9; };
   scr.forEach(e=>items.push({text:e.label,sub:[...e.verses].sort((a,b)=>vkey(a)-vkey(b)||a.localeCompare(b)).join(' · '),ids:e.ids,type:e.type,order:e.order}));
   // 4. Attach civilisation tags (from the tree branch of each citing node) and file into groups.
-  items.forEach(it=>{ it.regs=new Set([...it.ids].map(regOf));
-    it.names=[...it.ids].map(i=>NODEBYID.get(i).n).join(' ');
+  items.forEach(it=>{ it.regs=new Set([...it.ids].map(i=>citer(i).reg));
+    it.names=[...it.ids].map(i=>citer(i).n).join(' ');
     REFS.find(g=>g.k===it.type).items.push(it); });
   REFS.forEach(g=>g.items.sort((a,b)=>(a.order!=null&&b.order!=null)?a.order-b.order:a.text.localeCompare(b.text)));
-})();
-for(let k=REFS.length-1;k>=0;k--) if(!REFS[k].items.length) REFS.splice(k,1);
-{ let no=0; REFS.forEach(g=>g.items.forEach(it=>it.no=++no)); }
-const allRefs=REFS.reduce((a,g)=>a+g.items.length,0);
-const citingNodes=new Set(REFS.flatMap(g=>g.items.flatMap(it=>[...it.ids]))).size;
-document.getElementById('refsub').textContent=`${allRefs} sumber dalam ${REFS.length} kumpulan, dipetik oleh ${citingNodes} tokoh. Ayat al-Quran dan Bible disatukan ikut surah dan kitab; rujukan lain disatukan ikut karya, dengan jilid, entri atau halaman yang dipetik disenaraikan di dalamnya.`;
+  for(let k=REFS.length-1;k>=0;k--) if(!REFS[k].items.length) REFS.splice(k,1);
+  { let no=0; REFS.forEach(g=>g.items.forEach(it=>it.no=++no)); }
+  allRefs=REFS.reduce((a,g)=>a+g.items.length,0);
+  const cnt={t:0,L:0,B:0}; new Set(REFS.flatMap(g=>g.items.flatMap(it=>[...it.ids]))).forEach(i=>cnt[citer(i).kind]++);
+  const who=['t','L','B'].filter(k=>cnt[k]).map(k=>`${cnt[k]} ${REFKIND[k]}`);
+  document.getElementById('refsub').textContent=`${allRefs} sumber dalam ${REFS.length} kumpulan, dipetik oleh ${who.length>1?who.slice(0,-1).join(', ')+' dan '+who[who.length-1]:who[0]}. Ayat al-Quran dan Bible disatukan ikut surah dan kitab; rujukan lain disatukan ikut karya, dengan jilid, entri atau halaman yang dipetik disenaraikan di dalamnya.`;
+}
+refBuild();
 const refState={reg:'',sort:'abjad'};
 const regCount=k=>REFS.reduce((a,g)=>a+g.items.filter(it=>it.regs.has(k)).length,0);
-document.getElementById('refchips').innerHTML=`<button type="button" class="rchip on" data-reg="">Semua tamadun <b>${allRefs}</b></button>`+
-  REGIONS.map(r=>({r,c:regCount(r.k)})).filter(x=>x.c).map(({r,c})=>`<button type="button" class="rchip" data-reg="${r.k}">${esc(r.t)} <b>${c}</b></button>`).join('');
-const nodeBtns=(it,all)=>{ const ids=[...it.ids].sort((a,b)=>NODEBYID.get(a).n.localeCompare(NODEBYID.get(b).n)); const show=all?ids:ids.slice(0,6);
-  return `Dipetik dalam ${ids.length} tokoh: `+show.map(i=>`<button type="button" class="rnode" data-id="${i}">${esc(NODEBYID.get(i).n)}</button>`).join('')+
+function refChips(){
+  document.getElementById('refchips').innerHTML=`<button type="button" class="rchip${refState.reg?'':' on'}" data-reg="">Semua <b>${allRefs}</b></button>`+
+    REGIONS.map(r=>({r,c:regCount(r.k)})).filter(x=>x.c).map(({r,c})=>`<button type="button" class="rchip${refState.reg===r.k?' on':''}${r.k==='bahasa'||r.k==='bangsa'?' rsec':''}" data-reg="${r.k}">${esc(r.t)} <b>${c}</b></button>`).join(''); }
+refChips();
+const KORD={t:0,L:1,B:2};
+const nodeBtns=(it,all)=>{ const ids=[...it.ids].sort((a,b)=>KORD[citer(a).kind]-KORD[citer(b).kind]||citer(a).n.localeCompare(citer(b).n)); const show=all?ids:ids.slice(0,6);
+  const cnt={}; ids.forEach(i=>{ const k=citer(i).kind; cnt[k]=(cnt[k]||0)+1; });
+  const lab=['t','L','B'].filter(k=>cnt[k]).map(k=>`${cnt[k]} ${REFKIND[k]}`).join(', ');
+  return `Dipetik dalam ${lab}: `+show.map(i=>{ const c=citer(i); return `<button type="button" class="rnode${c.kind==='t'?'':' rext'}" data-id="${esc(i)}"${c.kind==='t'?'':` title="${c.kind==='L'?'Buka kad bahasa':'Buka kad bangsa'}"`}>${esc(c.n)}</button>`; }).join('')+
     (!all&&ids.length>6?`<button type="button" class="rmore" data-no="${it.no}">+${ids.length-6} lagi</button>`:''); };
 // Cited locators of a work (volume, entry, page). Long lists fold behind a toggle.
 const locHtml=(it,q,hl)=>{ const L=it.locs||[]; if(!L.length) return '';
@@ -1904,7 +1921,28 @@ document.getElementById('refchips').addEventListener('click',e=>{ const b=e.targ
   refState.reg=b.dataset.reg; document.querySelectorAll('.rchip').forEach(x=>x.classList.toggle('on',x===b)); renderRefs(); });
 document.getElementById('refgroups').addEventListener('click',e=>{
   const m=e.target.closest('.rmore'); if(m){ const it=REFS.flatMap(g=>g.items).find(x=>x.no===+m.dataset.no); m.parentElement.innerHTML=nodeBtns(it,true); return; }
-  const b=e.target.closest('.rnode'); if(!b) return; showTab('pokok',true); setTimeout(()=>mtSelect(b.dataset.id,true),80); });
+  const b=e.target.closest('.rnode'); if(!b) return; const id=b.dataset.id;
+  if(id.startsWith('L:')) return ebOpen(id.slice(2));
+  if(id.startsWith('B:')) return sgOpen(id.slice(2));
+  showTab('pokok',true); setTimeout(()=>mtSelect(id,true),80); });
+// Add citations from Evolusi Bahasa (Supabase) and Jadual Bangsa (SG) once the page script has finished.
+async function refExtend(){
+  const ex=[], ext=new Map();
+  const add=(key,n,reg,kind,texts)=>{ ext.set(key,{n,reg,kind}); texts.forEach(t=>{ if(t&&t.trim()) ex.push({key,text:t.trim()}); }); };
+  try{ SG.forEach(l=>add('B:'+l.id,l.n,'bangsa','B',(l.src||[]).filter(r=>!/^Kad /.test(r)))); }catch(err){ console.error(err); }
+  try{
+    const get=(t,sel)=>fetch(`${SB_URL}/rest/v1/${t}?select=${sel}`,{headers:{apikey:SB_KEY}}).then(r=>{ if(!r.ok) throw new Error(`${t}: HTTP ${r.status}`); return r.json(); });
+    const [L,R,T,C]=await Promise.all([get('languages','id,name,refs,year_refs'),get('lang_refs','id,citation'),get('lang_traditions','id,name,refs'),get('lang_contacts','from_id,refs')]);
+    const cit=[]; R.forEach(r=>{ cit[r.id]=r.citation; });
+    const extra={}; C.forEach(c=>{ (extra[c.from_id]=extra[c.from_id]||[]).push(...(c.refs||[])); });
+    L.forEach(l=>add('L:'+l.id,l.name,'bahasa','L',[...new Set([...(l.refs||[]),...(l.year_refs||[]),...(extra[l.id]||[])])].map(i=>cit[i])));
+    T.forEach(t=>add('L:'+t.id,t.name,'bahasa','L',(t.refs||[]).map(i=>cit[i])));
+  }catch(err){ console.error('Rujukan Evolusi Bahasa tidak dapat dimuatkan:',err); }
+  if(!ex.length) return;
+  REFEXT.clear(); ext.forEach((v,k)=>REFEXT.set(k,v)); REFEXTRA=ex;
+  refBuild(); refChips(); renderRefs();
+}
+setTimeout(refExtend,0);
 // Card → Rujukan: open the work (or the surah / Bible book) that a citation belongs to.
 function refJump(rid){
   const r=REFLIST[rid], it=REFS.flatMap(g=>g.items).find(x=>x.sid!=null?x.sid===REFSRC[rid]:false);
@@ -2396,6 +2434,8 @@ function sgYearAt(px){ const p=(px-sg.L)/(sg.R-sg.L); if(p<0||p>1) return null; 
 function sgLegend(){ const lg=document.getElementById('sgLeg'); if(!lg) return;
   const fams=Object.entries(SG_FAM).filter(([k])=>SG.some(l=>l.fam===k)).map(([,v])=>`<span><i style="background:${v[1]}"></i>${esc(v[0])}</span>`).join('');
   lg.innerHTML=`<div>${fams}</div><div>${Object.values(SG_LT).map(([n,c,d])=>`<span><svg width="26" height="8"><line x1="1" x2="25" y1="4" y2="4" stroke="${c}" stroke-width="2"${d?` stroke-dasharray="${d}"`:''}/></svg>${esc(n)}</span>`).join('')}<span><svg width="26" height="10"><rect x="1" y="1" width="24" height="8" rx="3" fill="url(#sgFadeL)"/><defs><linearGradient id="sgFadeL"><stop offset="0" stop-color="#9BA7B6" stop-opacity="0"/><stop offset=".6" stop-color="#9BA7B6"/></linearGradient></defs></svg>Tarikh kabur</span></div>`; }
+function sgOpen(id){ showTab('bangsa',true);
+  setTimeout(()=>{ if(!sgBy[id]) return; sg.sel=id; sgDraw(); sgCard(id); const c=document.getElementById('sgCard'); if(c) c.scrollIntoView({behavior:'smooth',block:'center'}); },80); }
 function sgCard(id){ const pn=document.getElementById('sgCard'); const l=sgBy[id]; if(!pn) return;
   if(!l){ pn.innerHTML=`<p class="pd" style="margin:0">Tekan mana-mana jalur untuk membuka kad bangsa: dari mana datangnya, apa yang berlaku kepadanya, dan siapa pewarisnya hari ini.</p>`; return; }
   const [a,b]=sgSpan(l), c=SG_FAM[l.fam][1];
@@ -2593,6 +2633,11 @@ function ebFocus(id,fly){ let f; if(fly) eb.touched=true;
   if(fly){ if(!f){ eb.goal={tgt:new THREE.Vector3(eb.home.x,eb.home.y,0),dist:ebHD()}; }
     else { const box=new THREE.Box3(); const ac=k=>{ box.expandByPoint(k.end); box.expandByPoint(k.pos); k.kids.forEach(ac); }; ac(f); if(f.p) box.expandByPoint(eb.by[f.p].end);
       const c=box.getCenter(new THREE.Vector3()), s=box.getSize(new THREE.Vector3()); eb.goal={tgt:c,dist:Math.max(70,Math.min(640,Math.max(s.x,s.y)*1.45))*Math.max(1,1.2/(eb.R.domElement.clientWidth/Math.max(1,eb.R.domElement.clientHeight)))}; } } }
+// Open a language (or tradition note) card from elsewhere, e.g. the Rujukan tab; waits for the 3D view to load.
+function ebOpen(id){ showTab('bahasa',true); let n=0;
+  const t=()=>{ if(eb.R&&eb.by){ if(EB_TRAD.some(x=>x.id===id)){ eb.sel=id; ebCard(id); document.getElementById('ebCard').classList.add('open'); } else if(eb.by[id]) ebSelect(id,true);
+      const w=document.querySelector('.ebcardwrap'); if(w) w.scrollIntoView({block:'start'}); return; }
+    if(n++<150) setTimeout(t,100); }; t(); }
 function ebSelect(id,fly){ eb.sel=id; const n=eb.by[id];
   if(n){ ebFocus(id,fly!==false); } else ebApply();
   ebCard(id); document.querySelectorAll('#ebList [data-eb]').forEach(b=>b.classList.toggle('on',b.dataset.eb===id));
