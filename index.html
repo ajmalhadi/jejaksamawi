@@ -1499,6 +1499,16 @@ const MARRY=D.MARRY;
 const SPOUSE=D.SPOUSE;
 const MOTHER=D.MOTHER;
 const ROWORDER=D.ROWORDER;
+// Spouse placement: a spouse node is drawn in its partner's row. Spouses with no roworder entry are
+// appended to their partner's row automatically, and ROWOWNER maps every row member to its row key,
+// so children or successors attached to a spouse node hang from that row instead of being dropped.
+const ROWOWNER={};
+for(const k in ROWORDER) ROWORDER[k].forEach(m=>{ if(m!==k) ROWOWNER[m]=k; });
+Object.keys(SPOUSE).forEach(s=>{ if(ROWOWNER[s]) return; let h=SPOUSE[s], g=0;
+  while(h&&ROWOWNER[h]&&g++<20) h=ROWOWNER[h];
+  if(!h||h===s||!by[h]) return;
+  const r=ROWORDER[h]||(ROWORDER[h]=[h]); if(!r.includes(s)) r.push(s); ROWOWNER[s]=h; });
+const rowKey=id=>{ let k=id, g=0; while(ROWOWNER[k]&&g++<20) k=ROWOWNER[k]; return k; };
 const MYTHLABEL=D.MYTHLABEL;
 const MYTHPARENT=D.MYTHPARENT;
 const SUCCEED=D.SUCCEED;
@@ -1509,7 +1519,7 @@ const SIDEGAP={prasejarah:520,piramidlegenda:520};
 const mt={quiet:true,vb:null,folded:new Set(),sel:null,L:null,full:false,order:[]};
 let _KM=null, _DC={};
 function mtKids(id){
-  if(!_KM){ _KM={}; P.forEach(p=>{ if(SPOUSE[p.id]) return; const ups=new Set([p.parent,p.side].filter(Boolean)); ups.forEach(u=>{ (_KM[u]||(_KM[u]=[])).push(p.id); }); }); }
+  if(!_KM){ _KM={}; P.forEach(p=>{ if(SPOUSE[p.id]) return; const ups=new Set([p.parent,p.side].filter(Boolean).map(rowKey)); ups.forEach(u=>{ (_KM[u]||(_KM[u]=[])).push(p.id); }); }); }
   return _KM[id]||[];
 }
 function mtDesc(id){ if(_DC[id]!=null) return _DC[id]; let n=0; for(const k of mtKids(id)) n+=1+mtDesc(k); return (_DC[id]=n); }
@@ -1565,7 +1575,8 @@ function mtLayout(){
     rowOf(id).filter(m=>m!==id).forEach(m=>couples.push({a:pos[id].x,b:pos[m].x,d:pos[id].d,fos:m==='asiyah'}));
     kidsOf(id).forEach(k=>{
       const mo=MOTHER[k]&&rowOf(id).includes(MOTHER[k])&&pos[MOTHER[k]];
-      const from=mo?(Math.abs(Math.abs(mo.x-pos[id].x)-(TT.NW+TT.CG))<1?(pos[id].x+mo.x)/2+TT.NW/2:mo.x+TT.NW/2):pos[id].x+TT.NW/2;
+      const up=by[k].parent||by[k].side, upr=up&&up!==id&&rowOf(id).includes(up)&&pos[up];
+      const from=mo?(Math.abs(Math.abs(mo.x-pos[id].x)-(TT.NW+TT.CG))<1?(pos[id].x+mo.x)/2+TT.NW/2:mo.x+TT.NW/2):upr?upr.x+TT.NW/2:pos[id].x+TT.NW/2;
       links.push({fx:from,fd:pos[id].d,tx:pos[k].x+TT.NW/2,td:pos[k].d,dash:!!by[k].dashed||k==='jurhum',mother:!!mo,bangsa:!!by[k].bangsa,pid:id,cid:k,lab:!!by[k].lab,li:labIdx[k]||0});
       if(EXTRA[k]) gaps.push({x:pos[k].x+TT.NW/2,d:pos[k].d});
       walk(k);
@@ -1651,7 +1662,10 @@ function mtApply(){ if(_mtRaf) return; _mtRaf=requestAnimationFrame(()=>{ _mtRaf
 function mtFit(){ const svg=document.getElementById('mtSvg'), W=svg.clientWidth||800, H=svg.clientHeight||600, b=mt.b;
   let w=b.maxX-b.minX, h=b.maxY-b.minY; if(w/h>W/H) h=w*H/W; else w=h*W/H;
   mt.vb={x:(b.minX+b.maxX)/2-w/2,y:(b.minY+b.maxY)/2-h/2,w,h}; mtApply(); }
-function mtFocus(id){ const n=mt.L.nodes.find(n=>n.id===id); if(!n){ mtFit(); return; }
+function mtFocus(id){ const n=mt.L.nodes.find(n=>n.id===id);
+  if(!n){ mtFit(); const res=document.getElementById('mtRes');
+    if(res&&by[id]){ res.innerHTML=`<div class="none">${esc(by[id].n)} belum ada dalam lukisan pokok. Kadnya dipaparkan di sebelah.</div>`; res.hidden=false; clearTimeout(mtFocus._t); mtFocus._t=setTimeout(()=>{ res.hidden=true; },4000); }
+    return; }
   const svg=document.getElementById('mtSvg'), W=svg.clientWidth||800, H=svg.clientHeight||600, sc=W<640?0.75:0.9;
   const w=W/sc, h=H/sc; mt.vb={x:n.x+TT.NW/2-w/2,y:mgy(n.d)+TT.NH/2-h/2,w,h}; mtApply(); }
 function mtZoom(f,cx,cy){ const v=mt.vb; const nw=Math.min(Math.max(v.w*f,300),40000), k=nw/v.w;
