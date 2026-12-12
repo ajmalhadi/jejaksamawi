@@ -567,9 +567,6 @@ body.noscroll{overflow:hidden}
 #refchips.refmenu .rchip:hover{background:#232c3b}
 #refchips.refmenu .rchip.on{background:#2a3446;color:#DCEB94}
 #refchips.refmenu .rchip b{margin-left:auto;opacity:.7;font-weight:500}
-/* Peta Induk is on hold: hide its content and show a coming-soon panel */
-#tab-peta > *{display:none!important}
-#tab-peta > .pmsoon{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:50vh;text-align:center;opacity:.85}
 .pmsoon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:50vh;text-align:center;opacity:.85}
 .pmsoon h2{margin:0;font-size:28px}
 .pmsoon p{margin:0;opacity:.7}
@@ -598,7 +595,9 @@ body.noscroll{overflow:hidden}
 .pminfo{left:50%!important;transform:translateX(-50%);top:12px}
 .pmtl{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--line);background:rgba(20,26,34,.7)}
 .pmtl[hidden]{display:none}
-.pmtl b{font-size:22px;letter-spacing:-.03em;color:var(--lime);min-width:6.5em}
+.pmyr{min-width:9.5em;line-height:1.1}.pmyr b{display:block;font-size:26px;letter-spacing:-.03em;color:var(--ink)}.pmyr small{display:block;font-size:12px;color:var(--ink-2);margin-top:3px}
+.pmplay{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:var(--lime);color:#0f1520;font-size:17px;cursor:pointer}
+.pmroute{fill:none;stroke:#FFB547;stroke-width:2;stroke-dasharray:6 5;stroke-linecap:round}
 .pmtl input[type=range]{flex:1 1 240px;margin:0}
 .pmcard.mtfull .pmtl{flex:none}
 @media (max-width:600px){.pmleg{top:auto;bottom:12px}.pmhbtn{flex:1 1 auto;justify-content:center}}
@@ -776,8 +775,8 @@ body.noscroll{overflow:hidden}
    <button type="button" class="rchip pmhbtn" id="pmTlBtn">Garis masa</button>
   </div>
   <div class="mtstage pmstage" id="pmStage"><svg id="pmSvg" role="img" aria-label="Peta dunia lokasi tokoh Jejak Samawi"><g class="pmc"></g><g class="pmp"></g></svg><div class="pminfo" id="pmInfo" hidden></div><div class="pmzoom" id="pmTools"><button data-a="in" aria-label="Zum masuk" title="Zum masuk">+</button><button data-a="out" aria-label="Zum keluar" title="Zum keluar">−</button><button data-a="fit" aria-label="Muat semua" title="Muat semua">⤢</button><button data-a="full" id="pmFullBtn" aria-label="Skrin penuh" title="Skrin penuh">⛶</button></div><div class="pmleg"><button type="button" id="pmLegBtn" aria-expanded="false">Panduan warna</button><div id="pmLegList" hidden></div></div><div class="mtsheet pmsheet" id="pmSheet" hidden></div></div>
-  <div class="pmtl" id="pmTlBox" hidden><b id="pmYl"></b><input id="pmT" type="range" min="0" max="1000" step="1" aria-label="Tahun"><select id="pmW" class="rsort" aria-label="Julat tahun"><option value="25">±25 tahun</option><option value="50">±50 tahun</option><option value="100" selected>±100 tahun</option><option value="250">±250 tahun</option><option value="500">±500 tahun</option></select><label style="display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink-2);cursor:pointer"><input type="checkbox" id="pmLeg" checked>Tunjuk legenda</label><button type="button" class="rchip" id="pmPlay">▶ Main</button></div>
-  <div class="plegend"><span>Saiz bulatan = bilangan tokoh · warna = tamadun dominan · negara lebih terang = lebih ramai tokoh</span><span>Klik dua kali, roda atau cubit untuk zum · seret untuk gerak · tekan negara untuk zum ke negara itu</span></div>
+  <div class="pmtl" id="pmTlBox" hidden><button type="button" class="pmplay" id="pmPlay" aria-label="Main garis masa">▶</button><div class="pmyr"><b id="pmYl"></b><small id="pmEra"></small></div><input id="pmT" type="range" min="0" max="1000" step="1" aria-label="Tahun"><select id="pmW" class="rsort" aria-label="Julat tahun"><option value="25">±25 tahun</option><option value="50">±50 tahun</option><option value="100" selected>±100 tahun</option><option value="250">±250 tahun</option><option value="500">±500 tahun</option></select><label style="display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink-2);cursor:pointer"><input type="checkbox" id="pmLeg" checked>Tunjuk legenda</label></div>
+  <div class="plegend"><span>Saiz bulatan = bilangan tokoh · warna = tamadun dominan · negara lebih terang = lebih ramai tokoh</span><span>Bila dizum: bulatan penuh = tapak khusus · cincin = pusat kumpulan atau ibu kota · garis putus-putus jingga = laluan tokoh yang dipilih (ikut susunan lokasi pada kadnya)</span><span>Klik dua kali, roda atau cubit untuk zum · seret untuk gerak · tekan negara untuk zum ke negara itu</span></div>
  </div>
  <p class="refwarn" id="pmNote"></p>
 </section>
@@ -2008,7 +2007,7 @@ function pmBuild(){
       const k=g.lat.toFixed(2)+','+g.lon.toFixed(2); let s=S.get(k);
       if(!s){ s={lat:g.lat,lon:g.lon,x:(g.lon+180)*2,y:(90-g.lat)*2,places:[],country:g.country,iso,items:[]}; S.set(k,s); }
       if(!s.places.includes(g.place)) s.places.push(g.place);
-      if(!s.items.some(t=>t.id===p.id)) s.items.push({id:p.id,label:g.label});
+      if(!s.items.some(t=>t.id===p.id)) s.items.push({id:p.id,label:g.label,grp:/peringkat (kumpulan|wilayah)/i.test(p.geonote||'')});
     }); });
   pm.sites=[...S.values()]; pm.mapped=mapped; pm.noyr=noyr;
 }
@@ -2052,7 +2051,7 @@ function pmPins(){
     const its=s.items.filter(t=>pmOk(t.id)); if(!its.length) return;
     const key=Math.floor(s.x/cell)+'_'+Math.floor(s.y/cell); let b=bins.get(key);
     if(!b){ b={sites:[],ids:new Set(),sx:0,sy:0,w:0,rc:{},hit:false}; bins.set(key,b); }
-    b.sites.push(s); its.forEach(t=>{ b.ids.add(t.id); b.rc[pm.nreg[t.id]]=(b.rc[pm.nreg[t.id]]||0)+1; if(t.id===fo) b.hit=true; });
+    b.sites.push(s); its.forEach(t=>{ if(!t.grp) b.site=true; b.ids.add(t.id); b.rc[pm.nreg[t.id]]=(b.rc[pm.nreg[t.id]]||0)+1; if(t.id===fo) b.hit=true; });
     b.sx+=s.x*its.length; b.sy+=s.y*its.length; b.w+=its.length; });
   pm.bins=[...bins.values()].sort((a,b)=>b.ids.size-a.ids.size);
   let h='', lab='';
@@ -2060,9 +2059,13 @@ function pmPins(){
     const reg=Object.entries(b.rc).sort((a,c)=>c[1]-a[1])[0][0]; b.reg=reg;
     const r=(tier===0?Math.min(7,2.4+1.05*Math.sqrt(n)):tier===1?Math.min(16,3.5+1.6*Math.sqrt(n)):Math.min(12,4+1.2*Math.sqrt(n)))*u;
     const dim=fo&&!b.hit;
-    h+=`<g class="pmb" data-b="${i}" opacity="${dim?.28:1}">${b.hit?`<circle cx="${x}" cy="${y}" r="${r+5*u}" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/>`:''}<circle cx="${x}" cy="${y}" r="${r}" fill="${PMCOL[reg]}" fill-opacity="${tier===0?.8:.9}" stroke="#0f1520" stroke-width="${tier===0?1:1.4}" vector-effect="non-scaling-stroke"/></g>`;
+    h+=`<g class="pmb" data-b="${i}" opacity="${dim?.28:1}">${b.hit?`<circle cx="${x}" cy="${y}" r="${r+5*u}" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/>`:''}${tier>0&&!b.site?`<circle cx="${x}" cy="${y}" r="${r*.82}" fill="#0f1520" fill-opacity=".85" stroke="${PMCOL[reg]}" stroke-width="2.6" vector-effect="non-scaling-stroke"/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="${PMCOL[reg]}" fill-opacity="${tier===0?.8:.9}" stroke="#0f1520" stroke-width="${tier===0?1:1.4}" vector-effect="non-scaling-stroke"/>`}</g>`;
     if(tier===2&&b.sites.length===1&&pm.bins.length<=80) lab+=`<text class="pmlab" x="${x+r+3*u}" y="${y+3.5*u}" font-size="${10.5*u}" stroke-width="${2.6*u}">${esc(b.sites[0].places[0])}</text>`; }
-  svg.querySelector('.pmp').innerHTML=h+lab;
+  // Route of the focused figure: its pinned places joined in card order; numbers match the card's list.
+  let rt='', rn=''; const fg=fo&&by[fo]&&by[fo].geo?by[fo].geo.map((g,i)=>({g,i})).filter(o=>o.g.lat!=null):[];
+  if(fg.length>1){ rt=`<path class="pmroute" vector-effect="non-scaling-stroke" d="M${fg.map(o=>((o.g.lon+180)*2)+','+((90-o.g.lat)*2)).join('L')}"/>`;
+    rn=fg.map(o=>`<text class="pmlab" x="${(o.g.lon+180)*2+9*u}" y="${(90-o.g.lat)*2-8*u}" font-size="${12*u}" stroke-width="${3*u}" style="fill:#FFB547;font-weight:700">${o.i+1}</text>`).join(''); }
+  svg.querySelector('.pmp').innerHTML=rt+h+lab+rn;
 }
 function pmStats(){ let n=0, s=0; const seen=new Set();
   pm.sites.forEach(t=>{ let any=false; t.items.forEach(i=>{ if(pmOk(i.id)){ any=true; seen.add(i.id); } }); if(any) s++; });
@@ -2107,15 +2110,14 @@ function pmFocusNode(id){
   document.addEventListener('click',e=>{ if(!dd.contains(e.target)) close(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
   sync(); })();
-// Peta Induk is on hold: skip map setup and show a coming-soon panel instead.
-pmInit=function(){};
-(()=>{ const t=document.getElementById('tab-peta'); if(t&&!t.querySelector('.pmsoon')){ const d=document.createElement('div'); d.className='pmsoon'; d.innerHTML='<h2>Peta</h2><p>Akan datang</p>'; t.prepend(d); } })();
 function pmOpen(id){ if(pm.full) pmFull(false); showTab('pokok',true); setTimeout(()=>mtSelect(id,true),80); }
 function pmFull(on){ pm.full=on; pmEl('pmCard').classList.toggle('mtfull',on); document.body.classList.toggle('noscroll',on); pmEl('pmFullBtn').textContent=on?'✕':'⛶'; pmEl('pmFullBtn').title=on?'Tutup skrin penuh':'Skrin penuh'; setTimeout(()=>{ pm.V=pmClamp(pm.V); pmApply(); },40); }
 function pmChipsOn(){ pmEl('pmChips').querySelectorAll('[data-reg]').forEach(x=>x.classList.toggle('on',x.dataset.reg===pm.reg)); const r=REGIONS.find(x=>x.k===pm.reg); pmEl('pmRegBtn').innerHTML=r?`<i style="background:${PMCOL[r.k]}"></i>${esc(r.t)} ▾`:'Tamadun: Semua ▾'; pmEl('pmRegBtn').classList.toggle('on',!!r); }
-function pmTlSync(){ const t=pmEl('pmT'); if(t) t.value=Math.round(pm.t); const l=pmEl('pmYl'); if(l){ l.textContent=pmLabel(); l.style.fontSize=pm.G!=null?'15px':''; } }
+const PMERA=[[-3000,'Prasejarah & tamadun awal'],[-2000,'Zaman Sumer & Akkad'],[-1550,'Zaman Ibrahim & para patriark'],[-1000,'Zaman Musa & Bani Israil'],[-539,'Zaman Daud, Sulaiman & empayar Timur Dekat'],[-1,'Zaman Parsi, Yunani & Rom'],[570,'Zaman Isa & Rom'],[661,'Zaman kenabian & Khulafa al-Rasyidin'],[1258,'Zaman Umayyah & Abbasiyah'],[1517,'Zaman dinasti serantau'],[1924,'Zaman Uthmaniyah, Safawiyah & Mughal'],[2027,'Zaman moden']];
+const pmEra=()=>pm.G!=null?'Selepas Adam, sebelum banjir':(PMERA.find(e=>pm.Y<e[0])||PMERA[PMERA.length-1])[1];
+function pmTlSync(){ const t=pmEl('pmT'); if(t) t.value=Math.round(pm.t); const l=pmEl('pmYl'); if(l){ l.textContent=pmLabel(); l.style.fontSize=pm.G!=null?'16px':''; } const e=pmEl('pmEra'); if(e) e.textContent=pmEra(); }
 function pmTl(on){ pm.tl=on; if(!on&&pm.play){ clearInterval(pm.play); pm.play=0; }
-  pmEl('pmTlBox').hidden=!on; pmEl('pmTlBtn').classList.toggle('on',on); pmEl('pmTlBtn').textContent=on?'Garis masa: hidup':'Garis masa'; pmEl('pmPlay').textContent='▶ Main'; pmTlSync(); pmRefresh(); }
+  pmEl('pmTlBox').hidden=!on; pmEl('pmTlBtn').classList.toggle('on',on); pmEl('pmTlBtn').textContent=on?'Garis masa: hidup':'Garis masa'; pmEl('pmPlay').textContent='▶'; pmEl('pmPlay').setAttribute('aria-label','Main garis masa'); pmTlSync(); pmRefresh(); }
 function pmInit(){
   if(pm.init){ setTimeout(()=>{ pm.V=pmClamp(pm.V); pmApply(); },30); return; } pm.init=true;
   pmBuild();
@@ -2161,9 +2163,9 @@ function pmInit(){
     if(b.id==='pmLegBtn'){ const l=pmEl('pmLegList'); l.hidden=!l.hidden; b.setAttribute('aria-expanded',String(!l.hidden)); return; }
     if(b.dataset.reg!=null){ pm.reg=b.dataset.reg; pmChipsOn(); pmEl('pmChips').hidden=true; pmRefresh(); pmEl('pmSheet').hidden=true; return; }
     if(b.id==='pmTlBtn'){ pmTl(!pm.tl); return; }
-    if(b.id==='pmPlay'){ if(pm.play){ clearInterval(pm.play); pm.play=0; b.textContent='▶ Main'; return; }
-      if(pm.t>=995) pm.t=0; b.textContent='❚❚ Henti';
-      pm.play=setInterval(()=>{ pm.t=Math.min(1000,pm.t+(pm.t<PMPRE?PMPRE/pm.gmax/6:4)); pmTime(); pmTlSync(); pmRefresh(); if(pm.t>=1000){ clearInterval(pm.play); pm.play=0; b.textContent='▶ Main'; } },120); return; }
+    if(b.id==='pmPlay'){ if(pm.play){ clearInterval(pm.play); pm.play=0; b.textContent='▶'; b.setAttribute('aria-label','Main garis masa'); return; }
+      if(pm.t>=995) pm.t=0; b.textContent='❚❚'; b.setAttribute('aria-label','Jeda');
+      pm.play=setInterval(()=>{ pm.t=Math.min(1000,pm.t+(pm.t<PMPRE?PMPRE/pm.gmax/6:4)); pmTime(); pmTlSync(); pmRefresh(); if(pm.t>=1000){ clearInterval(pm.play); pm.play=0; b.textContent='▶'; b.setAttribute('aria-label','Main garis masa'); } },120); return; }
     if(b.id==='pmNoYr'){ const ids=Object.keys(pm.nreg).filter(id=>!pm.yrs[id]&&!pm.pre[id]&&!pm.leg[id]&&(!pm.reg||pm.nreg[id]===pm.reg)).sort((a,c)=>by[a].n.localeCompare(by[c].n));
       pmSheet(`<h4>Kad tanpa tahun yang boleh diplot</h4><p class="pmsub">${ids.length} kad berpeta. Medan tahunnya tiada tanda SM / M / H, atau hanya ada era / dinasti.</p><ul class="pmlist">${ids.map(id=>pmRow(id,'')).join('')}</ul>`); } });
   pmEl('pmTlBox').addEventListener('input',e=>{ if(e.target.id==='pmT'){ pm.t=+e.target.value; pmTime(); pmTlSync(); pmRefresh(); } if(e.target.id==='pmLeg'){ pm.showLeg=e.target.checked; pmRefresh(); } });
@@ -2179,8 +2181,9 @@ function pmInit(){
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&pm.full) pmFull(false); });
   document.addEventListener('click',e=>{ const m=pmEl('pmChips'); if(m&&!m.hidden&&!e.target.closest('.pmdd')) m.hidden=true; });
   if(window.ResizeObserver) new ResizeObserver(()=>{ if(pm.V){ pm.V=pmClamp(pm.V); pmApply(); } }).observe(pmEl('pmStage'));
-  pm.t=pmT4Y(-1000); pmTime(); pmTlSync();
-  pm.V=pmWorld(); pmRefresh(); pmApply();
+  pm.t=pmT4Y(-2000); pmTime();
+  // Phones open on the Near East (where most cards are); wider screens show the whole world.
+  pm.V=(pmEl('pmSvg').clientWidth||800)<700?pmClamp(pmBox(388,88,492,168,4)):pmWorld(); pmTl(true); pmApply();
 }
 document.getElementById('gdetail').addEventListener('click',e=>{ const b=e.target.closest('.pmgo'); if(!b) return; const id=b.dataset.id; showTab('peta',true); setTimeout(()=>pmFocusNode(id),60); });
 
