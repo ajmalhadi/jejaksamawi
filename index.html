@@ -1478,7 +1478,7 @@ function show(id){
     ${geoMap(p)}
     <h4 class="vh">Rujukan</h4><ul class="drefs">${p.refIds.map(i=>{ const sid=REFSRC[i], s=SOURCES[sid];
       return `<li>${esc(REFLIST[i])}${s&&!/^Lihat /.test(REFLIST[i])?` <button type="button" class="rjump" data-sid="${sid}" data-rid="${i}" title="Lihat karya ini dalam tab Rujukan">karya ↗</button>`:''}</li>`; }).join('')}</ul>
-    <div class="ctl" style="margin-top:14px"><button class="ghost" id="gprev" ${idx<=0?'disabled':''}>◀ Sebelum</button><button id="gnext" ${idx<0||idx>=ORDER.length-1?'disabled':''}>Seterusnya ▶</button></div>
+    <div class="ctl" style="margin-top:14px"><button class="ghost" id="gprev" ${idx<=0?'disabled':''}>◀ Sebelum</button><button id="gnext" ${idx<0||idx>=ORDER.length-1?'disabled':''}>Seterusnya ▶</button><button class="ghost gshare" type="button" data-id="${esc(id)}" data-n="${esc(p.n)}">Kongsi tokoh</button></div>
   </div>`;
   document.querySelectorAll('#gdetail .phbox').forEach(b=>phPaint(b));
   geoInit(document.querySelector('#gdetail .geomap'),p);
@@ -1659,6 +1659,7 @@ function mtSelect(id,center){
   if(!unfolded&&mt.L&&document.getElementById('mtLayer')) mtHilite(); else mtRender();
   if(center) mtFocus(id);
   ORDER=mt.order.slice(); show(id);
+  figHash(id);
   const sh=document.getElementById('mtSheet');
   sh.hidden=!mt.full;
   if(mt.full) sh.innerHTML=`<button class="mtx" id="mtX" aria-label="Close card" title="Tutup">×</button><div class="dtop"><b style="font-size:20px">${esc(p.n)}</b><span class="dar" style="font-size:26px">${esc(p.ar)}</span></div><p class="pd" style="margin:4px 0 8px;font-size:13px">${esc(p.alt)}${p.age?' · '+esc(p.age):''}</p><div class="phbox" data-ph="${esc(p.id)}"></div><p class="pd" style="font-size:13.5px">${esc(p.notes[0])}</p><div class="ctl" style="margin-top:10px"><button id="mtMore">Butiran penuh</button></div>`;
@@ -2867,13 +2868,39 @@ function showTab(id,push){
   if(!TABS.includes(id)) id='pokok';
   TABS.forEach(t=>document.getElementById('tab-'+t).classList.toggle('on',t===id));
   document.querySelectorAll('.ntabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id));
-  if(push && location.hash!=='#'+id){ try{ history.replaceState(null,'','#'+id); }catch(e){} }
+  if(push && location.hash!=='#'+id){ try{ history.replaceState(null,'','#'+id); }catch(e){} document.title='Jejak Samawi'; }
   window.scrollTo(0,0); if(id==='pokok') initTree(); if(id==='peta') pmInit(); if(id==='bangsa') jbInit(); if(id==='bahasa') ebInit();
 }
 document.querySelectorAll('.ntabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab,true)));
 document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.goto,true)));
-window.addEventListener('hashchange',()=>showTab(location.hash.slice(1),false));
-showTab(location.hash.slice(1)||'pokok',false);
+// Deep links: #<tab> opens a tab, #<figure id> (e.g. #nuh) opens that figure's card.
+function figUrl(id){ return location.origin+location.pathname+'#'+encodeURIComponent(id); }
+function figHash(id){
+  if(!by[id]) return;
+  if(decodeURIComponent(location.hash.slice(1))!==id){ try{ history.replaceState(null,'','#'+encodeURIComponent(id)); }catch(e){} }
+  document.title=by[id].n+' · Jejak Samawi';
+}
+function openFigure(id){
+  cur=id; showTab('pokok',false);
+  setTimeout(()=>{ mtSelect(id,true); figHash(id);
+    const d=document.getElementById('gdetail'); if(d) d.scrollIntoView({behavior:'smooth',block:'start'}); },120);
+}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(h&&!TABS.includes(h)&&by[h]) return openFigure(h);
+  document.title='Jejak Samawi';
+  showTab(h||'pokok',false);
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.gshare'); if(!b) return;
+  const url=figUrl(b.dataset.id), title=b.dataset.n+' · Jejak Samawi';
+  if(navigator.share){ try{ await navigator.share({title,url}); return; }catch(err){ if(err&&err.name==='AbortError') return; } }
+  try{ await navigator.clipboard.writeText(url); }
+  catch(err){ const t=document.createElement('textarea'); t.value=url; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); }catch(_){} t.remove(); }
+  const old=b.textContent; b.textContent='Link disalin ✓'; setTimeout(()=>{ b.textContent=old; },1800);
+});
+window.addEventListener('hashchange',route);
+route();
 }
 
 </script>
