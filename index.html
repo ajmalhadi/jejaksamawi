@@ -640,7 +640,16 @@ body.noscroll{overflow:hidden}
 .eblab.grp{font-weight:800;color:var(--c)}.eblab.dead{opacity:.62}.eblab.trad{border-style:dashed;border-color:#F2DFB4;color:#F2DFB4}
 .eblab.on{background:var(--c,#DCEB94);color:#141A22;opacity:1}.eblab.trad.on{background:#F2DFB4;color:#141A22}
 .ebring{position:absolute;left:0;top:0;font-size:10.5px;color:var(--muted);opacity:.75;white-space:nowrap}
-.ebfams{display:inline-flex;flex-wrap:wrap;gap:6px}.ebfams .rchip i{display:inline-block;width:10px;height:10px;border-radius:3px;border:2px solid currentColor;margin-right:6px;vertical-align:-1px}.ebfams .rchip.on i{background:currentColor}.ebfams .rchip:not(.on){opacity:.55;text-decoration:line-through}
+.ebfamw{position:relative}.ebfamw>.rchip b{color:var(--lime)}
+.ebfampop{position:absolute;left:0;top:calc(100% + 6px);z-index:20;width:min(320px,86vw);max-height:min(60vh,420px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.ebfampop[hidden]{display:none}
+.ebfampop .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:12.5px;color:var(--muted)}
+.ebfampop input[type=search]{width:100%;margin:2px 0 8px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.ebfampop h4{margin:10px 4px 4px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.ebfampop .row{display:flex;align-items:center;gap:8px;padding:4px;border-radius:8px}.ebfampop .row:hover{background:var(--surface-2)}
+.ebfampop label{flex:1;display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer;font-size:14px;color:var(--ink)}
+.ebfampop input[type=checkbox]{width:18px;height:18px;accent-color:#DCEB94}
+.ebfampop .solo{font-size:12px;padding:4px 9px}
 .ebring.compass{font-size:12px;font-weight:700;color:var(--ink-2);opacity:.6}
 .ebload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:20px}
 .ebside{border-left:1px solid var(--line);padding:16px;overflow:auto;max-height:620px;font-size:14px}
@@ -2516,6 +2525,7 @@ const eb={built:false,sel:null,focus:'__hutan',hover:null,trad:false,labels:'aut
 const EB_FOREST='__hutan', EB_Y0=-12500, EB_Y1=2026, EB_SOMA=7, EB_R=175, EB_GAP=70;
 // Family order (labels, legend, search): west to east by homeland region; families not listed go last.
 const EB_FAMORDER=['afroasiatik','indoeropah','austronesia'];
+const EB_FAMREGION={afroasiatik:'Afrika & Asia Barat',indoeropah:'Eropah & Asia Selatan',austronesia:'Asia Tenggara & Pasifik'};
 function ebFamOrd(id){ const i=EB_FAMORDER.indexOf(id); return i<0?EB_FAMORDER.length:i; }
 // camera distance that fits the whole forest in the stage (vertical fov 38°: visible height = 0.689 × distance)
 function ebHD(){ const s=document.getElementById('ebStage'); const a=s&&s.clientHeight?s.clientWidth/s.clientHeight:1.4; if(!eb.box) return 600;
@@ -2770,7 +2780,7 @@ function ebCard(id){ const box=document.getElementById('ebCardBody'); if(!box) r
     <p>Setiap <b>keluarga bahasa</b> ialah satu neuron, dan badan selnya ialah bahasa induk keluarga itu. Setiap bahasa diletakkan pada <b>kawasannya di peta dunia</b>: kiri ke kanan ialah barat ke timur, belakang ke hadapan ialah utara ke selatan. Kumpulan bahasa yang tiada titik sendiri diletakkan di tengah-tengah cabangnya.</p>
     <p><b>Tekan satu neuron atau dahan untuk membukanya.</b> Cabang-cabangnya akan menyala, dan yang lain bertukar kelabu. Laluan di atas model (contohnya Hutan Bahasa › Austronesia › … › Melayu Klasik) membawa anda kembali ke tahap sebelumnya.</p>
     <p>Dahan tumbuh <b>ke atas mengikut masa</b>. Lapisan bergaris putus-putus menandakan tahun, peta dunia di lantai menunjukkan kawasan setiap bahasa, dan zaman kebelakangan diregangkan supaya cabang terkini tidak bersesak. Bahasa yang masih dituturkan sampai ke aras hari ini. Dahan pendek dan pudar ialah bahasa yang telah pupus. Garis lime putus-putus yang melengkung ke atas ialah <b>sentuhan</b> antara bahasa, bukan keturunan. Contohnya tulisan Jawi, yang menghubungkan bahasa Arab dengan bahasa Melayu, serta kata pinjaman Sanskrit dan Parsi dalam bahasa Melayu.</p>
-    <p class="ebmuted">Seret untuk memutar model. Tahan Shift sambil menyeret, seret dengan butang kanan tetikus atau gerakkan dua jari untuk mengalihkan pandangan. Zum dengan roda, cubit, klik dua kali atau butang + / −. ⛶ atau kekunci F untuk skrin penuh. Lapisan tradisi (al-Quran dan Bible) boleh dibuka dengan butangnya. Butang nama keluarga di bahagian atas menyembunyikan atau memaparkan semula keluarga itu, dan butang “Peta dunia” menyembunyikan atau memaparkan peta di lantai model.</p>`; return; }
+    <p class="ebmuted">Seret untuk memutar model. Tahan Shift sambil menyeret, seret dengan butang kanan tetikus atau gerakkan dua jari untuk mengalihkan pandangan. Zum dengan roda, cubit, klik dua kali atau butang + / −. ⛶ atau kekunci F untuk skrin penuh. Lapisan tradisi (al-Quran dan Bible) boleh dibuka dengan butangnya. Butang “Keluarga” di bahagian atas membuka senarai keluarga bahasa: nyahtanda untuk menyembunyikan satu keluarga, atau tekan “Ini sahaja” untuk memaparkan satu keluarga sahaja, dan butang “Peta dunia” menyembunyikan atau memaparkan peta di lantai model.</p>`; return; }
   const t=EB_TRAD.find(x=>x.id===id);
   if(t){ box.innerHTML=`<div class="eyebrow" style="color:#F2DFB4">Lapisan tradisi · bukan dapatan linguistik</div><h3 class="ebh">${esc(t.n)}</h3><p>${esc(t.txt)}</p>
     ${t.tok?`<div class="ebtok"><b>Dalam Pokok Induk:</b> <button type="button" class="rchip" data-tok="${esc(t.tok)}">${esc(eb.tokName(t.tok))} →</button></div>`:''}${ebRefs(t.refs)}`; return; }
@@ -2813,7 +2823,7 @@ function ebInit(){ const pane=document.getElementById('tab-bahasa'); if(!pane||e
    <div class="ttl"><span class="eyebrow" style="color:var(--lime)">Jejak Samawi</span><b>Evolusi Bahasa</b><small id="ebCount">Memuatkan data…</small></div>
    <div class="ebctl">
     <div class="xsrch" id="ebSearch"></div>
-    <span class="ebfams" id="ebFams" role="group" aria-label="Keluarga bahasa yang dipaparkan"></span>
+    <span class="ebfamw"><button type="button" class="rchip" id="ebFamBtn" aria-haspopup="true" aria-expanded="false" aria-controls="ebFamPop">Keluarga: <b id="ebFamN"></b> ▾</button><div class="ebfampop" id="ebFamPop" hidden></div></span>
     <button type="button" class="rchip on" id="ebMap" aria-pressed="true">Peta dunia</button>
     <button type="button" class="rchip" id="ebTrad">Lapisan tradisi</button>
     <select id="ebLab" class="rsort" aria-label="Label"><option value="auto" selected>Label: automatik</option><option value="all">Label: semua</option><option value="none">Label: tiada</option></select>
@@ -2849,12 +2859,28 @@ function ebInit(){ const pane=document.getElementById('tab-bahasa'); if(!pane||e
   const go=()=>{ document.getElementById('ebLoad').remove(); try{ ebBuild(); }catch(err){ document.getElementById('ebStage').innerHTML='<div class="ebload">Model 3D tidak dapat dipaparkan pada peranti ini. Gunakan senarai teks di bawah.</div>'; console.error(err); return; }
     document.getElementById('ebTrad').onclick=e=>{ eb.trad=!eb.trad; e.currentTarget.classList.toggle('on',eb.trad); ebApply(); };
     document.getElementById('ebMap').onclick=e=>{ eb.mapOn=!eb.mapOn; e.currentTarget.classList.toggle('on',eb.mapOn); e.currentTarget.setAttribute('aria-pressed',eb.mapOn); ebApply(); };
-    const fams=document.getElementById('ebFams');
-    fams.innerHTML=eb.roots.map(r=>`<button type="button" class="rchip on" data-fam="${esc(r.id)}" aria-pressed="true" title="Tunjuk atau sembunyikan keluarga ini"><i></i>${esc(ebShort(r))}</button>`).join('');
-    fams.onclick=e=>{ const b=e.target.closest('[data-fam]'); if(!b) return; const id=b.dataset.fam, hide=!eb.hid.has(id);
-      if(hide&&eb.hid.size>=eb.roots.length-1) return; // keep at least one family on screen
-      if(hide) eb.hid.add(id); else eb.hid.delete(id); b.classList.toggle('on',!hide); b.setAttribute('aria-pressed',!hide);
-      const f=eb.focus!==EB_FOREST&&eb.by[eb.focus]; if(hide&&f&&f.famRoot.id===id){ eb.sel=null; ebCard(null); ebFocus(EB_FOREST,true); } else ebApply(); };
+    // Family filter: one dropdown, families grouped by homeland region; "Ini sahaja" shows one family alone
+    const famBtn=document.getElementById('ebFamBtn'), famPop=document.getElementById('ebFamPop'), famN=document.getElementById('ebFamN');
+    const famSet=hid=>{ eb.hid=hid; famN.textContent=`${eb.roots.length-hid.size}/${eb.roots.length}`;
+      famPop.querySelectorAll('input[data-fam]').forEach(c=>{ c.checked=!hid.has(c.dataset.fam); });
+      const f=eb.focus!==EB_FOREST&&eb.by[eb.focus]; if(f&&hid.has(f.famRoot.id)){ eb.sel=null; ebCard(null); ebFocus(EB_FOREST,true); } else ebApply(); };
+    const groups=[]; eb.roots.forEach(r=>{ const g=EB_FAMREGION[r.id]||'Lain-lain'; let x=groups.find(q=>q.g===g); if(!x) groups.push(x={g,rs:[]}); x.rs.push(r); });
+    famPop.innerHTML=`<div class="hd"><span>Keluarga bahasa yang dipaparkan</span><button type="button" class="rchip" data-all="1">Semua</button></div>`
+      +(eb.roots.length>8?`<input type="search" placeholder="Cari keluarga…" aria-label="Cari keluarga bahasa">`:'')
+      +groups.map(q=>`<div class="grp"><h4>${esc(q.g)}</h4>${q.rs.map(r=>`<div class="row" data-name="${esc(ebShort(r).toLowerCase())}"><label><input type="checkbox" data-fam="${esc(r.id)}" checked>${esc(ebShort(r))}</label><button type="button" class="rchip solo" data-solo="${esc(r.id)}">Ini sahaja</button></div>`).join('')}</div>`).join('');
+    const famOpen=on=>{ famPop.hidden=!on; famBtn.setAttribute('aria-expanded',on); famBtn.classList.toggle('on',on); };
+    famBtn.onclick=e=>{ e.stopPropagation(); famOpen(famPop.hidden); };
+    famPop.addEventListener('click',e=>{ e.stopPropagation(); const solo=e.target.closest('[data-solo]');
+      if(solo) return famSet(new Set(eb.roots.map(r=>r.id).filter(id=>id!==solo.dataset.solo)));
+      if(e.target.closest('[data-all]')) return famSet(new Set()); });
+    famPop.addEventListener('change',e=>{ const c=e.target.closest('input[data-fam]'); if(!c) return; const hid=new Set(eb.hid);
+      if(c.checked) hid.delete(c.dataset.fam); else { if(hid.size>=eb.roots.length-1){ c.checked=true; return; } hid.add(c.dataset.fam); } // keep at least one family
+      famSet(hid); });
+    famPop.addEventListener('input',e=>{ if(e.target.type!=='search') return; const q=e.target.value.trim().toLowerCase();
+      famPop.querySelectorAll('.row').forEach(r=>{ r.hidden=!!q&&!r.dataset.name.includes(q); }); famPop.querySelectorAll('.grp').forEach(g=>{ g.hidden=![...g.querySelectorAll('.row')].some(r=>!r.hidden); }); });
+    document.addEventListener('click',()=>{ if(!famPop.hidden) famOpen(false); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!famPop.hidden){ famOpen(false); famBtn.focus(); } });
+    famSet(eb.hid);
     document.getElementById('ebLab').onchange=e=>{ eb.labels=e.target.value; };
     document.getElementById('ebRot').onclick=()=>{ eb.rot=!eb.rot; eb.tilt=eb.tilt||eb.rot; if(eb.rot&&Math.abs(eb.pitch)<.05) eb.pitch=.18; ebRotBtn(); };
     const fit=()=>{ eb.goal={tgt:new THREE.Vector3(eb.home.x,eb.home.y,0),dist:ebHD()}; eb.yaw=eb.home.yaw; eb.pitch=eb.home.pitch; eb.rot=false; eb.tilt=true; ebRotBtn(); };
