@@ -29,7 +29,7 @@
 <meta name="twitter:title" content="Jejak Samawi: Pokok Salasilah Samawi">
 <meta name="twitter:description" content="Dari Adam hingga hari ini. Lebih 5,000 tokoh, setiap satu dengan rujukan.">
 <meta name="twitter:image" content="https://jejaksamawi.my/og-image.png">
-<meta name="claude:search" content="Peta salasilah interaktif tradisi samawi: pokok induk dari Adam dan Nuh hingga dinasti Islam, dengan kad bersumber bagi setiap tokoh. Tab Jadual Bangsa memaparkan Sungai Bangsa, jalur masa bangsa-bangsa dari zaman purba hingga kini dengan perubahan nama, bahasa dan hubungan antara bangsa. Ada peta dunia dan senarai rujukan. Seumpama pokok keluarga dan atlas sejarah bertema gelap. Tab Evolusi Bahasa memaparkan keluarga bahasa sebagai hutan neuron 3D bersumber yang meletakkan setiap bahasa pada kawasannya di peta dunia dan tumbuh ke atas mengikut masa, dengan garis sentuhan merentas keluarga: Afro-Asiatik (Semitik, Mesir, Berber, Kushitik, Chadik), Austronesia (Formosa hingga Melayu dan Polinesia) dan Indo-Eropah (Anatolia, Indo-Iran, Yunani, Italik, Germanik, Keltik, Balto-Slavik, Armenia, Albania dan Tokharia: Hitti, Sanskrit, Parsi, Yunani, Latin, Rumantik, Inggeris, Jerman, Irlandia, Rusia, Lithuania, Armenia dan Albania).">
+<meta name="claude:search" content="Peta salasilah interaktif tradisi samawi: pokok induk dari Adam dan Nuh hingga dinasti Islam, dengan kad bersumber bagi setiap tokoh. Tab Jadual Bangsa memaparkan Sungai Bangsa, jalur masa bangsa-bangsa dari zaman purba hingga kini dengan perubahan nama, bahasa dan hubungan antara bangsa. Ada peta dunia dan senarai rujukan. Seumpama pokok keluarga dan atlas sejarah bertema gelap. Tab Evolusi Bahasa memaparkan keluarga bahasa sebagai hutan neuron 3D bersumber yang meletakkan setiap bahasa pada kawasannya di peta dunia dan tumbuh ke atas mengikut masa, dengan garis sentuhan merentas keluarga: Afro-Asiatik (Semitik, Mesir, Berber, Kushitik, Chadik), Austronesia (Formosa hingga Melayu dan Polinesia) dan Indo-Eropah (Anatolia, Indo-Iran, Yunani, Italik, Germanik, Keltik, Balto-Slavik, Armenia, Albania dan Tokharia: Hitti, Sanskrit, Parsi, Yunani, Latin, Rumantik, Inggeris, Jerman, Irlandia, Rusia, Lithuania, Armenia dan Albania) dan Turkik (Bolgar dan Turkik Umum: Chuvash, Turki Kuno Orkhon, Uyghur Lama, Khalaj dan Yugur Barat).">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap">
 <style>
 :root{
@@ -2635,8 +2635,8 @@ function ebCT(t){ return EB_CTYPE[t]||EB_CTYPE.loan; }
 const eb={built:false,sel:null,focus:'__hutan',hover:null,trad:false,labels:'auto',rot:false,yr:2026,play:0,hid:new Set(),mapOn:true,ctHid:new Set()};
 const EB_FOREST='__hutan', EB_Y0=-12500, EB_Y1=2026, EB_SOMA=7, EB_R=175, EB_GAP=70;
 // Family order (labels, legend, search): west to east by homeland region; families not listed go last.
-const EB_FAMORDER=['afroasiatik','indoeropah','austronesia'];
-const EB_FAMREGION={afroasiatik:'Afrika & Asia Barat',indoeropah:'Eropah & Asia Selatan',austronesia:'Asia Tenggara & Pasifik'};
+const EB_FAMORDER=['afroasiatik','indoeropah','turkik','austronesia'];
+const EB_FAMREGION={afroasiatik:'Afrika & Asia Barat',indoeropah:'Eropah & Asia Selatan',turkik:'Asia Tengah & Utara',austronesia:'Asia Tenggara & Pasifik'};
 function ebFamOrd(id){ const i=EB_FAMORDER.indexOf(id); return i<0?EB_FAMORDER.length:i; }
 // camera distance that fits the whole forest in the stage (vertical fov 38°: visible height = 0.689 × distance)
 function ebHD(){ const s=document.getElementById('ebStage'); const a=s&&s.clientHeight?s.clientWidth/s.clientHeight:1.4; if(!eb.box) return 600;
