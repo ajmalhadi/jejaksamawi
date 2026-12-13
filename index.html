@@ -547,11 +547,12 @@ body.noscroll{overflow:hidden}
 .pmcard .pmstage{height:600px}
 .pmchips{margin:0!important;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(20,26,34,.6)}
 .pmchips .rchip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:0}
-#pmSvg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;background:#0f1520}
-#pmSvg:active{cursor:grabbing}
-#pmSvg .pmc path{cursor:pointer}
-#pmSvg .pmb{cursor:pointer}
-#pmSvg .pmb text{pointer-events:none;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;fill:#141A22}
+#pmGl,#pmOv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pmOv{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#pmOv:active{cursor:grabbing}
+.pmstage{background:radial-gradient(ellipse at 50% 45%,#162033 0%,#0b1018 70%)}
+#pmStage:has(#pmSheet:not([hidden])) .pmleg{display:none}
+.pgfail{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted)}
 .pminfo{position:absolute;left:12px;top:12px;max-width:70%;padding:5px 10px;border-radius:8px;background:rgba(15,21,32,.88);border:1px solid var(--line);font-size:12.5px;color:#DCEB94;pointer-events:none}
 .pminfo[hidden]{display:none}
 .pmsheet{max-height:calc(100% - 28px);overflow:auto;max-width:420px}
@@ -587,15 +588,9 @@ body.noscroll{overflow:hidden}
 #refchips.refmenu .rchip:hover{background:#232c3b}
 #refchips.refmenu .rchip.on{background:#2a3446;color:#DCEB94}
 #refchips.refmenu .rchip b{margin-left:auto;opacity:.7;font-weight:500}
-/* Peta Induk is on hold: hide its content and show a coming-soon panel */
-#tab-peta > *{display:none!important}
-#tab-peta > .pmsoon{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:50vh;text-align:center;opacity:.85}
 .pmsoon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:50vh;text-align:center;opacity:.85}
 .pmsoon h2{margin:0;font-size:28px}
 .pmsoon p{margin:0;opacity:.7}
-.pmgo{display:none!important}
-#pmSvg .pmlab{fill:#E8EEF7;paint-order:stroke;stroke:#0f1520;stroke-linejoin:round;pointer-events:none;font-weight:500}
-#pmSvg.pmz2 .pmc path{fill-opacity:.55}
 .pmdd{position:relative}
 .pmhbtn{height:38px;padding:0 14px;font-size:13.5px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:7px}
 .pmhbtn i{width:9px;height:9px;border-radius:50%;display:inline-block}
@@ -803,7 +798,7 @@ body.noscroll{overflow:hidden}
 <section>
  <div class="eyebrow">Jejak Samawi · Peta tamadun</div>
  <h2>Peta Induk</h2>
- <p class="sub">Semua lokasi daripada kad Pokok Induk di atas satu peta. Bulatan ialah tapak yang ada titik khusus, dan saiznya ikut bilangan tokoh. Negara berwarna menunjukkan tokoh yang dikaitkan dengan negara itu, termasuk yang tiada titik khusus. Tekan bulatan atau negara untuk melihat senarai tokoh, kemudian buka kadnya.</p>
+ <p class="sub">Semua lokasi daripada kad Pokok Induk di atas sebuah glob 3D. Seret untuk memusingkan glob dan zum untuk mendekati sesuatu kawasan. Negara berwarna menunjukkan tokoh yang dikaitkan dengan negara itu, dan warna yang lebih terang bermakna lebih ramai tokoh. Tekan sesebuah negara untuk melihat senarai tokohnya, kemudian buka kadnya.</p>
  <div class="card mtcard pmcard" id="pmCard">
   <div class="mthead">
    <div class="ttl"><span class="eyebrow" style="color:var(--lime)">Jejak Samawi</span><b>Peta Induk</b><small id="pmStats"></small></div>
@@ -811,9 +806,9 @@ body.noscroll{overflow:hidden}
    <div class="pmdd"><button type="button" class="rchip pmhbtn" id="pmRegBtn" aria-haspopup="true">Tamadun: Semua ▾</button><div class="pmmenu" id="pmChips" role="menu" aria-label="Tapis ikut tamadun" hidden></div></div>
    <button type="button" class="rchip pmhbtn" id="pmTlBtn">Garis masa</button>
   </div>
-  <div class="mtstage pmstage" id="pmStage"><svg id="pmSvg" role="img" aria-label="Peta dunia lokasi tokoh Jejak Samawi"><g class="pmc"></g><g class="pmp"></g></svg><div class="pminfo" id="pmInfo" hidden></div><div class="pmzoom" id="pmTools"><button data-a="in" aria-label="Zum masuk" title="Zum masuk">+</button><button data-a="out" aria-label="Zum keluar" title="Zum keluar">−</button><button data-a="fit" aria-label="Muat semua" title="Muat semua">⤢</button><button data-a="full" id="pmFullBtn" aria-label="Skrin penuh" title="Skrin penuh">⛶</button></div><div class="pmleg"><button type="button" id="pmLegBtn" aria-expanded="false">Panduan warna</button><div id="pmLegList" hidden></div></div><div class="mtsheet pmsheet" id="pmSheet" hidden></div></div>
+  <div class="mtstage pmstage" id="pmStage"><canvas id="pmGl" aria-hidden="true"></canvas><canvas id="pmOv" role="img" aria-label="Glob 3D lokasi tokoh Jejak Samawi"></canvas><div class="pminfo" id="pmInfo" hidden></div><div class="pmzoom" id="pmTools"><button data-a="in" aria-label="Zum masuk" title="Zum masuk">+</button><button data-a="out" aria-label="Zum keluar" title="Zum keluar">−</button><button data-a="fit" aria-label="Muat semua" title="Muat semua">⤢</button><button data-a="full" id="pmFullBtn" aria-label="Skrin penuh" title="Skrin penuh">⛶</button></div><div class="pmleg"><button type="button" id="pmLegBtn" aria-expanded="false">Panduan warna</button><div id="pmLegList" hidden></div></div><div class="mtsheet pmsheet" id="pmSheet" hidden></div></div>
   <div class="pmtl" id="pmTlBox" hidden><b id="pmYl"></b><input id="pmT" type="range" min="0" max="1000" step="1" aria-label="Tahun"><select id="pmW" class="rsort" aria-label="Julat tahun"><option value="25">±25 tahun</option><option value="50">±50 tahun</option><option value="100" selected>±100 tahun</option><option value="250">±250 tahun</option><option value="500">±500 tahun</option></select><label style="display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink-2);cursor:pointer"><input type="checkbox" id="pmLeg" checked>Tunjuk legenda</label><button type="button" class="rchip" id="pmPlay">▶ Main</button></div>
-  <div class="plegend"><span>Saiz bulatan = bilangan tokoh · warna = tamadun dominan · negara lebih terang = lebih ramai tokoh</span><span>Klik dua kali, roda atau cubit untuk zum · seret untuk gerak · tekan negara untuk zum ke negara itu</span></div>
+  <div class="plegend"><span>Negara lebih terang = lebih ramai tokoh · warna titik dalam senarai = tamadun</span><span>Seret untuk memusingkan glob · roda, cubit atau klik dua kali untuk zum · tekan negara untuk terbang ke negara itu</span></div>
  </div>
  <p class="refwarn" id="pmNote"></p>
 </section>
@@ -2098,48 +2093,155 @@ function pmYrNote(id){ const p=by[id], base=esc(p.yr||p.era||'');
   return base; }
 const pmOk=id=>{ if(pm.reg&&pm.nreg[id]!==pm.reg) return false; if(pm.tl){ if(pm.leg[id]) return pm.showLeg&&pm.G!==1; if(pm.G!=null) return pm.pre[id]===pm.G; const y=pm.yrs[id]; if(!y||y[1]<pm.Y-pm.win||y[0]>pm.Y+pm.win) return false; } return true; };
 const pmEl=id=>document.getElementById(id);
-function pmAr(){ const s=pmEl('pmSvg'); return (s.clientHeight||500)/(s.clientWidth||800); }
-const PMZMAX=240; // up to 240x the world view
-function pmZoomSync(){ const ww=pmWorld().w, k=Math.max(1,ww/pm.V.w), z=pmEl('pmZ'), l=pmEl('pmZl'); if(z&&document.activeElement!==z) z.value=Math.round(Math.log(k)/Math.log(PMZMAX)*100); if(l) l.textContent=(k<10?k.toFixed(1):Math.round(k))+'×'; }
-function pmClamp(v){ const ar=pmAr(); v.w=Math.min(Math.max(v.w,pmWorld().w/PMZMAX),Math.max(760,330/ar)); const h=v.w*ar;
-  v.x=Math.min(Math.max(v.x,-v.w*.5),720-v.w*.5); v.y=Math.min(Math.max(v.y,-h*.5),330-h*.5); return v; }
-function pmBox(x0,y0,x1,y1,pad){ const ar=pmAr(); let w=Math.max(x1-x0+pad*2,(y1-y0+pad*2)/ar,14); return {x:(x0+x1)/2-w/2,y:(y0+y1)/2-w*ar/2,w}; }
-const pmWorld=()=>pmBox(0,8,720,318,0);
-let _pmRaf=0, _pmAnim=0;
-function pmApply(){ if(_pmRaf) return; _pmRaf=requestAnimationFrame(()=>{ _pmRaf=0; const V=pm.V; if(!V) return; pmEl('pmSvg').setAttribute('viewBox',`${V.x} ${V.y} ${V.w} ${V.w*pmAr()}`); pmPins(); pmZoomSync(); }); }
-function pmGo(T,ms=450){ T=pmClamp({...T}); const S={...pm.V}, t0=performance.now(); cancelAnimationFrame(_pmAnim);
-  const st=now=>{ const k=Math.min(1,(now-t0)/ms), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; pm.V={x:S.x+(T.x-S.x)*e,y:S.y+(T.y-S.y)*e,w:S.w+(T.w-S.w)*e}; pmApply(); if(k<1) _pmAnim=requestAnimationFrame(st); };
-  _pmAnim=requestAnimationFrame(st); }
-function pmPaintC(){ const ids={}; for(const iso in pm.ctry){ let n=0; pm.ctry[iso].forEach(id=>{ if(pmOk(id)) n++; }); ids[iso]=n; }
-  pmEl('pmSvg').querySelectorAll('.pmc path').forEach(e=>{ const iso=e.dataset.iso, n=ids[iso]||0, on=iso===pm.selC;
-    e.setAttribute('fill',n?`rgba(220,235,148,${(.1+.42*Math.min(1,Math.log10(n+1)/2.4)).toFixed(3)})`:'#232c3b');
-    e.setAttribute('stroke',on?'#DCEB94':n?'rgba(220,235,148,.55)':'#3a475d'); e.setAttribute('stroke-width',on?1.6:n?.7:.5); });
-  pm.cn=ids; }
-function pmPins(){
-  // Zoom tiers: world view = small dots over the country shading; region = larger dots; close-up = single sites with names.
-  const svg=pmEl('pmSvg'), W=svg.clientWidth||800, V=pm.V, u=V.w/W, H=V.w*pmAr(), zk=pmWorld().w/V.w, tier=zk<2.5?0:zk<10?1:2, cell=(tier===0?24:tier===1?30:16)*u, bins=new Map();
-  svg.classList.toggle('pmz0',tier===0); svg.classList.toggle('pmz2',tier===2);
-  const fo=pm.focus;
-  pm.sites.forEach(s=>{ if(s.x<V.x-cell||s.x>V.x+V.w+cell||s.y<V.y-cell||s.y>V.y+H+cell) return;
-    const its=s.items.filter(t=>pmOk(t.id)); if(!its.length) return;
-    const key=Math.floor(s.x/cell)+'_'+Math.floor(s.y/cell); let b=bins.get(key);
-    if(!b){ b={sites:[],ids:new Set(),sx:0,sy:0,w:0,rc:{},hit:false}; bins.set(key,b); }
-    b.sites.push(s); its.forEach(t=>{ b.ids.add(t.id); b.rc[pm.nreg[t.id]]=(b.rc[pm.nreg[t.id]]||0)+1; if(t.id===fo) b.hit=true; });
-    b.sx+=s.x*its.length; b.sy+=s.y*its.length; b.w+=its.length; });
-  pm.bins=[...bins.values()].sort((a,b)=>b.ids.size-a.ids.size);
-  let h='', lab='';
-  for(let i=pm.bins.length-1;i>=0;i--){ const b=pm.bins[i], n=b.ids.size, x=b.sx/b.w, y=b.sy/b.w;
-    const reg=Object.entries(b.rc).sort((a,c)=>c[1]-a[1])[0][0]; b.reg=reg;
-    const r=(tier===0?Math.min(7,2.4+1.05*Math.sqrt(n)):tier===1?Math.min(16,3.5+1.6*Math.sqrt(n)):Math.min(12,4+1.2*Math.sqrt(n)))*u;
-    const dim=fo&&!b.hit;
-    h+=`<g class="pmb" data-b="${i}" opacity="${dim?.28:1}">${b.hit?`<circle cx="${x}" cy="${y}" r="${r+5*u}" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/>`:''}<circle cx="${x}" cy="${y}" r="${r}" fill="${PMCOL[reg]}" fill-opacity="${tier===0?.8:.9}" stroke="#0f1520" stroke-width="${tier===0?1:1.4}" vector-effect="non-scaling-stroke"/></g>`;
-    if(tier===2&&b.sites.length===1&&pm.bins.length<=80) lab+=`<text class="pmlab" x="${x+r+3*u}" y="${y+3.5*u}" font-size="${10.5*u}" stroke-width="${2.6*u}">${esc(b.sites[0].places[0])}</text>`; }
-  svg.querySelector('.pmp').innerHTML=h+lab;
+// ---------- Peta: 3D globe (three.js r128) ----------
+// The globe is one textured sphere (country fills painted on a canvas), border and graticule lines on top,
+// and a 2D overlay canvas for the site pins and labels so they stay crisp and keep a fixed screen size.
+const pg={ready:false,failed:false,lon:40,lat:28,d:2.9,spin:true,raf:0,fly:null,W:0,H:0,bins:[],cellLvl:null,binsDirty:true,sig:'',hov:null,
+  R:null,S:null,C:null,globe:null,tex:null,cv:null,cx:null,pk:null,pkData:null,paths:[],rings:[],selLine:null,ov:null,oc:null,dpr:1,last:0};
+const PG_PINS=false; // site circles are hidden; countries carry the information
+const PG_DMIN=1.006, PG_DMAX=6, PG_FOV=38, PG_HOME={lon:40,lat:28,d:2.9};
+const PG_TAN=Math.tan(PG_FOV*Math.PI/360);
+// Home distance: the whole globe fits the narrower side of the view (portrait phones need to stand further back).
+const pgHomeD=()=>{ const a=(pg.W||800)/(pg.H||500), t=Math.min(PG_TAN,PG_TAN*a); return Math.min(PG_DMAX,Math.max(PG_HOME.d,1.12/Math.sin(Math.atan(t)))); };
+const pgV=(lon,lat,r=1)=>{ const ph=(lon+180)*Math.PI/180, th=(90-lat)*Math.PI/180; return [-Math.cos(ph)*Math.sin(th)*r, Math.cos(th)*r, Math.sin(ph)*Math.sin(th)*r]; };
+const pgLL=(x,y,z)=>{ const lat=Math.asin(Math.max(-1,Math.min(1,y)))*180/Math.PI; let lon=Math.atan2(z,-x)*180/Math.PI-180; if(lon<-180) lon+=360; return [lon,lat]; };
+// Degrees of surface per screen pixel at the centre of the view.
+const pgDegPx=()=>(pg.d-1)*2*PG_TAN/(pg.H||600)*180/Math.PI;
+const pgTier=()=>pg.d>2.2?0:pg.d>1.25?1:2;
+function pgParse(d){ const rings=[]; let cur=null;
+  d.replace(/([MLZ])([^MLZ]*)/g,(_,c,a)=>{ if(c==='Z'){ if(cur&&cur.length) cur.closed=true; return ''; }
+    const n=a.trim().split(/[\s,]+/).map(Number); if(c==='M'){ cur=[]; rings.push(cur); }
+    for(let i=0;i+1<n.length;i+=2) cur.push([n[i]/2-180,90-n[i+1]/2]); return ''; });
+  return rings; }
+// Great-circle-ish segments: long edges are split so that lines hug the sphere instead of cutting under it.
+// Edges along the map frame (date line cut, south edge of Antarctica) are skipped.
+function pgSegs(rings,r){ const out=[];
+  rings.forEach(g=>{ const pts=g.closed?[...g,g[0]]:g;
+    for(let i=1;i<pts.length;i++){ const a=pts[i-1], b=pts[i];
+      if(Math.abs(a[0]-b[0])>180) continue;
+      if(Math.abs(a[0])>179.8&&Math.abs(b[0])>179.8&&Math.abs(a[0]-b[0])<.01) continue;
+      if(a[1]<-89.8&&b[1]<-89.8) continue;
+      const n=Math.max(1,Math.ceil(Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]))/1.5)); let p=pgV(a[0],a[1],r);
+      for(let k=1;k<=n;k++){ const t=k/n, q=pgV(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,r); out.push(p[0],p[1],p[2],q[0],q[1],q[2]); p=q; } } });
+  return out; }
+function pgLines(arr,col,op){ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));
+  return new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:col,transparent:op<1,opacity:op})); }
+function pgThree(){ return new Promise((ok,no)=>{ if(window.THREE) return ok(); let s=document.querySelector('script[data-three]');
+  if(!s){ s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; s.dataset.three='1'; document.head.appendChild(s); }
+  s.addEventListener('load',()=>ok()); s.addEventListener('error',no); }); }
+function pgFail(msg){ pg.failed=true; const st=pmEl('pmStage'); let m=st.querySelector('.pgfail'); if(!m){ m=document.createElement('div'); m.className='pgfail'; st.appendChild(m); } m.textContent=msg; }
+function pgBuild(){
+  const st=pmEl('pmStage'), cv=pmEl('pmGl');
+  let R; try{ R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}); }catch(e){ pgFail('Glob 3D tidak dapat dipaparkan kerana pelayar anda tidak menyokong WebGL.'); return false; }
+  pg.R=R; pg.dpr=Math.min(window.devicePixelRatio||1,2); R.setPixelRatio(pg.dpr); R.setClearColor(0x000000,0);
+  const S=pg.S=new THREE.Scene(); pg.C=new THREE.PerspectiveCamera(PG_FOV,1,.001,10);
+  // Country fill texture (equirectangular, same coordinates as WORLD_C) and a hidden pick map for hit tests.
+  const TW=Math.min(4096,R.capabilities.maxTextureSize||4096);
+  pg.cv=document.createElement('canvas'); pg.cv.width=TW; pg.cv.height=TW/2; pg.cx=pg.cv.getContext('2d');
+  pg.paths=WORLD_C.map(w=>new Path2D(w[2])); pg.rings=WORLD_C.map(w=>pgParse(w[2]));
+  const pk=document.createElement('canvas'); pk.width=2048; pk.height=1024; const pc=pk.getContext('2d'), kk=pk.width/720;
+  pc.fillStyle='#000'; pc.fillRect(0,0,pk.width,pk.height); pc.setTransform(kk,0,0,kk,0,0);
+  WORLD_C.forEach((w,i)=>{ pc.fillStyle=`rgb(${i+1},${(i*37+91)&255},77)`; pc.fill(pg.paths[i]); });
+  pg.pk={w:pk.width,h:pk.height}; pg.pkData=pc.getImageData(0,0,pk.width,pk.height).data;
+  pg.tex=new THREE.CanvasTexture(pg.cv); pg.tex.anisotropy=R.capabilities.getMaxAnisotropy(); pg.tex.minFilter=THREE.LinearMipmapLinearFilter;
+  pg.globe=new THREE.Mesh(new THREE.SphereGeometry(1,160,110),new THREE.MeshLambertMaterial({map:pg.tex,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));
+  S.add(pg.globe);
+  S.add(new THREE.AmbientLight(0xffffff,.78)); const L=new THREE.DirectionalLight(0xffffff,.42); L.position.set(-.6,.5,1); pg.C.add(L); S.add(pg.C);
+  // Graticule every 15°, then country borders.
+  const gr=[]; const seg=(a,b)=>{ const p=pgV(a[0],a[1],1.0002), q=pgV(b[0],b[1],1.0002); gr.push(...p,...q); };
+  for(let la=-75;la<=75;la+=15) for(let lo=-180;lo<180;lo+=2) seg([lo,la],[lo+2,la]);
+  for(let lo=-180;lo<180;lo+=15) for(let la=-88;la<88;la+=2) seg([lo,la],[lo,la+2]);
+  S.add(pgLines(gr,0x26344c,.7));
+  const br=[]; pg.rings.forEach(r=>{ const a=pgSegs(r,1.0003); for(let i=0;i<a.length;i++) br.push(a[i]); });
+  S.add(pgLines(br,0x56688a,.95));
+  // Soft atmosphere rim.
+  S.add(new THREE.Mesh(new THREE.SphereGeometry(1.07,64,48),new THREE.ShaderMaterial({side:THREE.BackSide,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,
+    vertexShader:'varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader:'varying vec3 vN;void main(){float i=pow(max(0.0,0.62-dot(vN,vec3(0.0,0.0,1.0))),3.0);gl_FragColor=vec4(0.62,0.80,1.0,1.0)*i*1.4;}'})));
+  pg.ov=pmEl('pmOv'); pg.oc=pg.ov.getContext('2d');
+  pg.ready=true; pgSize(); pg.d=pgHomeD(); pgPaint(true); return true;
 }
+function pgSize(){ if(!pg.ready) return; const st=pmEl('pmStage'), W=st.clientWidth||800, H=st.clientHeight||500; if(W===pg.W&&H===pg.H) return;
+  pg.W=W; pg.H=H; pg.R.setSize(W,H,false); pg.C.aspect=W/H; pg.C.updateProjectionMatrix();
+  pg.ov.width=Math.round(W*pg.dpr); pg.ov.height=Math.round(H*pg.dpr); pg.binsDirty=true; pgKick(); }
+// Paint country fills; skipped when nothing changed (the timeline can call this many times a second).
+function pgPaint(force){ if(!pg.ready) return; const cn=pm.cn||{};
+  const fc=pgFocusC(), hi=iso=>iso===pm.selC||fc.has(iso);
+  const sig=WORLD_C.map(w=>{ const iso=pmIso(w[0]); return (cn[iso]||0)+(hi(iso)?'s':''); }).join(',');
+  if(!force&&sig===pg.sig) return; pg.sig=sig;
+  const c=pg.cx, k=pg.cv.width/720; c.setTransform(1,0,0,1,0,0); c.fillStyle='#0e1828'; c.fillRect(0,0,pg.cv.width,pg.cv.height); c.setTransform(k,0,0,k,0,0);
+  WORLD_C.forEach((w,i)=>{ const iso=pmIso(w[0]), n=cn[iso]||0; c.fillStyle='#222b39'; c.fill(pg.paths[i]);
+    if(hi(iso)){ c.fillStyle='rgba(220,235,148,.62)'; c.fill(pg.paths[i]); }
+    else if(n){ c.fillStyle=`rgba(220,235,148,${(.08+.34*Math.min(1,Math.log10(n+1)/2.4)).toFixed(3)})`; c.fill(pg.paths[i]); } });
+  pg.tex.needsUpdate=true;
+  if(pg.selLine){ pg.S.remove(pg.selLine); pg.selLine.geometry.dispose(); pg.selLine=null; }
+  if(pm.selC||fc.size){ const a=[]; WORLD_C.forEach((w,i)=>{ if(hi(pmIso(w[0]))){ const s=pgSegs(pg.rings[i],1.0006); for(let j=0;j<s.length;j++) a.push(s[j]); } }); if(a.length){ pg.selLine=pgLines(a,0xDCEB94,1); pg.S.add(pg.selLine); } }
+  pgKick(); }
+function pgCam(){ const C=pg.C, p=pgV(pg.lon,pg.lat,pg.d); C.position.set(p[0],p[1],p[2]); C.up.set(0,1,0); C.lookAt(0,0,0);
+  C.near=Math.max(.0004,(pg.d-1)*.3); C.far=pg.d+1.5; C.updateProjectionMatrix(); C.updateMatrixWorld(); }
+// Group visible sites into screen-sized cells (cell size follows the zoom, in steps so it does not flicker).
+function pgBins(){ const lvl=Math.round(Math.log(Math.max(.002,pgDegPx()*(pgTier()===2?16:pgTier()===1?28:22)))/Math.log(1.3));
+  if(!pg.binsDirty&&lvl===pg.cellLvl) return; pg.binsDirty=false; pg.cellLvl=lvl; const cell=Math.pow(1.3,lvl), fo=pm.focus, M=new Map();
+  pm.sites.forEach(s=>{ const its=s.items.filter(t=>pmOk(t.id)); if(!its.length) return;
+    const key=Math.floor((s.lon+180)/cell)+'_'+Math.floor((s.lat+90)/cell); let b=M.get(key);
+    if(!b){ b={sites:[],ids:new Set(),lo:0,la:0,w:0,rc:{},hit:false}; M.set(key,b); }
+    b.sites.push(s); its.forEach(t=>{ b.ids.add(t.id); b.rc[pm.nreg[t.id]]=(b.rc[pm.nreg[t.id]]||0)+1; if(t.id===fo) b.hit=true; });
+    b.lo+=s.lon*its.length; b.la+=s.lat*its.length; b.w+=its.length; });
+  pm.bins=[...M.values()].sort((a,b)=>b.ids.size-a.ids.size);
+  pm.bins.forEach(b=>{ b.lon=b.lo/b.w; b.lat=b.la/b.w; b.v=pgV(b.lon,b.lat,1); b.reg=Object.entries(b.rc).sort((a,c)=>c[1]-a[1])[0][0]; }); }
+function pgOverlay(){ if(!PG_PINS){ pg.oc.setTransform(1,0,0,1,0,0); pg.oc.clearRect(0,0,pg.ov.width,pg.ov.height); return; } const c=pg.oc, k=pg.dpr, W=pg.W, H=pg.H, tier=pgTier(), cp=pg.C.position, cl=Math.hypot(cp.x,cp.y,cp.z), hz=1/cl, fo=pm.focus, v=new THREE.Vector3();
+  c.setTransform(k,0,0,k,0,0); c.clearRect(0,0,W,H); let nlab=0; const labs=[];
+  for(let i=pm.bins.length-1;i>=0;i--){ const b=pm.bins[i]; b.vis=false;
+    const cs=(b.v[0]*cp.x+b.v[1]*cp.y+b.v[2]*cp.z)/cl; if(cs<=hz) continue;
+    v.set(b.v[0],b.v[1],b.v[2]).project(pg.C); const x=(v.x+1)/2*W, y=(1-v.y)/2*H; if(x<-30||x>W+30||y<-30||y>H+30) continue;
+    const n=b.ids.size, r=tier===0?Math.min(7,2.4+1.05*Math.sqrt(n)):tier===1?Math.min(16,3.5+1.6*Math.sqrt(n)):Math.min(12,4+1.2*Math.sqrt(n));
+    const fade=Math.min(1,(cs-hz)/Math.min(.06,(1-hz)*.35)), dim=fo&&!b.hit; b.vis=true; b.sx=x; b.sy=y; b.r=r;
+    c.globalAlpha=fade*(dim?.28:1)*(b===pg.hov?1:.9);
+    c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fillStyle=PMCOL[b.reg]||'#9BA7B6'; c.fill(); c.lineWidth=b===pg.hov?2:1.3; c.strokeStyle=b===pg.hov?'#fff':'#0f1520'; c.stroke();
+    if(b.hit){ c.globalAlpha=fade; c.beginPath(); c.arc(x,y,r+5,0,Math.PI*2); c.lineWidth=2; c.strokeStyle='#fff'; c.stroke(); }
+    if(tier===2&&b.sites.length===1&&fade>.5) labs.push([b.sites[0].places[0],x+r+4,y+4,fade*(dim?.4:1)]); }
+  if(labs.length<=80){ c.font='600 12px "Plus Jakarta Sans",sans-serif'; c.lineJoin='round'; c.lineWidth=3;
+    const used=[]; labs.reverse().forEach(([t,x,y,a])=>{ const w=c.measureText(t).width, bx=[x-2,y-12,x+w+2,y+4];
+      if(used.some(u=>bx[0]<u[2]&&bx[2]>u[0]&&bx[1]<u[3]&&bx[3]>u[1])) return; used.push(bx);
+      c.globalAlpha=a; c.strokeStyle='#0f1520'; c.strokeText(t,x,y); c.fillStyle='#E8EEF7'; c.fillText(t,x,y); }); }
+  c.globalAlpha=1; }
+const pgEase=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function pgFrame(now){ pg.raf=0; if(!pg.ready) return;
+  const on=pmEl('tab-peta').classList.contains('on'); if(!on) return;
+  const dt=Math.min(64,now-(pg.last||now)); pg.last=now; let more=false;
+  if(pg.fly){ const f=pg.fly, t=Math.min(1,(now-f.t0)/f.ms), e=pgEase(t);
+    pg.lon=f.a.lon+f.dl*e; pg.lat=f.a.lat+(f.b.lat-f.a.lat)*e;
+    // Zoom out a little mid-flight when travelling far, like a camera hop.
+    const hop=Math.min(1.2,f.dist/90)*(f.a.d+f.b.d)/2*.5*Math.sin(Math.PI*e);
+    pg.d=f.a.d+(f.b.d-f.a.d)*e+hop; if(t>=1){ pg.fly=null; pg.lon=((f.b.lon+540)%360)-180; pg.d=f.b.d; } more=true; }
+  else if(pg.spin){ pg.lon=((pg.lon+dt*.004+540)%360)-180; more=true; }
+  pgCam(); if(PG_PINS) pgBins(); pg.R.render(pg.S,pg.C); pgOverlay();
+  if(more) pgKick(); else pg.last=0; }
+function pgKick(){ if(pg.ready&&!pg.raf) pg.raf=requestAnimationFrame(pgFrame); }
+function pgFly(lon,lat,d,ms=900){ if(!pg.ready) return; pg.spin=false;
+  d=Math.max(PG_DMIN,Math.min(PG_DMAX,d)); lat=Math.max(-85,Math.min(85,lat));
+  let dl=((lon-pg.lon+540)%360)-180; const dist=Math.hypot(dl*Math.cos(lat*Math.PI/180),lat-pg.lat);
+  pg.fly={a:{lon:pg.lon,lat:pg.lat,d:pg.d},b:{lon,lat,d},dl,dist,t0:performance.now(),ms:dist<2?Math.min(ms,450):ms}; pgKick(); }
+// Fly so that a lon/lat box fills most of the view. Box given in WORLD_C units (x 0–720, y 0–360).
+function pgFlyBox(x0,y0,x1,y1,minSpan=2){ const lon0=x0/2-180, lon1=x1/2-180, la0=90-y1/2, la1=90-y0/2;
+  const cLat=(la0+la1)/2, span=Math.max(minSpan,(lon1-lon0)*Math.cos(cLat*Math.PI/180)*Math.min(1,(pg.H||500)/(pg.W||800)),la1-la0);
+  const d=1+span*Math.PI/180/(2*PG_TAN*.62); pgFly((lon0+lon1)/2,cLat,Math.min(d,pgHomeD())); }
+function pgZoom(k){ if(pg.fly) return; pg.spin=false; pgFly(pg.lon,pg.lat,1+(pg.d-1)*k,280); }
+// Screen point → lon/lat on the globe (null when the ray misses).
+function pgHitGlobe(cx,cy){ const r=pg.ov.getBoundingClientRect(), v=new THREE.Vector3((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height*2-1),.5).unproject(pg.C), o=pg.C.position, dir=v.sub(o).normalize();
+  const b=o.dot(dir), c=o.dot(o)-1, disc=b*b-c; if(disc<0) return null; const t=-b-Math.sqrt(disc); const p=o.clone().add(dir.multiplyScalar(t)); return pgLL(p.x,p.y,p.z); }
+function pgCountryAt(ll){ if(!ll) return null; const W=pg.pk.w, H=pg.pk.h, x=Math.min(W-1,Math.floor((ll[0]+180)/360*W)), y=Math.min(H-1,Math.floor((90-ll[1])/180*H)), o=(y*W+x)*4, d=pg.pkData;
+  const i=d[o]-1; if(i<0||i>=WORLD_C.length||d[o+2]!==77||d[o+1]!==((i*37+91)&255)) return null; return pmIso(WORLD_C[i][0]); }
+function pgPinAt(cx,cy){ if(!PG_PINS) return null; const r=pg.ov.getBoundingClientRect(), x=cx-r.left, y=cy-r.top; let best=null, bd=1e9;
+  pm.bins.forEach(b=>{ if(!b.vis) return; const d=Math.hypot(b.sx-x,b.sy-y); if(d<=b.r+5&&d<bd){ bd=d; best=b; } }); return best; }
+const pgFocusC=()=>{ const p=pm.focus&&by[pm.focus]; return new Set(p&&p.geo?p.geo.filter(g=>g.iso).map(g=>pmIso(g.iso)):[]); };
+// Kept for the shared code paths (filters, timeline): repaint the countries and regroup the pins.
+function pmPaintC(){ const ids={}; for(const iso in pm.ctry){ let n=0; pm.ctry[iso].forEach(id=>{ if(pmOk(id)) n++; }); ids[iso]=n; } pm.cn=ids; pgPaint(); }
+function pmPins(){ pg.binsDirty=true; pgPaint(); pgKick(); }
 function pmStats(){ let n=0, s=0; const seen=new Set();
   pm.sites.forEach(t=>{ let any=false; t.items.forEach(i=>{ if(pmOk(i.id)){ any=true; seen.add(i.id); } }); if(any) s++; });
   for(const iso in pm.ctry) pm.ctry[iso].forEach(id=>{ if(pmOk(id)) seen.add(id); }); n=seen.size;
-  pmEl('pmStats').textContent=`${n} tokoh · ${s} tapak`+(pm.tl?` · ${pm.G!=null?pmLabel():'sekitar '+pmFmt(pm.Y)+' (±'+pm.win+' tahun)'}`:'');
+  pmEl('pmStats').textContent=`${n} tokoh`+(pm.tl?` · ${pm.G!=null?pmLabel():'sekitar '+pmFmt(pm.Y)+' (±'+pm.win+' tahun)'}`:'');
 }
 function pmRefresh(){ pmPaintC(); pmPins(); pmStats(); }
 const pmRow=(id,lab)=>{ const p=by[id]; return `<li><button type="button" data-open="${esc(id)}"><i style="background:${PMCOL[pm.nreg[id]]||'#9BA7B6'}"></i><span><b>${esc(p.n)}</b><small>${pmYrNote(id)}${lab?` · ${esc(lab)}`:''}</small></span></button></li>`; };
@@ -2162,7 +2264,7 @@ function pmFocusNode(id){
   if(pm.tl&&!pmOk(id)){ if(pm.pre[id]){ pm.t=(pm.pre[id]-.5)*PMPRE/pm.gmax; pmTime(); pmTlSync(); } else if(pm.leg[id]){ pm.showLeg=true; const c=pmEl('pmLeg'); if(c) c.checked=true; } else { const y=pm.yrs[id]; if(y){ pm.t=pmT4Y(Math.round((y[0]+y[1])/2)); pmTime(); pmTlSync(); } else pmTl(false); } }
   const xs=[],ys=[]; p.geo.forEach(g=>{ if(g.lat!=null){ xs.push((g.lon+180)*2); ys.push((90-g.lat)*2); } else { const c=WORLD_C.find(w=>pmIso(w[0])===pmIso(g.iso)); if(c){ xs.push(c[3][0],c[3][2]); ys.push(c[3][1],c[3][3]); } } });
   pmRefresh();
-  if(xs.length){ const x0=Math.min(...xs),x1=Math.max(...xs); pmGo(pmBox(x0,Math.min(...ys),x1,Math.max(...ys),Math.max(8,(x1-x0)*.3))); }
+  if(xs.length){ const x0=Math.min(...xs),x1=Math.max(...xs); pgFlyBox(x0,Math.min(...ys),x1,Math.max(...ys),Math.max(1.2,(x1-x0)/2*.8)); }
   pmSheet(`<h4>${esc(p.n)} <span class="gar">${esc(p.ar)}</span></h4><p class="pmsub">${pmYrNote(id)}</p><ol class="pmgeo">${p.geo.map(g=>`<li><b>${esc(g.place)}${g.lat!=null?', '+esc(g.country):''}</b>${g.lat==null?` <span style="opacity:.6">(${esc(g.country)}; tiada titik khusus)</span>`:''}<br><span style="opacity:.8">${esc(g.label)}</span></li>`).join('')}</ol><div class="ctl" style="margin-top:10px"><button type="button" data-open="${esc(id)}">Buka kad dalam Pokok Induk</button><button type="button" class="ghost" data-clear="1">Tunjuk semua</button></div>`);
 }
 // References tab: turn the civilisation chips into one dropdown placed beside the sort menu.
@@ -2179,55 +2281,58 @@ function pmFocusNode(id){
   document.addEventListener('click',e=>{ if(!dd.contains(e.target)) close(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
   sync(); })();
-// Peta Induk is on hold: skip map setup and show a coming-soon panel instead.
-pmInit=function(){};
-(()=>{ const t=document.getElementById('tab-peta'); if(t&&!t.querySelector('.pmsoon')){ const d=document.createElement('div'); d.className='pmsoon'; d.innerHTML='<h2>Peta</h2><p>Akan datang</p>'; t.prepend(d); } })();
 function pmOpen(id){ if(pm.full) pmFull(false); showTab('pokok',true); setTimeout(()=>mtSelect(id,true),80); }
-function pmFull(on){ pm.full=on; pmEl('pmCard').classList.toggle('mtfull',on); document.body.classList.toggle('noscroll',on); pmEl('pmFullBtn').textContent=on?'✕':'⛶'; pmEl('pmFullBtn').title=on?'Tutup skrin penuh':'Skrin penuh'; setTimeout(()=>{ pm.V=pmClamp(pm.V); pmApply(); },40); }
+function pmFull(on){ pm.full=on; pmEl('pmCard').classList.toggle('mtfull',on); document.body.classList.toggle('noscroll',on); pmEl('pmFullBtn').textContent=on?'✕':'⛶'; pmEl('pmFullBtn').title=on?'Tutup skrin penuh':'Skrin penuh'; setTimeout(pgSize,40); }
 function pmChipsOn(){ pmEl('pmChips').querySelectorAll('[data-reg]').forEach(x=>x.classList.toggle('on',x.dataset.reg===pm.reg)); const r=REGIONS.find(x=>x.k===pm.reg); pmEl('pmRegBtn').innerHTML=r?`<i style="background:${PMCOL[r.k]}"></i>${esc(r.t)} ▾`:'Tamadun: Semua ▾'; pmEl('pmRegBtn').classList.toggle('on',!!r); }
 function pmTlSync(){ const t=pmEl('pmT'); if(t) t.value=Math.round(pm.t); const l=pmEl('pmYl'); if(l){ l.textContent=pmLabel(); l.style.fontSize=pm.G!=null?'15px':''; } }
 function pmTl(on){ pm.tl=on; if(!on&&pm.play){ clearInterval(pm.play); pm.play=0; }
   pmEl('pmTlBox').hidden=!on; pmEl('pmTlBtn').classList.toggle('on',on); pmEl('pmTlBtn').textContent=on?'Garis masa: hidup':'Garis masa'; pmEl('pmPlay').textContent='▶ Main'; pmTlSync(); pmRefresh(); }
 function pmInit(){
-  if(pm.init){ setTimeout(()=>{ pm.V=pmClamp(pm.V); pmApply(); },30); return; } pm.init=true;
+  if(pm.init){ setTimeout(()=>{ pgSize(); pgKick(); },30); return; } pm.init=true;
   pmBuild();
-  const NS='http://www.w3.org/2000/svg', gc=pmEl('pmSvg').querySelector('.pmc');
-  WORLD_C.forEach(([cid,nm,d],k)=>{ const e=document.createElementNS(NS,'path'); e.setAttribute('d',d); e.setAttribute('vector-effect','non-scaling-stroke'); e.dataset.iso=cid?pmIso(cid):'x'+k; gc.appendChild(e); });
   const regN=k=>P.filter(p=>p.geo&&pm.nreg[p.id]===k).length;
   pmEl('pmChips').innerHTML=`<button type="button" class="on" data-reg="" role="menuitem"><i style="background:conic-gradient(#DCEB94,#F38C75,#9CC8FF,#F1BC62,#DCEB94)"></i>Semua tamadun <b>${pm.mapped}</b></button>`+REGIONS.map(r=>({r,c:regN(r.k)})).filter(x=>x.c).map(({r,c})=>`<button type="button" data-reg="${r.k}" role="menuitem"><i style="background:${PMCOL[r.k]}"></i>${esc(r.t)} <b>${c}</b></button>`).join('');
   pmEl('pmLegList').innerHTML=REGIONS.filter(r=>regN(r.k)).map(r=>`<span><i style="background:${PMCOL[r.k]}"></i>${esc(r.t)}</span>`).join('');
-  pmEl('pmNote').innerHTML=`Saiz bulatan menunjukkan bilangan tokoh di sesuatu tempat (tuding untuk lihat jumlah); warna bulatan ialah tamadun yang paling banyak di situ. Zum masuk untuk lihat tapak satu-satu dengan namanya. ${pm.mapped} daripada ${P.length} kad mempunyai peta dan dipaparkan di sini; ${P.length-pm.mapped} kad tanpa peta tidak dipaparkan. Garis masa membaca medan "Tahun / tempoh" pada setiap kad: hanya tahun yang bertanda SM, M atau H (termasuk "abad ke-") digunakan, dan tahun Hijrah ditukar secara anggaran. Tahun bagi ${Object.values(pm.yq).filter(q=>q!=='h').length} kad dianggarkan daripada kad lain (rujukan silang, julat dinasti, atau antara dua kad bertarikh dalam salasilah yang sama) dan ditanda ≈ bersama kad rujukannya. ${Object.keys(pm.pre).length} tokoh sebelum banjir diletakkan di segmen "Sebelum banjir" ikut generasi, bermula dengan Adam; ${Object.keys(pm.leg).length} tokoh legenda tiada tarikh, jadi mereka dipaparkan sepanjang garis masa selepas Adam (nyahtanda "Tunjuk legenda" untuk menyembunyikan mereka). ${pm.noyr} kad berpeta lagi masih tiada tahun dan disembunyikan apabila garis masa dihidupkan. Tarikh purba ialah anggaran sumber masing-masing. <button type="button" class="lnk" id="pmNoYr">Lihat senarai kad tanpa tahun (${pm.noyr})</button>`;
-  const svg=pmEl('pmSvg'), info=pmEl('pmInfo');
-  const pts=new Map(); let start=null, moved=false, pinch=null;
-  const toSvg=(cx,cy)=>{ const r=svg.getBoundingClientRect(), V=pm.V, H=V.w*pmAr(); return {x:V.x+(cx-r.left)/r.width*V.w, y:V.y+(cy-r.top)/r.height*H}; };
-  svg.addEventListener('pointerdown',e=>{ svg.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=false; start={cx:e.clientX,cy:e.clientY,V:{...pm.V},t:e.target};
-    if(pts.size===2){ const [a,b]=[...pts.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y),V:{...pm.V},m:toSvg((a.x+b.x)/2,(a.y+b.y)/2)}; } });
-  svg.addEventListener('pointermove',e=>{
-    if(!pts.has(e.pointerId)){ const t=e.target, b=t.closest&&t.closest('.pmb');
-      if(b){ const B=pm.bins[+b.dataset.b]; if(B){ const rg=REGIONS.find(x=>x.k===B.reg); info.textContent=`${B.sites.length>1?B.sites[0].country+' · '+B.sites.length+' tapak':B.sites[0].places[0]+', '+B.sites[0].country} · ${B.ids.size} tokoh${rg?' · '+rg.t:''}`; info.hidden=false; } }
-      else if(t.tagName==='path'&&t.dataset.iso){ const n=(pm.cn||{})[t.dataset.iso]||0; info.textContent=pmNm(t.dataset.iso)+(n?` · ${n} tokoh`:''); info.hidden=false; } else info.hidden=true; return; }
-    pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); const r=svg.getBoundingClientRect();
-    if(pts.size===2&&pinch){ const [a,b]=[...pts.values()], d=Math.hypot(a.x-b.x,a.y-b.y); if(!d) return; const w=pinch.V.w*pinch.d/d, fx=(pinch.m.x-pinch.V.x)/pinch.V.w, fy=(pinch.m.y-pinch.V.y)/(pinch.V.w*pmAr());
-      pm.V=pmClamp({x:pinch.m.x-fx*w,y:pinch.m.y-fy*w*pmAr(),w}); moved=true; pmApply(); return; }
-    if(!start) return; const dx=e.clientX-start.cx, dy=e.clientY-start.cy; if(Math.abs(dx)+Math.abs(dy)>4) moved=true;
-    if(moved){ pm.V=pmClamp({...start.V,x:start.V.x-dx/r.width*start.V.w,y:start.V.y-dy/r.height*start.V.w*pmAr()}); pmApply(); } });
-  svg.addEventListener('pointerleave',()=>{ info.hidden=true; });
+  pmEl('pmNote').innerHTML=`Kecerahan warna negara menunjukkan bilangan tokoh yang dikaitkan dengan negara itu (tuding untuk lihat jumlah). ${pm.mapped} daripada ${P.length} kad mempunyai peta dan dipaparkan di sini; ${P.length-pm.mapped} kad tanpa peta tidak dipaparkan. Garis masa membaca medan "Tahun / tempoh" pada setiap kad: hanya tahun yang bertanda SM, M atau H (termasuk "abad ke-") digunakan, dan tahun Hijrah ditukar secara anggaran. Tahun bagi ${Object.values(pm.yq).filter(q=>q!=='h').length} kad dianggarkan daripada kad lain (rujukan silang, julat dinasti, atau antara dua kad bertarikh dalam salasilah yang sama) dan ditanda ≈ bersama kad rujukannya. ${Object.keys(pm.pre).length} tokoh sebelum banjir diletakkan di segmen "Sebelum banjir" ikut generasi, bermula dengan Adam; ${Object.keys(pm.leg).length} tokoh legenda tiada tarikh, jadi mereka dipaparkan sepanjang garis masa selepas Adam (nyahtanda "Tunjuk legenda" untuk menyembunyikan mereka). ${pm.noyr} kad berpeta lagi masih tiada tahun dan disembunyikan apabila garis masa dihidupkan. Tarikh purba ialah anggaran sumber masing-masing. <button type="button" class="lnk" id="pmNoYr">Lihat senarai kad tanpa tahun (${pm.noyr})</button>`;
+  const ov=pmEl('pmOv'), info=pmEl('pmInfo');
+  const pts=new Map(); let start=null, moved=false, pinch=null, hovRaf=0, hovE=null;
+  const stop=()=>{ pg.spin=false; pg.fly=null; };
+  ov.addEventListener('pointerdown',e=>{ if(!pg.ready) return; ov.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=false; stop();
+    start={cx:e.clientX,cy:e.clientY,lon:pg.lon,lat:pg.lat};
+    if(pts.size===2){ const [a,b]=[...pts.values()]; pinch={d:Math.hypot(a.x-b.x,a.y-b.y),d0:pg.d}; } });
+  const hover=()=>{ hovRaf=0; const e=hovE; if(!e||!pg.ready) return; const b=pgPinAt(e.clientX,e.clientY); let txt='';
+    if(b){ const rg=REGIONS.find(x=>x.k===b.reg); txt=`${b.sites.length>1?b.sites[0].country+' · '+b.sites.length+' tapak':b.sites[0].places[0]+', '+b.sites[0].country} · ${b.ids.size} tokoh${rg?' · '+rg.t:''}`; }
+    else { const iso=pgCountryAt(pgHitGlobe(e.clientX,e.clientY)); if(iso){ const n=(pm.cn||{})[iso]||0; txt=pmNm(iso)+(n?` · ${n} tokoh`:''); } }
+    if(pg.hov!==b){ pg.hov=b; pgKick(); }
+    ov.style.cursor=b||txt?'pointer':''; info.textContent=txt; info.hidden=!txt; };
+  ov.addEventListener('pointermove',e=>{ if(!pg.ready) return;
+    if(!pts.has(e.pointerId)){ hovE=e; if(!hovRaf) hovRaf=requestAnimationFrame(hover); return; }
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2&&pinch){ const [a,b]=[...pts.values()], d=Math.hypot(a.x-b.x,a.y-b.y); if(!d) return;
+      pg.d=Math.max(PG_DMIN,Math.min(PG_DMAX,1+(pinch.d0-1)*pinch.d/d)); moved=true; pgKick(); return; }
+    if(!start) return; const dx=e.clientX-start.cx, dy=e.clientY-start.cy; if(Math.abs(dx)+Math.abs(dy)>4) moved=true; if(!moved) return;
+    // Drag moves the surface under the pointer: degrees per pixel follow the current height above the globe.
+    const k=pgDegPx(), cl=Math.max(.25,Math.cos(start.lat*Math.PI/180));
+    pg.lat=Math.max(-85,Math.min(85,start.lat+dy*k)); pg.lon=((start.lon-dx*k/cl+540)%360)-180; info.hidden=true; pgKick(); });
+  ov.addEventListener('pointerleave',()=>{ info.hidden=true; if(pg.hov){ pg.hov=null; pgKick(); } });
   const up=e=>{ pts.delete(e.pointerId); if(pts.size<2) pinch=null;
-    if(!moved&&start&&!pts.size){ const t=start.t, b=t.closest&&t.closest('.pmb');
-      if(b){ const B=pm.bins[+b.dataset.b]; if(B){ const xs=B.sites.map(s=>s.x), ys=B.sites.map(s=>s.y), x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
-        const T=pmBox(x0,y0,x1,y1,Math.max(1.5,(x1-x0)*.25));
-        if(B.sites.length>1&&T.w<pm.V.w*.8) pmGo(T); else pmSheetBin(B); } }
-      else if(t.tagName==='path'&&t.dataset.iso&&!/^x/.test(t.dataset.iso)){ pm.selC=pm.selC===t.dataset.iso?null:t.dataset.iso; pmPaintC(); if(pm.selC){ pmSheetC(pm.selC); const bb=[]; WORLD_C.forEach(w=>{ if(pmIso(w[0])===pm.selC) bb.push(w[3]); }); if(bb.length){ const x0=Math.min(...bb.map(b=>b[0])), x1=Math.max(...bb.map(b=>b[2])), y0=Math.min(...bb.map(b=>b[1])), y1=Math.max(...bb.map(b=>b[3])); if(x1-x0<360) pmGo(pmBox(x0,y0,x1,y1,Math.max(2,(x1-x0)*.2))); } } else pmEl('pmSheet').hidden=true; } }
+    if(!moved&&start&&!pts.size&&pg.ready){ const B=pgPinAt(e.clientX,e.clientY);
+      if(B){ const xs=B.sites.map(s=>(s.lon+180)*2), ys=B.sites.map(s=>(90-s.lat)*2), x0=Math.min(...xs), x1=Math.max(...xs), y0=Math.min(...ys), y1=Math.max(...ys);
+        if(B.sites.length>1&&pgTier()<2) pgFlyBox(x0,y0,x1,y1,Math.max(.4,(x1-x0)/2*.6)); else pmSheetBin(B); }
+      else { const iso=pgCountryAt(pgHitGlobe(e.clientX,e.clientY));
+        if(iso){ pm.selC=pm.selC===iso?null:iso; pmPaintC();
+          if(pm.selC){ pmSheetC(pm.selC); const bb=[]; WORLD_C.forEach(w=>{ if(pmIso(w[0])===pm.selC) bb.push(w[3]); });
+            if(bb.length){ const x0=Math.min(...bb.map(b=>b[0])), x1=Math.max(...bb.map(b=>b[2])), y0=Math.min(...bb.map(b=>b[1])), y1=Math.max(...bb.map(b=>b[3])); if(x1-x0<360) pgFlyBox(x0,y0,x1,y1); } }
+          else pmEl('pmSheet').hidden=true; } } }
     if(!pts.size) start=null; };
-  svg.addEventListener('pointerup',up); svg.addEventListener('pointercancel',up);
-  svg.addEventListener('wheel',e=>{ e.preventDefault(); const m=toSvg(e.clientX,e.clientY), V=pm.V, w=V.w*Math.exp(e.deltaY*0.0015), fx=(m.x-V.x)/V.w, fy=(m.y-V.y)/(V.w*pmAr());
-    pm.V=pmClamp({x:m.x-fx*w,y:m.y-fy*w*pmAr(),w}); pmApply(); },{passive:false});
-  const zoomBy=k=>{ const V=pm.V, H=V.w*pmAr(), w=V.w*k; pmGo({x:V.x+V.w/2-w/2,y:V.y+H/2-w*pmAr()/2,w},250); };
-  svg.addEventListener('dblclick',e=>{ e.preventDefault(); const m=toSvg(e.clientX,e.clientY), V=pm.V, w=V.w/2.2, fx=(m.x-V.x)/V.w, fy=(m.y-V.y)/(V.w*pmAr()); pmGo({x:m.x-fx*w,y:m.y-fy*w*pmAr(),w},300); });
-  if(pmEl('pmZ')) pmEl('pmZ').addEventListener('input',e=>{ const k=Math.pow(PMZMAX,+e.target.value/100), V=pm.V, H=V.w*pmAr(), cx=V.x+V.w/2, cy=V.y+H/2, w=pmWorld().w/k; pm.V=pmClamp({x:cx-w/2,y:cy-w*pmAr()/2,w}); pmApply(); });
-  pmEl('pmStage').tabIndex=0; pmEl('pmStage').addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT') return; if(e.key==='+'||e.key==='=') zoomBy(1/1.6); else if(e.key==='-'||e.key==='_') zoomBy(1.6); else if(e.key==='0') pmGo(pmWorld()); });
+  ov.addEventListener('pointerup',up); ov.addEventListener('pointercancel',up);
+  ov.addEventListener('wheel',e=>{ e.preventDefault(); if(!pg.ready) return; stop(); pg.d=Math.max(PG_DMIN,Math.min(PG_DMAX,1+(pg.d-1)*Math.exp(e.deltaY*.0015))); pgKick(); },{passive:false});
+  ov.addEventListener('dblclick',e=>{ e.preventDefault(); if(!pg.ready) return; const ll=pgHitGlobe(e.clientX,e.clientY); if(ll) pgFly(ll[0],ll[1],1+(pg.d-1)/2.4,500); });
+  pmEl('pmStage').tabIndex=0; pmEl('pmStage').addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT'||!pg.ready) return;
+    if(e.key==='+'||e.key==='=') pgZoom(1/1.6); else if(e.key==='-'||e.key==='_') pgZoom(1.6); else if(e.key==='0') pgFly(PG_HOME.lon,PG_HOME.lat,pgHomeD());
+    else if(/^Arrow/.test(e.key)){ e.preventDefault(); stop(); const s=pgDegPx()*60; if(e.key==='ArrowLeft') pg.lon-=s; if(e.key==='ArrowRight') pg.lon+=s; if(e.key==='ArrowUp') pg.lat=Math.min(85,pg.lat+s); if(e.key==='ArrowDown') pg.lat=Math.max(-85,pg.lat-s); pg.lon=((pg.lon+540)%360)-180; pgKick(); } });
   pmEl('pmTools').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const a=b.dataset.a;
-    if(a==='in') zoomBy(1/1.6); else if(a==='out') zoomBy(1.6); else if(a==='fit') pmGo(pmWorld()); else if(a==='full') pmFull(!pm.full); });
+    if(a==='in') pgZoom(1/1.6); else if(a==='out') pgZoom(1.6); else if(a==='fit') pgFly(PG_HOME.lon,PG_HOME.lat,pgHomeD()); else if(a==='full') pmFull(!pm.full); });
   pmEl('tab-peta').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
     if(b.id==='pmRegBtn'){ const m=pmEl('pmChips'); m.hidden=!m.hidden; return; }
     if(b.id==='pmLegBtn'){ const l=pmEl('pmLegList'); l.hidden=!l.hidden; b.setAttribute('aria-expanded',String(!l.hidden)); return; }
@@ -2250,9 +2355,11 @@ function pmInit(){
   res.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; res.hidden=true; q.value=''; pmFocusNode(b.dataset.id); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&pm.full) pmFull(false); });
   document.addEventListener('click',e=>{ const m=pmEl('pmChips'); if(m&&!m.hidden&&!e.target.closest('.pmdd')) m.hidden=true; });
-  if(window.ResizeObserver) new ResizeObserver(()=>{ if(pm.V){ pm.V=pmClamp(pm.V); pmApply(); } }).observe(pmEl('pmStage'));
+  if(window.ResizeObserver) new ResizeObserver(()=>pgSize()).observe(pmEl('pmStage'));
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) pg.spin=false;
   pm.t=pmT4Y(-1000); pmTime(); pmTlSync();
-  pm.V=pmWorld(); pmRefresh(); pmApply();
+  pmRefresh();
+  pgThree().then(()=>{ if(pgBuild()){ pmRefresh(); pgKick(); } }).catch(()=>pgFail('Glob 3D gagal dimuatkan. Semak sambungan internet dan cuba muat semula halaman.'));
 }
 document.getElementById('gdetail').addEventListener('click',e=>{ const b=e.target.closest('.pmgo'); if(!b) return; const id=b.dataset.id; showTab('peta',true); setTimeout(()=>pmFocusNode(id),60); });
 
