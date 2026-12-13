@@ -29,7 +29,7 @@
 <meta name="twitter:title" content="Jejak Samawi: Pokok Salasilah Samawi">
 <meta name="twitter:description" content="Dari Adam hingga hari ini. Lebih 5,000 tokoh, setiap satu dengan rujukan.">
 <meta name="twitter:image" content="https://jejaksamawi.my/og-image.png">
-<meta name="claude:search" content="Peta salasilah interaktif tradisi samawi: pokok induk dari Adam dan Nuh hingga dinasti Islam, dengan kad bersumber bagi setiap tokoh. Tab Jadual Bangsa memaparkan Sungai Bangsa, jalur masa bangsa-bangsa dari zaman purba hingga kini dengan perubahan nama, bahasa dan hubungan antara bangsa. Ada peta dunia dan senarai rujukan. Seumpama pokok keluarga dan atlas sejarah bertema gelap. Tab Evolusi Bahasa memaparkan keluarga bahasa sebagai hutan neuron 3D bersumber: Afro-Asiatik (Semitik, Mesir, Berber, Kushitik, Chadik), Austronesia (Formosa hingga Melayu dan Polinesia) dan Indo-Eropah (Anatolia, Indo-Iran, Yunani, Italik, Germanik, Keltik, Balto-Slavik, Armenia, Albania dan Tokharia: Hitti, Sanskrit, Parsi, Yunani, Latin, Rumantik, Inggeris, Jerman, Irlandia, Rusia, Lithuania, Armenia dan Albania).">
+<meta name="claude:search" content="Peta salasilah interaktif tradisi samawi: pokok induk dari Adam dan Nuh hingga dinasti Islam, dengan kad bersumber bagi setiap tokoh. Tab Jadual Bangsa memaparkan Sungai Bangsa, jalur masa bangsa-bangsa dari zaman purba hingga kini dengan perubahan nama, bahasa dan hubungan antara bangsa. Ada peta dunia dan senarai rujukan. Seumpama pokok keluarga dan atlas sejarah bertema gelap. Tab Evolusi Bahasa memaparkan keluarga bahasa sebagai hutan neuron 3D bersumber yang meletakkan setiap bahasa pada kawasannya di peta dunia dan tumbuh ke atas mengikut masa, dengan garis sentuhan merentas keluarga: Afro-Asiatik (Semitik, Mesir, Berber, Kushitik, Chadik), Austronesia (Formosa hingga Melayu dan Polinesia) dan Indo-Eropah (Anatolia, Indo-Iran, Yunani, Italik, Germanik, Keltik, Balto-Slavik, Armenia, Albania dan Tokharia: Hitti, Sanskrit, Parsi, Yunani, Latin, Rumantik, Inggeris, Jerman, Irlandia, Rusia, Lithuania, Armenia dan Albania).">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap">
 <style>
 :root{
@@ -640,6 +640,7 @@ body.noscroll{overflow:hidden}
 .eblab.grp{font-weight:800;color:var(--c)}.eblab.dead{opacity:.62}.eblab.trad{border-style:dashed;border-color:#F2DFB4;color:#F2DFB4}
 .eblab.on{background:var(--c,#DCEB94);color:#141A22;opacity:1}.eblab.trad.on{background:#F2DFB4;color:#141A22}
 .ebring{position:absolute;left:0;top:0;font-size:10.5px;color:var(--muted);opacity:.75;white-space:nowrap}
+.ebring.compass{font-size:12px;font-weight:700;color:var(--ink-2);opacity:.6}
 .ebload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:20px}
 .ebside{border-left:1px solid var(--line);padding:16px;overflow:auto;max-height:620px;font-size:14px}
 .ebside p{margin:8px 0;color:var(--ink-2)}
@@ -2506,23 +2507,23 @@ function sgInit(){ const host=document.getElementById('sgHost'); if(!host) retur
       return {id:l.id,n:l.n,sub:[grp[l.g],ph.join(' · ')].filter(Boolean).join(' · '),txt:[(SG_FAM[l.fam]||[])[0],l.note,l.end].join(' ')}; }),
     id=>{ sg.sel=id; sgDraw(); sgCard(id); const c=document.getElementById('sgCard'); if(c) c.scrollIntoView({behavior:'smooth',block:'center'}); });
 }
-// ---------- Evolusi Bahasa: "hutan neuron" 3D (data from Supabase; Three.js r128 loaded on first visit) ----------
-// One neuron per language family, side by side. Focus levels: forest -> family -> branch.
+// ---------- Evolusi Bahasa: 3D geographic neuron forest (data from Supabase; Three.js r128 loaded on first visit) ----------
+// Every language sits at its own place (longitude, latitude) and grows upward through time; families overlap where they meet. Focus levels: forest -> family -> branch.
 // Zoom-based labels with collision culling; wireframe only on the focused/selected branch or when zoomed close.
 let EB=[], EB_REFS=[], EB_CONTACT=[], EB_TRAD=[];
 const eb={built:false,sel:null,focus:'__hutan',hover:null,trad:false,labels:'auto',rot:false,yr:2026,play:0};
 const EB_FOREST='__hutan', EB_Y0=-12500, EB_Y1=2026, EB_SOMA=7, EB_R=175, EB_GAP=70;
-// Orientation per family: which language's axon points where (radians; 0 = right). Families not listed point Arabic-style right.
-const EB_FAMCFG={afroasiatik:{anchor:'arabklasik',angle:0},austronesia:{anchor:'melayuklasik',angle:Math.PI},indoeropah:{anchor:'parsibaharu',angle:0}};
-// Neurons are laid out west to east by homeland region (like Sungai Bangsa); families not listed go last, alphabetically.
+// Family order (labels, legend, search): west to east by homeland region; families not listed go last.
 const EB_FAMORDER=['afroasiatik','indoeropah','austronesia'];
 function ebFamOrd(id){ const i=EB_FAMORDER.indexOf(id); return i<0?EB_FAMORDER.length:i; }
-const EB_WEIGHT={arabklasik:.3,melayuklasik:.35,parsibaharu:.35}; // narrow angular share for terminal arbors at axon tips
-// time is stretched toward the present (power 2.6) so later branching is not squeezed at the rim
-function ebR(y){ return EB_SOMA+Math.pow(Math.max(0,(y-EB_Y0)/(EB_Y1-EB_Y0)),2.6)*EB_R; }
-function ebRf(f,y){ return ebR(y)-ebR(f.y0)+EB_SOMA; } // radius inside family f (its soma = its own start year)
 // camera distance that fits the whole forest in the stage (vertical fov 38°: visible height = 0.689 × distance)
-function ebHD(){ const s=document.getElementById('ebStage'); const a=s&&s.clientHeight?s.clientWidth/s.clientHeight:1.4; return Math.max(eb.home.w/(0.689*a),eb.home.h/0.689)*1.08; }
+function ebHD(){ const s=document.getElementById('ebStage'); const a=s&&s.clientHeight?s.clientWidth/s.clientHeight:1.4; if(!eb.box) return 600;
+  // smallest distance at which every corner of the model fits the view from the home angle (vertical fov 38°)
+  const h=eb.home, cy=Math.cos(h.yaw), sy=Math.sin(h.yaw), cp=Math.cos(h.pitch), sp=Math.sin(h.pitch), tv=Math.tan(19*Math.PI/180), th=tv*a;
+  const f=[sy*cp,sp,cy*cp], r=[cy,0,-sy], u=[-sy*sp,cp,-cy*sp]; let d=0;
+  [eb.box.min.x,eb.box.max.x].forEach(x=>[eb.box.min.y,eb.box.max.y].forEach(y=>[eb.box.min.z,eb.box.max.z].forEach(z=>{ const v=[x-h.x,y-h.y,z];
+    const dot=q=>v[0]*q[0]+v[1]*q[1]+v[2]*q[2]; d=Math.max(d,dot(f)+Math.abs(dot(r))/th,dot(f)+Math.abs(dot(u))/tv); })));
+  return d*1.06; }
 function ebYr(y){ y=Math.round(y); return y<0?(-y)+' SM':y+' M'; }
 function ebShort(n){ return n.short||n.n; }
 function ebCol(n){ return n.colHex||n.col||'#C9D1DC'; }
@@ -2537,40 +2538,43 @@ async function ebLoad(){
 }
 function ebTree(){ const by={}; EB.forEach(n=>{ by[n.id]=n; n.kids=[]; }); EB.forEach(n=>{ if(n.p&&by[n.p]) by[n.p].kids.push(n); });
   eb.by=by; eb.roots=EB.filter(n=>!n.p).sort((a,b)=>ebFamOrd(a.id)-ebFamOrd(b.id)); const dep=(n,d,top,fam)=>{ n.depth=d; n.top=top; n.famRoot=fam; n.kids.forEach(k=>dep(k,d+1,d===0?k:top,fam)); }; eb.roots.forEach(r=>dep(r,0,null,r)); }
+// Geographic layout: x = longitude (west to east), z = latitude (north at the back, south at the front), y = time (upward).
+// Position = the language's own point in the data; groups without one take the mean of their branches; the rest take their parent's point.
+const EB_LL=4, EB_H=400, EB_YPOW=2;
+function ebYH(y){ return Math.pow(Math.max(0,(y-EB_Y0)/(EB_Y1-EB_Y0)),EB_YPOW)*EB_H; }
+function ebPt(n){ const g=(Array.isArray(n.geo)?n.geo:[]).find(e=>e&&e.lat!=null&&e.lon!=null); if(!g) return null; let lon=+g.lon; if(lon<-30) lon+=360; return [lon,+g.lat]; } // Pacific east of 180° stays east
 function ebPrep(){
   ebTree(); const by=eb.by;
   let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; }; eb.rnd=rnd;
-  let x=0;
-  eb.roots.forEach((root,fi)=>{
-    const rOut=ebRf(root,EB_Y1); if(fi) x+=EB_GAP+rOut; root.off=new THREE.Vector3(x,0,0); root.outR=rOut; x+=rOut;
-    // earliest sourced year in each subtree (for placing unsourced group nodes)
+  const ll=n=>{ const own=ebPt(n); let sx=0,sy=0,c=0; n.kids.forEach(k=>{ const q=ll(k); if(q){ sx+=q[0]; sy+=q[1]; c++; } }); n.ll=own||(c?[sx/c,sy/c]:null); n.llq=own?'s':(c?'m':null); return n.ll; };
+  eb.roots.forEach(ll);
+  const fill=(n,pl)=>{ if(!n.ll){ n.ll=pl?[pl[0]+(rnd()-.5)*2.5,pl[1]+(rnd()-.5)*2.5]:[0,0]; n.llq='p'; } n.kids.forEach(k=>fill(k,n.ll)); }; eb.roots.forEach(r=>fill(r,null));
+  const lons=EB.map(n=>n.ll[0]), lats=EB.map(n=>n.ll[1]);
+  const lonC=(Math.min(...lons)+Math.max(...lons))/2, latC=(Math.min(...lats)+Math.max(...lats))/2;
+  const V=(q,y)=>new THREE.Vector3((q[0]-lonC)*EB_LL,ebYH(y),(latC-q[1])*EB_LL);
+  eb.roots.forEach(root=>{
+    // earliest sourced year in each subtree (for placing unsourced group nodes between parent and branches)
     const minY=n=>{ let m=n.yq==='s'?n.y0:Infinity; n.kids.forEach(k=>{ m=Math.min(m,minY(k)); }); n.minY=m; return m; }; minY(root);
     const place=(n,py)=>{ if(n.yq!=='s'){ const lim=isFinite(n.minY)?n.minY:py+(n.kids.length?Math.min(4000,(EB_Y1-py)*.5):900); n.y0=Math.min(1900,py+(lim-py)*(n.kids.length?0.45:0.6)); if(!n.kids.length&&!n.dead&&!isFinite(n.minY)) n.y0=Math.max(n.y0,py+250); }
-      n.yEnd=n.kids.length?(n.trunk||n.y0):(n.dead?(n.y1!=null?n.y1:n.y0+380):EB_Y1); n.kids.forEach(k=>place(k,n.yEnd)); };
+      n.yEnd=n.kids.length?(n.trunk||n.y0):(n.dead?(n.y1!=null?n.y1:n.y0+380):EB_Y1); n.kids.forEach(k=>place(k,n.yEnd)); }; // living languages reach today
+    if(root.y0==null) root.y0=EB_Y0;
     root.yEnd=root.y0; root.kids.forEach(k=>place(k,root.y0));
-    const leaves=[]; const dfs=n=>{ if(!n.kids.length) leaves.push(n); n.kids.forEach(dfs); }; dfs(root);
-    const w=l=>EB_WEIGHT[l.p]||1, W=leaves.reduce((s,l)=>s+w(l),0); let acc=0; leaves.forEach(l=>{ l.a=(acc+w(l)/2)/W*Math.PI*2; acc+=w(l); });
-    const mean=n=>{ if(!n.kids.length) return n.a; let sx=0,sy=0; const ac=k=>{ if(!k.kids.length){ sx+=Math.cos(k.a); sy+=Math.sin(k.a); } k.kids.forEach(ac); }; ac(n); n.a=Math.atan2(sy,sx); n.kids.forEach(mean); return n.a; };
-    root.kids.forEach(mean);
-    const cfg=EB_FAMCFG[root.id]||{}, anc=by[cfg.anchor]; const off=anc&&anc.a!=null?anc.a-(cfg.angle||0):0;
-    const sub=[]; const all=n=>{ sub.push(n); n.kids.forEach(all); }; all(root); sub.forEach(n=>{ if(n.a!=null) n.a-=off; });
-    const el=(n,pe)=>{ n.e=n.stage?pe:pe*0.5+(rnd()-.5)*0.4; n.kids.forEach(k=>el(k,n.e)); }; root.e=0; root.kids.forEach(k=>el(k,0));
-    if(anc){ let k=anc; const chain=[]; while(k&&k.stage){ chain.push(k); k=by[k.p]; } const e=(k&&k.e||0)*.3; chain.forEach(c=>{ c.e=e; }); }
-    sub.forEach(n=>{ if(n===root) return; n.dir=new THREE.Vector3(Math.cos(n.a)*Math.cos(n.e),Math.sin(n.a)*Math.cos(n.e),Math.sin(n.e));
-      n.pos=n.dir.clone().multiplyScalar(ebRf(root,n.y0)).add(root.off); n.end=n.dir.clone().multiplyScalar(ebRf(root,n.yEnd)).add(root.off); });
-    root.pos=root.off.clone(); root.end=root.pos;
+    root.pos=V(root.ll,root.y0); root.end=root.pos; root.off=root.pos;
+    const put=n=>{ n.kids.forEach(k=>{ k.pos=V(k.ll,k.y0); k.end=V(k.ll,k.yEnd); const t=k.kids.length&&!k.trunk?k.pos:k.end;
+      if(t.distanceTo(n.end)<1) t.y=n.end.y+1.5; if(k.end.y<k.pos.y) k.end.y=k.pos.y;
+      k.dir=t.clone().sub(n.end); if(k.dir.lengthSq()<1e-6) k.dir.set(0,1,0); k.dir.normalize(); put(k); }); }; put(root);
     const cnt=n=>n.leafN=n.kids.length?n.kids.reduce((s,k)=>s+cnt(k),0):1; cnt(root);
-    sub.forEach(n=>{ n.rad=0.55+Math.sqrt(n.leafN)*0.75+(n.stage?0.5:0); });
+    const sub=[]; const all=n=>{ sub.push(n); n.kids.forEach(all); }; all(root);
+    sub.forEach(n=>{ n.rad=0.45+Math.sqrt(n.leafN)*0.6+(n.stage?0.4:0); });
     // colours: one per main branch (from the data); sub-groups get shades of it
     root.colHex='#E6EAF0';
     root.kids.forEach(t=>{ const base=new THREE.Color(t.col||'#C9D1DC'); t.colHex='#'+base.getHexString();
       t.kids.forEach((k,i)=>{ const sh=[[0,0],[.05,.08],[-.04,-.07],[.09,-.03],[-.08,.05]][i%5]; const s2=n=>{ const c=base.clone().offsetHSL(sh[0],0,sh[1]-(n.depth-2)*.025); n.colHex='#'+c.getHexString(); n.kids.forEach(s2); }; s2(k); }); });
   });
-  const minY0=Math.min(...eb.roots.map(r=>r.y0)); eb.minY=minY0;
-  const last=eb.roots[eb.roots.length-1], first=eb.roots[0];
-  const x0=first.off.x-first.outR, x1=last.off.x+last.outR;
-  const hMax=Math.max(...eb.roots.map(r=>r.outR))*2;
-  eb.home={x:(x0+x1)/2,y:0,w:x1-x0,h:hMax,yaw:0,pitch:0};
+  eb.minY=Math.min(...eb.roots.map(r=>r.y0));
+  const box=new THREE.Box3(); EB.forEach(n=>{ box.expandByPoint(n.pos); box.expandByPoint(n.end); }); eb.box=box;
+  const c=box.getCenter(new THREE.Vector3()), sz=box.getSize(new THREE.Vector3());
+  eb.home={x:c.x,y:c.y,w:sz.x,h:sz.y,yaw:-0.42,pitch:0.4};
 }
 // Tube with tapering radius: a fill mesh (solid colour when smooth) and a quad-grid line set (the wireframe look).
 function ebTube(curve,r0,r1,id){
@@ -2586,21 +2590,26 @@ function ebTube(curve,r0,r1,id){
   const lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:1}));
   fill.userData={id,kind:'fill'}; lines.userData={id,kind:'line'}; return [fill,lines];
 }
-function ebCurve(a,b,wig){ const d=b.clone().sub(a), L=d.length(); const perp=new THREE.Vector3(-d.y,d.x,(eb.rnd()-.5)*L*.3).normalize();
-  const p1=a.clone().lerp(b,.33).add(perp.clone().multiplyScalar(L*wig*(eb.rnd()-.5))), p2=a.clone().lerp(b,.66).add(perp.clone().multiplyScalar(L*wig*(eb.rnd()-.5)));
+function ebCurve(a,b,wig){ const h=b.y-a.y, L=a.distanceTo(b), j=()=>(eb.rnd()-.5)*L*wig*.45;
+  const p1=new THREE.Vector3(a.x+(b.x-a.x)*.12+j(),a.y+h*.42,a.z+(b.z-a.z)*.12+j()), p2=new THREE.Vector3(a.x+(b.x-a.x)*.78+j(),a.y+h*.8,a.z+(b.z-a.z)*.78+j());
   return new THREE.CatmullRomCurve3([a.clone(),p1,p2,b.clone()]); }
 function ebBuild(){
   ebPrep(); const host=document.getElementById('ebStage'), W=host.clientWidth, H=host.clientHeight;
   const R=new THREE.WebGLRenderer({antialias:true,alpha:true}); R.setPixelRatio(Math.min(2,devicePixelRatio||1)); R.setSize(W,H); host.prepend(R.domElement);
   const S=new THREE.Scene(), C=new THREE.PerspectiveCamera(38,W/H,0.05,6000); const G=new THREE.Group(); S.add(G);
-  eb.R=R; eb.S=S; eb.C=C; eb.G=G; eb.pick=[]; eb.objs={}; eb.dist=ebHD(); eb.yaw=0; eb.pitch=0; eb.tgt=new THREE.Vector3(eb.home.x,eb.home.y,0); eb.goal=null;
+  eb.R=R; eb.S=S; eb.C=C; eb.G=G; eb.pick=[]; eb.objs={}; eb.dist=ebHD(); eb.yaw=eb.home.yaw; eb.pitch=eb.home.pitch; eb.tilt=true; eb.tgt=new THREE.Vector3(eb.home.x,eb.home.y,0); eb.goal=null;
   const add=(id,o)=>{ (eb.objs[id]=eb.objs[id]||[]).push(o); G.add(o); };
   eb.rings=[]; eb.lab=[]; const lab=document.getElementById('ebLabels');
+  { const B=eb.box, pad=24, x0=B.min.x-pad, x1=B.max.x+pad, z0=B.min.z-pad, z1=B.max.z+pad;
+    [-10000,-5000,-3000,-1000,1,1000,2000].filter(y=>y>=eb.minY).forEach(y=>{ const h=ebYH(y);
+      const pts=[[x0,z0],[x1,z0],[x1,z1],[x0,z1],[x0,z0]].map(([x,z])=>new THREE.Vector3(x,h,z));
+      const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:0x5a6779,dashSize:3,gapSize:4,transparent:true,opacity:.22})); l.computeLineDistances(); G.add(l);
+      eb.rings.push({y,p:new THREE.Vector3(x0,h,z1)}); });
+    const gp=[]; for(let i=0;i<=8;i++){ const x=x0+(x1-x0)*i/8; gp.push(new THREE.Vector3(x,0,z0),new THREE.Vector3(x,0,z1)); } for(let i=0;i<=4;i++){ const z=z0+(z1-z0)*i/4; gp.push(new THREE.Vector3(x0,0,z),new THREE.Vector3(x1,0,z)); }
+    G.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(gp),new THREE.LineBasicMaterial({color:0x5a6779,transparent:true,opacity:.14})));
+    const cx=(x0+x1)/2, cz=(z0+z1)/2;
+    [['Barat',x0-14,cz],['Timur',x1+14,cz],['Utara',cx,z0-12],['Selatan',cx,z1+12]].forEach(([t,x,z])=>eb.rings.push({txt:t,p:new THREE.Vector3(x,0,z)})); }
   eb.roots.forEach(root=>{
-    // time rings around each neuron: faint; a few carry labels
-    [-10000,-5000,-3000,-1000,1,1000,2000].filter(y=>y>root.y0).forEach((y,i,arr)=>{ const r=ebRf(root,y), pts=[]; for(let k=0;k<=128;k++){ const a=k/128*Math.PI*2; pts.push(new THREE.Vector3(Math.cos(a)*r,Math.sin(a)*r,0).add(root.off)); }
-      const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:0x5a6779,dashSize:2,gapSize:3,transparent:true,opacity:.18})); l.computeLineDistances(); G.add(l);
-      if(i%2===0) eb.rings.push({y,p:new THREE.Vector3(Math.cos(1.05)*r,Math.sin(1.05)*r,0).add(root.off)}); });
     // soma: a lumpy sphere pulled toward its main dendrites (always wireframe: it is the heart of each neuron)
     const dirs=root.kids.map(k=>k.dir), la=22, lo=36, sp=[], si=[], sl=[];
     for(let i=0;i<=la;i++){ const th=i/la*Math.PI; for(let j=0;j<lo;j++){ const ph=j/lo*Math.PI*2; const v=new THREE.Vector3(Math.sin(th)*Math.cos(ph),Math.sin(th)*Math.sin(ph),Math.cos(th));
@@ -2624,19 +2633,19 @@ function ebBuild(){
   });
   // contact links (they may cross between neurons)
   eb.cobj=[]; EB_CONTACT.forEach(([a,b])=>{ const A=eb.by[a], B=eb.by[b]; if(!A||!B||!B.curve){ eb.cobj.push(null); return; }
-    const p=A.trunk?A.end:(A.kids.length?A.pos:A.curve.getPointAt(.6)), q=B.curve.getPointAt(.35), m=p.clone().lerp(q,.5).add(new THREE.Vector3(0,0,A.famRoot===B.famRoot?28:40));
+    const p=A.trunk?A.end:(A.kids.length?A.pos:A.curve.getPointAt(.6)), q=B.curve.getPointAt(.35), m=p.clone().lerp(q,.5).add(new THREE.Vector3(0,14+p.distanceTo(q)*(A.famRoot===B.famRoot?.15:.22),0));
     const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(new THREE.QuadraticBezierCurve3(p,m,q).getPoints(60)),new THREE.LineDashedMaterial({color:0xDCEB94,dashSize:2.2,gapSize:1.8,transparent:true})); l.computeLineDistances(); G.add(l); eb.cobj.push(l); });
   // tradition layer (off by default)
-  eb.tobj=[]; EB_TRAD.forEach(t=>{ const P=new THREE.Vector3(...t.pos); t.v=P;
+  eb.tobj=[]; EB_TRAD.forEach((t,i)=>{ const T0=t.to&&eb.by[t.to]?eb.by[t.to].pos:(eb.roots[0]?eb.roots[0].pos:new THREE.Vector3()); const P=T0.clone().add(new THREE.Vector3(-26+i*6,42+i*5,0)); t.v=P;
     const s=new THREE.Mesh(new THREE.SphereGeometry(2.6,16,12),new THREE.MeshBasicMaterial({color:0xF2DFB4,wireframe:true,transparent:true,opacity:.75})); s.position.copy(P); s.userData={id:t.id,kind:'trad'}; G.add(s); eb.pick.push(s); eb.tobj.push(s);
     const T=t.to&&eb.by[t.to]?eb.by[t.to].pos:(eb.roots[0]?eb.roots[0].pos:new THREE.Vector3()); const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([P,T]),new THREE.LineDashedMaterial({color:0xF2DFB4,dashSize:1.5,gapSize:2,transparent:true,opacity:.6})); l.computeLineDistances(); G.add(l); eb.tobj.push(l); });
   // labels
   EB.forEach(n=>{ const e=document.createElement('button'); e.type='button'; e.className='eblab'+(n.kids.length?' grp':'')+(n.dead?' dead':'')+(n.depth===1?' top':'')+(n.depth===0?' fam':''); e.dataset.eb=n.id; e.textContent=n.depth<=1?ebShort(n):n.n; e.style.setProperty('--c',ebCol(n)); lab.appendChild(e);
     const root=n.famRoot;
-    const at=n.depth===1?n.dir.clone().setZ(0).normalize().multiplyScalar(ebRf(root,EB_Y1)*(n.disp?.95:.72)).add(root.off):n.depth===0?root.off.clone().add(new THREE.Vector3(0,-EB_SOMA*2.4,0)):(n.kids.length&&!n.trunk?n.pos:n.end.clone().add(n.dir.clone().multiplyScalar(3)));
+    const at=n.depth===0?root.off.clone().add(new THREE.Vector3(0,-EB_SOMA*2.4,0)):(n.kids.length&&!n.trunk?n.pos:n.end.clone().add(n.dir.clone().multiplyScalar(3)));
     eb.lab.push({e,at,n,w:(n.depth<=1?ebShort(n).length*7.6+26:n.n.length*6.6+20)}); });
   EB_TRAD.forEach(t=>{ const e=document.createElement('button'); e.type='button'; e.className='eblab trad'; e.dataset.eb=t.id; e.textContent=t.s; lab.appendChild(e); eb.lab.push({e,at:t.v.clone().add(new THREE.Vector3(0,4,0)),t,w:t.s.length*6.6+20}); });
-  eb.rl=eb.rings.map(r=>{ const e=document.createElement('span'); e.className='ebring'; e.textContent=ebYr(r.y); lab.appendChild(e); return {e,at:r.p}; });
+  eb.rl=eb.rings.map(r=>{ const e=document.createElement('span'); e.className='ebring'; e.textContent=r.txt||ebYr(r.y); if(r.txt) e.classList.add('compass'); lab.appendChild(e); return {e,at:r.p}; });
   eb.focus=EB_FOREST; ebControls(); ebApply(); eb.loop=()=>{ ebFrame(); eb.raf=requestAnimationFrame(eb.loop); }; eb.loop();
   new ResizeObserver(()=>{ const w=host.clientWidth,h=host.clientHeight; if(!w||!h) return; R.setSize(w,h); C.aspect=w/h; C.updateProjectionMatrix(); if(!eb.touched){ eb.dist=ebHD(); ebZoomLbl(); } }).observe(host);
 }
@@ -2670,7 +2679,7 @@ function ebFocus(id,fly){ let f; if(fly) eb.touched=true;
   ebApply();
   if(fly){ if(!f){ eb.goal={tgt:new THREE.Vector3(eb.home.x,eb.home.y,0),dist:ebHD()}; }
     else { const box=new THREE.Box3(); const ac=k=>{ box.expandByPoint(k.end); box.expandByPoint(k.pos); k.kids.forEach(ac); }; ac(f); if(f.p) box.expandByPoint(eb.by[f.p].end);
-      const c=box.getCenter(new THREE.Vector3()), s=box.getSize(new THREE.Vector3()); eb.goal={tgt:c,dist:Math.max(70,Math.min(640,Math.max(s.x,s.y)*1.45))*Math.max(1,1.2/(eb.R.domElement.clientWidth/Math.max(1,eb.R.domElement.clientHeight)))}; } } }
+      const c=box.getCenter(new THREE.Vector3()), s=box.getSize(new THREE.Vector3()); eb.goal={tgt:c,dist:Math.max(150,Math.min(900,Math.max(s.x,s.y,s.z)*1.6))*Math.max(1,1.2/(eb.R.domElement.clientWidth/Math.max(1,eb.R.domElement.clientHeight)))}; } } }
 // Open a language (or tradition note) card from elsewhere, e.g. the Rujukan tab; waits for the 3D view to load.
 function ebOpen(id){ showTab('bahasa',true); let n=0;
   const t=()=>{ if(eb.R&&eb.by){ if(EB_TRAD.some(x=>x.id===id)){ eb.sel=id; ebCard(id); document.getElementById('ebCard').classList.add('open'); } else if(eb.by[id]) ebSelect(id,true);
@@ -2714,7 +2723,7 @@ function ebFrame(){ if(!eb.R) return; const pane=document.getElementById('tab-ba
     placed.push(r); lb.show=true; lb.x=x; lb.y=y; });
   eb.lab.forEach(lb=>{ lb.e.style.display=lb.show?'':'none'; if(lb.show){ lb.e.style.transform=`translate(${lb.x}px,${lb.y}px) translate(-50%,-50%)`;
     const id=lb.n?lb.n.id:lb.t.id; lb.e.classList.toggle('on',id===eb.sel); lb.e.classList.toggle('stub',!!(lb.n&&lb.n.rel==='stub')); } });
-  eb.rl.forEach(lb=>{ v.copy(lb.at).project(C); const ok=eb.labels!=='none'&&v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1&&!(forest&&eb.dist>500); lb.e.style.display=ok?'':'none'; if(ok) lb.e.style.transform=`translate(${(v.x*.5+.5)*W}px,${(-v.y*.5+.5)*H}px) translate(-50%,-50%)`; });
+  eb.rl.forEach(lb=>{ v.copy(lb.at).project(C); const ok=eb.labels!=='none'&&v.z<1&&Math.abs(v.x)<1&&Math.abs(v.y)<1&&eb.dist<EB_ZMAX*.8; lb.e.style.display=ok?'':'none'; if(ok) lb.e.style.transform=`translate(${(v.x*.5+.5)*W}px,${(-v.y*.5+.5)*H}px) translate(-50%,-50%)`; });
 }
 // ----- input -----
 function ebRay(e){ const r=eb.R.domElement.getBoundingClientRect(), m=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1), rc=new THREE.Raycaster(); rc.setFromCamera(m,eb.C);
@@ -2725,12 +2734,12 @@ function ebControls(){ const el=eb.R.domElement, pts=new Map(); let last=null, m
   el.addEventListener('pointermove',e=>{
     if(!pts.has(e.pointerId)){ if(e.pointerType==='mouse'){ const now=performance.now(); if(now-ht>60){ ht=now; const h=ebRay(e), id=h&&h.object.userData.id; if(id!==eb.hover){ eb.hover=id||null; el.style.cursor=id?'pointer':''; } } } return; }
     pts.set(e.pointerId,[e.clientX,e.clientY]);
-    if(pts.size===2){ const [a,b]=[...pts.values()], d=Math.hypot(a[0]-b[0],a[1]-b[1]); if(pinch){ ebZoom(pinch/d,{clientX:(a[0]+b[0])/2,clientY:(a[1]+b[1])/2}); } pinch=d; moved=99; return; }
+    if(pts.size===2){ const [a,b]=[...pts.values()], d=Math.hypot(a[0]-b[0],a[1]-b[1]), mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2; if(pinch){ ebZoom(pinch/d,{clientX:mx,clientY:my}); if(eb.mid){ const k=eb.dist/(eb.R.domElement.clientHeight*1.1), dx=mx-eb.mid[0], dy=my-eb.mid[1]; eb.tgt.x-=dx*k*Math.cos(eb.yaw); eb.tgt.z+=dx*k*Math.sin(eb.yaw); eb.tgt.y+=dy*k*Math.cos(eb.pitch); } } eb.mid=[mx,my]; pinch=d; moved=99; return; }
     const dx=e.clientX-last[0], dy=e.clientY-last[1]; last=[e.clientX,e.clientY]; moved+=Math.abs(dx)+Math.abs(dy); if(moved<6) return;
     if(eb.rot){ eb.rot=false; ebRotBtn(); }
     if(e.shiftKey||e.buttons===2||!eb.tilt){ const k=eb.dist/(eb.R.domElement.clientHeight*1.1); eb.tgt.x-=dx*k*Math.cos(eb.yaw); eb.tgt.z+=dx*k*Math.sin(eb.yaw); eb.tgt.y+=dy*k*Math.cos(eb.pitch); }
     else { eb.yaw-=dx*.006; eb.pitch=Math.max(-1.3,Math.min(1.3,eb.pitch+dy*.006)); } });
-  const up=e=>{ pts.delete(e.pointerId); if(!pts.size){ eb.drag=false; pinch=0; if(moved<6){ const h=ebRay(e); if(h){ const id=h.object.userData.id; if(EB_TRAD.some(t=>t.id===id)){ eb.sel=id; ebCard(id); document.getElementById('ebCard').classList.add('open'); } else ebSelect(id); } } } else last=[...pts.values()][0]; };
+  const up=e=>{ pts.delete(e.pointerId); eb.mid=null; if(!pts.size){ eb.drag=false; pinch=0; if(moved<6){ const h=ebRay(e); if(h){ const id=h.object.userData.id; if(EB_TRAD.some(t=>t.id===id)){ eb.sel=id; ebCard(id); document.getElementById('ebCard').classList.add('open'); } else ebSelect(id); } } } else last=[...pts.values()][0]; };
   el.addEventListener('pointerup',up); el.addEventListener('pointercancel',e=>{ pts.delete(e.pointerId); eb.drag=false; });
   el.addEventListener('pointerleave',()=>{ eb.hover=null; });
   el.addEventListener('contextmenu',e=>e.preventDefault());
@@ -2747,10 +2756,10 @@ function ebPath(n){ const out=[]; let k=n; while(k&&k.p){ k=eb.by[k.p]; out.unsh
 function ebRefs(arr){ return `<ol class="ebrefs">${arr.filter(i=>EB_REFS[i]).map(i=>`<li value="${i+1}">${esc(EB_REFS[i])}</li>`).join('')}</ol>`; }
 function ebCard(id){ const box=document.getElementById('ebCardBody'); if(!box) return;
   if(!id){ box.innerHTML=`<div class="eyebrow">Cara membaca</div><h3 class="ebh">Hutan Neuron Bahasa</h3>
-    <p>Setiap <b>keluarga bahasa</b> ialah satu neuron. Badan selnya ialah bahasa induk keluarga itu. Neuron disusun mengikut tanah asal dari barat ke timur: <b>Proto-Afro-Asiatik</b>, <b>Proto-Indo-Eropah</b> dan <b>Proto-Austronesia</b>. Setiap neuron diletakkan mengikut kawasan tanah asal keluarganya.</p>
-    <p><b>Tekan satu neuron atau dahan untuk membukanya.</b> Cabang-cabangnya akan mekar, dan yang lain bertukar kelabu. Laluan di atas model (contohnya Hutan Bahasa › Austronesia › … › Melayu Klasik) membawa anda kembali ke tahap sebelumnya.</p>
-    <p>Jarak dari badan sel mengikut <b>masa</b>, dan setiap neuron bermula pada zaman bahasa induknya sendiri. Sebab itu neuron Austronesia lebih kecil daripada Afro-Asiatik. Dahan pendek dan pudar ialah bahasa yang telah pupus. Garis lime putus-putus ialah <b>sentuhan</b> antara bahasa, bukan keturunan. Contohnya tulisan Jawi, yang menghubungkan akson Arab dengan akson Melayu, serta kata pinjaman Sanskrit dan Parsi dalam bahasa Melayu.</p>
-    <p class="ebmuted">Seret untuk gerak. Zum dengan roda, cubit, klik dua kali atau butang + / −. Tekan “Putar 3D” untuk pandangan berputar dan condong. ⛶ atau kekunci F untuk skrin penuh. Lapisan tradisi (al-Quran dan Bible) boleh dibuka dengan butangnya.</p>`; return; }
+    <p>Setiap <b>keluarga bahasa</b> ialah satu neuron, dan badan selnya ialah bahasa induk keluarga itu. Setiap bahasa diletakkan pada <b>kawasannya di peta dunia</b>: kiri ke kanan ialah barat ke timur, belakang ke hadapan ialah utara ke selatan. Kumpulan bahasa yang tiada titik sendiri diletakkan di tengah-tengah cabangnya.</p>
+    <p><b>Tekan satu neuron atau dahan untuk membukanya.</b> Cabang-cabangnya akan menyala, dan yang lain bertukar kelabu. Laluan di atas model (contohnya Hutan Bahasa › Austronesia › … › Melayu Klasik) membawa anda kembali ke tahap sebelumnya.</p>
+    <p>Dahan tumbuh <b>ke atas mengikut masa</b>. Lapisan bergaris putus-putus menandakan tahun, dan zaman kebelakangan diregangkan supaya cabang terkini tidak bersesak. Bahasa yang masih dituturkan sampai ke aras hari ini. Dahan pendek dan pudar ialah bahasa yang telah pupus. Garis lime putus-putus yang melengkung ke atas ialah <b>sentuhan</b> antara bahasa, bukan keturunan. Contohnya tulisan Jawi, yang menghubungkan bahasa Arab dengan bahasa Melayu, serta kata pinjaman Sanskrit dan Parsi dalam bahasa Melayu.</p>
+    <p class="ebmuted">Seret untuk memutar model. Tahan Shift sambil menyeret, seret dengan butang kanan tetikus atau gerakkan dua jari untuk mengalihkan pandangan. Zum dengan roda, cubit, klik dua kali atau butang + / −. ⛶ atau kekunci F untuk skrin penuh. Lapisan tradisi (al-Quran dan Bible) boleh dibuka dengan butangnya.</p>`; return; }
   const t=EB_TRAD.find(x=>x.id===id);
   if(t){ box.innerHTML=`<div class="eyebrow" style="color:#F2DFB4">Lapisan tradisi · bukan dapatan linguistik</div><h3 class="ebh">${esc(t.n)}</h3><p>${esc(t.txt)}</p>
     ${t.tok?`<div class="ebtok"><b>Dalam Pokok Induk:</b> <button type="button" class="rchip" data-tok="${esc(t.tok)}">${esc(eb.tokName(t.tok))} →</button></div>`:''}${ebRefs(t.refs)}`; return; }
@@ -2787,7 +2796,7 @@ function ebInit(){ const pane=document.getElementById('tab-bahasa'); if(!pane||e
   pane.innerHTML=`<section>
  <div class="eyebrow">Jejak Samawi · Evolusi Bahasa</div>
  <h2>Hutan Neuron Bahasa</h2>
- <p class="sub">Setiap keluarga bahasa dimodelkan sebagai satu neuron. Badan sel ialah bahasa induk, dahan ialah cabangnya, dan jarak dari tengah mengikut masa. Kini ada tiga neuron, disusun dari barat ke timur. Pertama, Afro-Asiatik, iaitu keluarga bahasa Arab, Ibrani, Mesir dan Berber. Kedua, Indo-Eropah, iaitu keluarga bahasa Hitti, Sanskrit, Parsi, Yunani, Latin, Inggeris, Jerman, Irlandia, Rusia, Armenia, Albania dan Tokharia, termasuk bahasa-bahasa Rumantik dan Slavik. Ketiga, Austronesia, iaitu keluarga bahasa Melayu dari Taiwan hingga Madagascar dan Pasifik. Tekan satu neuron untuk membukanya.</p>
+ <p class="sub">Setiap keluarga bahasa tumbuh seperti neuron di atas peta dunia. Setiap bahasa diletakkan di kawasannya sendiri: kiri ke kanan ialah barat ke timur, belakang ke hadapan ialah utara ke selatan, dan dahan tumbuh ke atas mengikut masa. Kini ada tiga keluarga. Pertama, Afro-Asiatik, iaitu keluarga bahasa Arab, Ibrani, Mesir dan Berber. Kedua, Indo-Eropah, iaitu keluarga bahasa Hitti, Sanskrit, Parsi, Yunani, Latin, Inggeris, Jerman, Irlandia, Rusia, Armenia, Albania dan Tokharia. Ketiga, Austronesia, iaitu keluarga bahasa Melayu dari Taiwan hingga Madagascar dan Pasifik. Oleh sebab keluarga-keluarga ini bertemu di kawasan yang sama, garis sentuhan antara bahasa yang merentas keluarga dapat dilihat dengan jelas. Tekan satu keluarga untuk membukanya.</p>
  <div class="card ebcardwrap">
   <div class="ebbar">
    <div class="ttl"><span class="eyebrow" style="color:var(--lime)">Jejak Samawi</span><b>Evolusi Bahasa</b><small id="ebCount">Memuatkan data…</small></div>
@@ -2828,7 +2837,7 @@ function ebInit(){ const pane=document.getElementById('tab-bahasa'); if(!pane||e
     document.getElementById('ebTrad').onclick=e=>{ eb.trad=!eb.trad; e.currentTarget.classList.toggle('on',eb.trad); ebApply(); };
     document.getElementById('ebLab').onchange=e=>{ eb.labels=e.target.value; };
     document.getElementById('ebRot').onclick=()=>{ eb.rot=!eb.rot; eb.tilt=eb.tilt||eb.rot; if(eb.rot&&Math.abs(eb.pitch)<.05) eb.pitch=.18; ebRotBtn(); };
-    const fit=()=>{ eb.goal={tgt:new THREE.Vector3(eb.home.x,eb.home.y,0),dist:ebHD()}; eb.yaw=0; eb.pitch=0; eb.rot=false; eb.tilt=false; ebRotBtn(); };
+    const fit=()=>{ eb.goal={tgt:new THREE.Vector3(eb.home.x,eb.home.y,0),dist:ebHD()}; eb.yaw=eb.home.yaw; eb.pitch=eb.home.pitch; eb.rot=false; eb.tilt=true; ebRotBtn(); };
     document.getElementById('ebReset').onclick=()=>{ fit(); eb.sel=null; eb.focus=EB_FOREST; ebApply(); ebCard(null); document.getElementById('ebCard').classList.remove('open'); };
     document.getElementById('ebZfit').onclick=fit;
     document.getElementById('ebGrip').onclick=()=>document.getElementById('ebCard').classList.toggle('open');
