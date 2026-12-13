@@ -2513,7 +2513,10 @@ let EB=[], EB_REFS=[], EB_CONTACT=[], EB_TRAD=[];
 const eb={built:false,sel:null,focus:'__hutan',hover:null,trad:false,labels:'auto',rot:false,yr:2026,play:0};
 const EB_FOREST='__hutan', EB_Y0=-12500, EB_Y1=2026, EB_SOMA=7, EB_R=175, EB_GAP=70;
 // Orientation per family: which language's axon points where (radians; 0 = right). Families not listed point Arabic-style right.
-const EB_FAMCFG={afroasiatik:{anchor:'arabklasik',angle:0},austronesia:{anchor:'melayuklasik',angle:Math.PI},indoeropah:{anchor:'parsibaharu',angle:Math.PI}};
+const EB_FAMCFG={afroasiatik:{anchor:'arabklasik',angle:0},austronesia:{anchor:'melayuklasik',angle:Math.PI},indoeropah:{anchor:'parsibaharu',angle:0}};
+// Neurons are laid out west to east by homeland region (like Sungai Bangsa); families not listed go last, alphabetically.
+const EB_FAMORDER=['afroasiatik','indoeropah','austronesia'];
+function ebFamOrd(id){ const i=EB_FAMORDER.indexOf(id); return i<0?EB_FAMORDER.length:i; }
 const EB_WEIGHT={arabklasik:.3,melayuklasik:.35,parsibaharu:.35}; // narrow angular share for terminal arbors at axon tips
 // time is stretched toward the present (power 2.6) so later branching is not squeezed at the rim
 function ebR(y){ return EB_SOMA+Math.pow(Math.max(0,(y-EB_Y0)/(EB_Y1-EB_Y0)),2.6)*EB_R; }
@@ -2533,7 +2536,7 @@ async function ebLoad(){
   EB_TRAD=T.map(t=>({id:t.id,s:t.short_name,n:t.name,to:t.target_id,tok:t.tokoh,pos:t.pos,txt:t.body,refs:t.refs||[]}));
 }
 function ebTree(){ const by={}; EB.forEach(n=>{ by[n.id]=n; n.kids=[]; }); EB.forEach(n=>{ if(n.p&&by[n.p]) by[n.p].kids.push(n); });
-  eb.by=by; eb.roots=EB.filter(n=>!n.p); const dep=(n,d,top,fam)=>{ n.depth=d; n.top=top; n.famRoot=fam; n.kids.forEach(k=>dep(k,d+1,d===0?k:top,fam)); }; eb.roots.forEach(r=>dep(r,0,null,r)); }
+  eb.by=by; eb.roots=EB.filter(n=>!n.p).sort((a,b)=>ebFamOrd(a.id)-ebFamOrd(b.id)); const dep=(n,d,top,fam)=>{ n.depth=d; n.top=top; n.famRoot=fam; n.kids.forEach(k=>dep(k,d+1,d===0?k:top,fam)); }; eb.roots.forEach(r=>dep(r,0,null,r)); }
 function ebPrep(){
   ebTree(); const by=eb.by;
   let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; }; eb.rnd=rnd;
@@ -2744,7 +2747,7 @@ function ebPath(n){ const out=[]; let k=n; while(k&&k.p){ k=eb.by[k.p]; out.unsh
 function ebRefs(arr){ return `<ol class="ebrefs">${arr.filter(i=>EB_REFS[i]).map(i=>`<li value="${i+1}">${esc(EB_REFS[i])}</li>`).join('')}</ol>`; }
 function ebCard(id){ const box=document.getElementById('ebCardBody'); if(!box) return;
   if(!id){ box.innerHTML=`<div class="eyebrow">Cara membaca</div><h3 class="ebh">Hutan Neuron Bahasa</h3>
-    <p>Setiap <b>keluarga bahasa</b> ialah satu neuron. Badan selnya ialah bahasa induk keluarga itu. Dari kiri: <b>Proto-Afro-Asiatik</b>, <b>Proto-Austronesia</b> dan <b>Proto-Indo-Eropah</b>. Keluarga lain akan ditambah sebagai neuron baharu.</p>
+    <p>Setiap <b>keluarga bahasa</b> ialah satu neuron. Badan selnya ialah bahasa induk keluarga itu. Neuron disusun mengikut tanah asal dari barat ke timur: <b>Proto-Afro-Asiatik</b>, <b>Proto-Indo-Eropah</b> dan <b>Proto-Austronesia</b>. Keluarga lain akan ditambah sebagai neuron baharu di kedudukan kawasannya.</p>
     <p><b>Tekan satu neuron atau dahan untuk membukanya.</b> Cabang-cabangnya akan mekar, dan yang lain bertukar kelabu. Laluan di atas model (contohnya Hutan Bahasa › Austronesia › … › Melayu Klasik) membawa anda kembali ke tahap sebelumnya.</p>
     <p>Jarak dari badan sel mengikut <b>masa</b>, dan setiap neuron bermula pada zaman bahasa induknya sendiri. Sebab itu neuron Austronesia lebih kecil daripada Afro-Asiatik. Dahan pendek dan pudar ialah bahasa yang telah pupus. Garis lime putus-putus ialah <b>sentuhan</b> antara bahasa, bukan keturunan. Contohnya tulisan Jawi, yang menghubungkan akson Arab dengan akson Melayu, serta kata pinjaman Sanskrit dan Parsi dalam bahasa Melayu.</p>
     <p class="ebmuted">Seret untuk gerak. Zum dengan roda, cubit, klik dua kali atau butang + / −. Tekan “Putar 3D” untuk pandangan berputar dan condong. ⛶ atau kekunci F untuk skrin penuh. Lapisan tradisi (al-Quran dan Bible) boleh dibuka dengan butangnya.</p>`; return; }
@@ -2784,7 +2787,7 @@ function ebInit(){ const pane=document.getElementById('tab-bahasa'); if(!pane||e
   pane.innerHTML=`<section>
  <div class="eyebrow">Jejak Samawi · Evolusi Bahasa</div>
  <h2>Hutan Neuron Bahasa</h2>
- <p class="sub">Setiap keluarga bahasa dimodelkan sebagai satu neuron. Badan sel ialah bahasa induk, dahan ialah cabangnya, dan jarak dari tengah mengikut masa. Kini ada tiga neuron. Pertama, Afro-Asiatik, iaitu keluarga bahasa Arab, Ibrani, Mesir dan Berber. Kedua, Austronesia, iaitu keluarga bahasa Melayu dari Taiwan hingga Madagascar dan Pasifik. Ketiga, Indo-Eropah, yang buat masa ini mengandungi cabang Anatolia (Hitti dan Luwi) serta Indo-Iran (Sanskrit, Parsi, Urdu dan lain-lain). Tekan satu neuron untuk membukanya.</p>
+ <p class="sub">Setiap keluarga bahasa dimodelkan sebagai satu neuron. Badan sel ialah bahasa induk, dahan ialah cabangnya, dan jarak dari tengah mengikut masa. Kini ada tiga neuron, disusun dari barat ke timur. Pertama, Afro-Asiatik, iaitu keluarga bahasa Arab, Ibrani, Mesir dan Berber. Kedua, Indo-Eropah, yang buat masa ini mengandungi cabang Anatolia (Hitti dan Luwi) serta Indo-Iran (Sanskrit, Parsi, Urdu dan lain-lain). Ketiga, Austronesia, iaitu keluarga bahasa Melayu dari Taiwan hingga Madagascar dan Pasifik. Tekan satu neuron untuk membukanya.</p>
  <div class="card ebcardwrap">
   <div class="ebbar">
    <div class="ttl"><span class="eyebrow" style="color:var(--lime)">Jejak Samawi</span><b>Evolusi Bahasa</b><small id="ebCount">Memuatkan data…</small></div>
