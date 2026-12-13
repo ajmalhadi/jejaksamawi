@@ -650,6 +650,7 @@ body.noscroll{overflow:hidden}
 .ebfampop label{flex:1;display:flex;align-items:center;gap:10px;min-height:36px;cursor:pointer;font-size:14px;color:var(--ink)}
 .ebfampop input[type=checkbox]{width:18px;height:18px;accent-color:#DCEB94}
 .ebfampop .solo{font-size:12px;padding:4px 9px}
+.ebct{display:inline-flex;flex-wrap:wrap;gap:4px 12px}.ebct button{background:none;border:0;padding:4px 2px;color:inherit;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:32px}.ebct button.off{opacity:.4;text-decoration:line-through}
 .ebring.compass{font-size:12px;font-weight:700;color:var(--ink-2);opacity:.6}
 .ebload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:20px}
 .ebside{border-left:1px solid var(--line);padding:16px;overflow:auto;max-height:620px;font-size:14px}
@@ -2521,7 +2522,10 @@ function sgInit(){ const host=document.getElementById('sgHost'); if(!host) retur
 // Every language sits at its own place (longitude, latitude) and grows upward through time; families overlap where they meet. Focus levels: forest -> family -> branch.
 // Zoom-based labels with collision culling; wireframe only on the focused/selected branch or when zoomed close.
 let EB=[], EB_REFS=[], EB_CONTACT=[], EB_TRAD=[];
-const eb={built:false,sel:null,focus:'__hutan',hover:null,trad:false,labels:'auto',rot:false,yr:2026,play:0,hid:new Set(),mapOn:true};
+// Contact kinds (lang_contacts.types; the first one is the main kind and sets the line colour)
+const EB_CTYPE={script:['Tulisan','#F5A9CB'],loan:['Pinjaman kata','#DCEB94'],shift:['Peralihan bahasa','#F38C75'],translation:['Terjemahan','#9CC8FF']};
+function ebCT(t){ return EB_CTYPE[t]||EB_CTYPE.loan; }
+const eb={built:false,sel:null,focus:'__hutan',hover:null,trad:false,labels:'auto',rot:false,yr:2026,play:0,hid:new Set(),mapOn:true,ctHid:new Set()};
 const EB_FOREST='__hutan', EB_Y0=-12500, EB_Y1=2026, EB_SOMA=7, EB_R=175, EB_GAP=70;
 // Family order (labels, legend, search): west to east by homeland region; families not listed go last.
 const EB_FAMORDER=['afroasiatik','indoeropah','austronesia'];
@@ -2544,7 +2548,7 @@ async function ebLoad(){
   EB_REFS=[]; R.forEach(r=>{ EB_REFS[r.id]=r.citation; });
   EB=L.map(r=>({id:r.id,p:r.parent_id||undefined,fam:r.family,n:r.name,short:r.short_name,nat:r.native,col:r.colour,y0:r.y0,y1:r.y1,yq:r.year_sourced?'s':'v',yl:r.year_label,ys:r.year_refs||[],
     trunk:r.trunk,dead:r.dead,lit:r.liturgical,disp:r.disputed,stage:r.stage,place:r.place,script:r.script,speakers:r.speakers,status:r.status,notes:r.notes||[],tok:r.tokoh,refs:r.refs||[],geo:r.geo||null,geonote:r.geonote||null}));
-  EB_CONTACT=C.map(c=>[c.from_id,c.to_id,c.note,c.refs||[]]);
+  EB_CONTACT=C.map(c=>[c.from_id,c.to_id,c.note,c.refs||[],c.types&&c.types.length?c.types:['loan']]);
   EB_TRAD=T.map(t=>({id:t.id,s:t.short_name,n:t.name,to:t.target_id,tok:t.tokoh,pos:t.pos,txt:t.body,refs:t.refs||[]}));
 }
 function ebTree(){ const by={}; EB.forEach(n=>{ by[n.id]=n; n.kids=[]; }); EB.forEach(n=>{ if(n.p&&by[n.p]) by[n.p].kids.push(n); });
@@ -2652,9 +2656,9 @@ function ebBuild(){
     } else { const [f,l]=ebTube(curve,r0,r1,n.id); add(n.id,f); add(n.id,l); eb.pick.push(f); }
   });
   // contact links (they may cross between neurons)
-  eb.cobj=[]; EB_CONTACT.forEach(([a,b])=>{ const A=eb.by[a], B=eb.by[b]; if(!A||!B||!B.curve){ eb.cobj.push(null); return; }
+  eb.cobj=[]; EB_CONTACT.forEach(([a,b,,,ty])=>{ const A=eb.by[a], B=eb.by[b]; if(!A||!B||!B.curve){ eb.cobj.push(null); return; }
     const p=A.trunk?A.end:(A.kids.length?A.pos:A.curve.getPointAt(.6)), q=B.curve.getPointAt(.35), m=p.clone().lerp(q,.5).add(new THREE.Vector3(0,14+p.distanceTo(q)*(A.famRoot===B.famRoot?.15:.22),0));
-    const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(new THREE.QuadraticBezierCurve3(p,m,q).getPoints(60)),new THREE.LineDashedMaterial({color:0xDCEB94,dashSize:2.2,gapSize:1.8,transparent:true})); l.computeLineDistances(); G.add(l); eb.cobj.push(l); });
+    const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(new THREE.QuadraticBezierCurve3(p,m,q).getPoints(60)),new THREE.LineDashedMaterial({color:new THREE.Color(ebCT(ty[0])[1]),dashSize:2.2,gapSize:1.8,transparent:true})); l.computeLineDistances(); G.add(l); eb.cobj.push(l); });
   // tradition layer (off by default)
   eb.tobj=[]; EB_TRAD.forEach((t,i)=>{ const T0=t.to&&eb.by[t.to]?eb.by[t.to].pos:(eb.roots[0]?eb.roots[0].pos:new THREE.Vector3()); const P=T0.clone().add(new THREE.Vector3(-26+i*6,42+i*5,0)); t.v=P;
     const s=new THREE.Mesh(new THREE.SphereGeometry(2.6,16,12),new THREE.MeshBasicMaterial({color:0xF2DFB4,wireframe:true,transparent:true,opacity:.75})); s.position.copy(P); s.userData={id:t.id,kind:'trad'}; G.add(s); eb.pick.push(s); eb.tobj.push(s);
@@ -2691,8 +2695,8 @@ function ebApply(){ if(!eb.R) return; const sel=eb.sel&&eb.by[eb.sel]?eb.by[eb.s
       if(o.userData.kind==='fill'){ o.material.color.copy(wire?new THREE.Color(0x1b2330):col); o.material.opacity=wire?Math.max(op,.6):op; o.material.depthWrite=op>.9; }
       else { o.material.color.copy(col); o.material.opacity=op; } }); });
   eb.tobj.forEach(o=>o.visible=eb.trad); if(eb.map) eb.map.visible=eb.mapOn;
-  EB_CONTACT.forEach(([a,b],i)=>{ const L=eb.cobj[i]; if(!L) return; const A=eb.by[a], B=eb.by[b];
-    L.visible=A.vis&&B.vis&&B.y0<=eb.yr&&(eb.focus===EB_FOREST||A.rel==='focus'||B.rel==='focus'); L.material.opacity=A.rel==='focus'&&B.rel==='focus'||eb.focus===EB_FOREST?1:.45; });
+  EB_CONTACT.forEach(([a,b,,,ty],i)=>{ const L=eb.cobj[i]; if(!L) return; const A=eb.by[a], B=eb.by[b];
+    L.visible=!eb.ctHid.has(ty[0])&&A.vis&&B.vis&&B.y0<=eb.yr&&(eb.focus===EB_FOREST||A.rel==='focus'||B.rel==='focus'); L.material.opacity=A.rel==='focus'&&B.rel==='focus'||eb.focus===EB_FOREST?1:.45; });
   ebCrumb(); ebLegend(); }
 function ebFocus(id,fly){ let f; if(fly) eb.touched=true;
   if(id===EB_FOREST){ eb.focus=EB_FOREST; }
@@ -2779,7 +2783,7 @@ function ebCard(id){ const box=document.getElementById('ebCardBody'); if(!box) r
   if(!id){ box.innerHTML=`<div class="eyebrow">Cara membaca</div><h3 class="ebh">Hutan Neuron Bahasa</h3>
     <p>Setiap <b>keluarga bahasa</b> ialah satu neuron, dan badan selnya ialah bahasa induk keluarga itu. Setiap bahasa diletakkan pada <b>kawasannya di peta dunia</b>: kiri ke kanan ialah barat ke timur, belakang ke hadapan ialah utara ke selatan. Kumpulan bahasa yang tiada titik sendiri diletakkan di tengah-tengah cabangnya.</p>
     <p><b>Tekan satu neuron atau dahan untuk membukanya.</b> Cabang-cabangnya akan menyala, dan yang lain bertukar kelabu. Laluan di atas model (contohnya Hutan Bahasa › Austronesia › … › Melayu Klasik) membawa anda kembali ke tahap sebelumnya.</p>
-    <p>Dahan tumbuh <b>ke atas mengikut masa</b>. Lapisan bergaris putus-putus menandakan tahun, peta dunia di lantai menunjukkan kawasan setiap bahasa, dan zaman kebelakangan diregangkan supaya cabang terkini tidak bersesak. Bahasa yang masih dituturkan sampai ke aras hari ini. Dahan pendek dan pudar ialah bahasa yang telah pupus. Garis lime putus-putus yang melengkung ke atas ialah <b>sentuhan</b> antara bahasa, bukan keturunan. Contohnya tulisan Jawi, yang menghubungkan bahasa Arab dengan bahasa Melayu, serta kata pinjaman Sanskrit dan Parsi dalam bahasa Melayu.</p>
+    <p>Dahan tumbuh <b>ke atas mengikut masa</b>. Lapisan bergaris putus-putus menandakan tahun, peta dunia di lantai menunjukkan kawasan setiap bahasa, dan zaman kebelakangan diregangkan supaya cabang terkini tidak bersesak. Bahasa yang masih dituturkan sampai ke aras hari ini. Dahan pendek dan pudar ialah bahasa yang telah pupus. Garis putus-putus yang melengkung ke atas ialah <b>sentuhan</b> antara bahasa, bukan keturunan. Warnanya menunjukkan jenis sentuhan: <b>tulisan</b> (merah jambu), <b>pinjaman kata</b> (lime), <b>peralihan bahasa</b> (jingga) dan <b>terjemahan</b> (biru). Tekan jenis sentuhan pada legenda di bawah model untuk menyembunyikannya. Contohnya tulisan Jawi, yang menghubungkan bahasa Arab dengan bahasa Melayu, serta kata pinjaman Sanskrit dan Parsi dalam bahasa Melayu.</p>
     <p class="ebmuted">Seret untuk memutar model. Tahan Shift sambil menyeret, seret dengan butang kanan tetikus atau gerakkan dua jari untuk mengalihkan pandangan. Zum dengan roda, cubit, klik dua kali atau butang + / −. ⛶ atau kekunci F untuk skrin penuh. Lapisan tradisi (al-Quran dan Bible) boleh dibuka dengan butangnya. Butang “Keluarga” di bahagian atas membuka senarai keluarga bahasa: nyahtanda untuk menyembunyikan satu keluarga, atau tekan “Ini sahaja” untuk memaparkan satu keluarga sahaja, dan butang “Peta dunia” menyembunyikan atau memaparkan peta di lantai model.</p>`; return; }
   const t=EB_TRAD.find(x=>x.id===id);
   if(t){ box.innerHTML=`<div class="eyebrow" style="color:#F2DFB4">Lapisan tradisi · bukan dapatan linguistik</div><h3 class="ebh">${esc(t.n)}</h3><p>${esc(t.txt)}</p>
@@ -2794,7 +2798,7 @@ function ebCard(id){ const box=document.getElementById('ebCardBody'); if(!box) r
    ${n.p?`<p class="ebpath">${esc(ebPath(n))}</p>`:''}
    ${row('Tarikh',yr)}${row('Kawasan',esc(n.place||''))}${row('Tulisan',esc(n.script||''))}${row('Status',esc(n.status||(n.dead?'Pupus':'Hidup')))}${row('Penutur',esc(n.speakers||''))}
    ${(n.notes||[]).map(x=>`<p class="ebnote">${esc(x)}</p>`).join('')}
-   ${EB_CONTACT.filter(x=>x[0]===id||x[1]===id).map(x=>`<p class="ebnote ebcontact">↔ <b>Sentuhan:</b> ${esc((eb.by[x[0]]||{}).n)} → ${esc((eb.by[x[1]]||{}).n)}. ${esc(x[2])} <span class="ebsrc">[${x[3].map(i=>i+1).join(', ')}]</span></p>`).join('')}
+   ${EB_CONTACT.filter(x=>x[0]===id||x[1]===id).map(x=>`<p class="ebnote ebcontact" style="border-color:${ebCT(x[4][0])[1]}">↔ <b>${x[4].map(t=>esc(ebCT(t)[0])).join(' + ')}:</b> ${esc((eb.by[x[0]]||{}).n)} → ${esc((eb.by[x[1]]||{}).n)}. ${esc(x[2])} <span class="ebsrc">[${x[3].map(i=>i+1).join(', ')}]</span></p>`).join('')}
    <div id="ebGeo"></div>
    ${n.tok&&n.tok.length?`<div class="ebtok"><b>Tokoh berkaitan dalam Pokok Induk:</b> ${n.tok.map(([tid,why])=>`<button type="button" class="rchip" data-tok="${esc(tid)}">${esc(eb.tokName(tid))} · ${esc(why)} →</button>`).join(' ')}</div>`:''}
    ${n.kids.length?`<div class="ebrow"><span>Cabang</span><div>${kids}</div></div>`:''}
@@ -2840,7 +2844,7 @@ function ebInit(){ const pane=document.getElementById('tab-bahasa'); if(!pane||e
    <aside class="ebside" id="ebCard" aria-live="polite"><button type="button" class="ebgrip" id="ebGrip" aria-label="Buka atau tutup kad"><i></i></button><div id="ebCardBody"></div></aside>
   </div>
   <div class="ebtime"><button type="button" class="rchip" id="ebPlay">▶ Main</button><input type="range" id="ebT" min="-12500" max="2026" step="1" value="2026" aria-label="Tahun"><b id="ebTl">2026 M</b></div>
-  <div class="ebleg"><span id="ebLegItems" class="ebleg-items"></span><span><i class="dash" style="border-color:#DCEB94"></i>Sentuhan</span><span><i class="dash" style="border-color:#F2DFB4"></i>Tradisi</span><span class="ebmuted">Pudar = pupus · kelabu = dahan lain</span></div>
+  <div class="ebleg"><span id="ebLegItems" class="ebleg-items"></span><span class="ebct" id="ebCt" role="group" aria-label="Jenis sentuhan">${Object.entries(EB_CTYPE).map(([k,[n,c]])=>`<button type="button" data-ct="${k}" aria-pressed="true" title="Tunjuk atau sembunyikan jenis sentuhan ini"><i class="dash" style="border-color:${c}"></i>${n}</button>`).join('')}</span><span><i class="dash" style="border-color:#F2DFB4"></i>Tradisi</span><span class="ebmuted">Pudar = pupus · kelabu = dahan lain</span></div>
  </div>
  <details class="card ebdet"><summary>Senarai cabang (versi teks)</summary><div id="ebList"></div></details>
  <details class="card ebdet"><summary>Rujukan Evolusi Bahasa</summary><div id="ebRefsAll"></div>
@@ -2858,6 +2862,7 @@ function ebInit(){ const pane=document.getElementById('tab-bahasa'); if(!pane||e
   const fail=msg=>{ const l=document.getElementById('ebLoad'); if(l) l.textContent=msg; };
   const go=()=>{ document.getElementById('ebLoad').remove(); try{ ebBuild(); }catch(err){ document.getElementById('ebStage').innerHTML='<div class="ebload">Model 3D tidak dapat dipaparkan pada peranti ini. Gunakan senarai teks di bawah.</div>'; console.error(err); return; }
     document.getElementById('ebTrad').onclick=e=>{ eb.trad=!eb.trad; e.currentTarget.classList.toggle('on',eb.trad); ebApply(); };
+    document.getElementById('ebCt').onclick=e=>{ const b=e.target.closest('[data-ct]'); if(!b) return; const k=b.dataset.ct, off=!eb.ctHid.has(k); if(off) eb.ctHid.add(k); else eb.ctHid.delete(k); b.classList.toggle('off',off); b.setAttribute('aria-pressed',!off); ebApply(); };
     document.getElementById('ebMap').onclick=e=>{ eb.mapOn=!eb.mapOn; e.currentTarget.classList.toggle('on',eb.mapOn); e.currentTarget.setAttribute('aria-pressed',eb.mapOn); ebApply(); };
     // Family filter: one dropdown, families grouped by homeland region; "Ini sahaja" shows one family alone
     const famBtn=document.getElementById('ebFamBtn'), famPop=document.getElementById('ebFamPop'), famN=document.getElementById('ebFamN');
