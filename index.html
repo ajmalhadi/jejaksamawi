@@ -640,6 +640,7 @@ body.noscroll{overflow:hidden}
 .eblab.grp{font-weight:800;color:var(--c)}.eblab.dead{opacity:.62}.eblab.trad{border-style:dashed;border-color:#F2DFB4;color:#F2DFB4}
 .eblab.on{background:var(--c,#DCEB94);color:#141A22;opacity:1}.eblab.trad.on{background:#F2DFB4;color:#141A22}
 .ebring{position:absolute;left:0;top:0;font-size:10.5px;color:var(--muted);opacity:.75;white-space:nowrap}
+.ebfams{display:inline-flex;flex-wrap:wrap;gap:6px}.ebfams .rchip i{display:inline-block;width:10px;height:10px;border-radius:3px;border:2px solid currentColor;margin-right:6px;vertical-align:-1px}.ebfams .rchip.on i{background:currentColor}.ebfams .rchip:not(.on){opacity:.55;text-decoration:line-through}
 .ebring.compass{font-size:12px;font-weight:700;color:var(--ink-2);opacity:.6}
 .ebload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:20px}
 .ebside{border-left:1px solid var(--line);padding:16px;overflow:auto;max-height:620px;font-size:14px}
@@ -2511,7 +2512,7 @@ function sgInit(){ const host=document.getElementById('sgHost'); if(!host) retur
 // Every language sits at its own place (longitude, latitude) and grows upward through time; families overlap where they meet. Focus levels: forest -> family -> branch.
 // Zoom-based labels with collision culling; wireframe only on the focused/selected branch or when zoomed close.
 let EB=[], EB_REFS=[], EB_CONTACT=[], EB_TRAD=[];
-const eb={built:false,sel:null,focus:'__hutan',hover:null,trad:false,labels:'auto',rot:false,yr:2026,play:0};
+const eb={built:false,sel:null,focus:'__hutan',hover:null,trad:false,labels:'auto',rot:false,yr:2026,play:0,hid:new Set(),mapOn:true};
 const EB_FOREST='__hutan', EB_Y0=-12500, EB_Y1=2026, EB_SOMA=7, EB_R=175, EB_GAP=70;
 // Family order (labels, legend, search): west to east by homeland region; families not listed go last.
 const EB_FAMORDER=['afroasiatik','indoeropah','austronesia'];
@@ -2551,7 +2552,7 @@ function ebPrep(){
   const fill=(n,pl)=>{ if(!n.ll){ n.ll=pl?[pl[0]+(rnd()-.5)*2.5,pl[1]+(rnd()-.5)*2.5]:[0,0]; n.llq='p'; } n.kids.forEach(k=>fill(k,n.ll)); }; eb.roots.forEach(r=>fill(r,null));
   const lons=EB.map(n=>n.ll[0]), lats=EB.map(n=>n.ll[1]);
   const lonC=(Math.min(...lons)+Math.max(...lons))/2, latC=(Math.min(...lats)+Math.max(...lats))/2;
-  const V=(q,y)=>new THREE.Vector3((q[0]-lonC)*EB_LL,ebYH(y),(latC-q[1])*EB_LL);
+  const V=(q,y)=>new THREE.Vector3((q[0]-lonC)*EB_LL,ebYH(y),(latC-q[1])*EB_LL); eb.lonC=lonC; eb.latC=latC;
   eb.roots.forEach(root=>{
     // earliest sourced year in each subtree (for placing unsourced group nodes between parent and branches)
     const minY=n=>{ let m=n.yq==='s'?n.y0:Infinity; n.kids.forEach(k=>{ m=Math.min(m,minY(k)); }); n.minY=m; return m; }; minY(root);
@@ -2607,6 +2608,15 @@ function ebBuild(){
       eb.rings.push({y,p:new THREE.Vector3(x0,h,z1)}); });
     const gp=[]; for(let i=0;i<=8;i++){ const x=x0+(x1-x0)*i/8; gp.push(new THREE.Vector3(x,0,z0),new THREE.Vector3(x,0,z1)); } for(let i=0;i<=4;i++){ const z=z0+(z1-z0)*i/4; gp.push(new THREE.Vector3(x0,0,z),new THREE.Vector3(x1,0,z)); }
     G.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(gp),new THREE.LineBasicMaterial({color:0x5a6779,transparent:true,opacity:.14})));
+    { const seg=[], X=lon=>(lon-eb.lonC)*EB_LL, Z=lat=>(eb.latC-lat)*EB_LL, inb=(x,z)=>x>=x0&&x<=x1&&z>=z0&&z<=z1;
+      const add=(a,b)=>{ let la=a[0], lb=b[0]; if(la<-30) la+=360; if(lb<-30) lb+=360; if(Math.abs(la-lb)>90) return;
+        const xa=X(la), za=Z(a[1]), xb=X(lb), zb=Z(b[1]); if(inb(xa,za)&&inb(xb,zb)) seg.push(xa,-.3,za,xb,-.3,zb); };
+      if(typeof WORLD_C!=='undefined') WORLD_C.forEach(c=>{ const d=c[2]; let first=null, prev=null;
+        d.replace(/([MLZ])([^MLZ]*)/g,(m,cmd,arg)=>{ if(cmd==='Z'){ if(prev&&first) add(prev,first); prev=null; return m; }
+          const v=arg.trim().split(/[\s,]+/).map(Number), q=[v[0]/2-180,90-v[1]/2];
+          if(cmd==='M'){ first=q; prev=q; } else { if(prev) add(prev,q); prev=q; } return m; }); });
+      const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(seg,3));
+      eb.map=new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0x8fa0b5,transparent:true,opacity:.38})); eb.map.visible=eb.mapOn!==false; G.add(eb.map); }
     const cx=(x0+x1)/2, cz=(z0+z1)/2;
     [['Barat',x0-14,cz],['Timur',x1+14,cz],['Utara',cx,z0-12],['Selatan',cx,z1+12]].forEach(([t,x,z])=>eb.rings.push({txt:t,p:new THREE.Vector3(x,0,z)})); }
   eb.roots.forEach(root=>{
@@ -2659,8 +2669,9 @@ function ebRel(n){ // 'focus' = inside the focused subtree or on its path; 'hint
   return 'stub'; }
 function ebWireOn(){ return eb.dist<240; }
 function ebApply(){ if(!eb.R) return; const sel=eb.sel&&eb.by[eb.sel]?eb.by[eb.sel]:null, wz=ebWireOn(); eb.wz=wz;
-  EB.forEach(n=>{ if(!n.p){ n.vis=true; n.rel=ebRel(n); (eb.objs[n.id]||[]).forEach(o=>{ if(o.userData.kind!=='soma') o.material.opacity=n.rel==='stub'?.35:.75; }); return; }
-    const rel=ebRel(n), timeOk=eb.by[n.p].yEnd<=eb.yr; n.rel=rel; n.vis=!!rel&&timeOk;
+  EB.forEach(n=>{ const off=eb.hid.has(n.famRoot.id);
+    if(!n.p){ n.vis=!off; n.rel=ebRel(n); (eb.objs[n.id]||[]).forEach(o=>{ o.visible=!off; if(o.userData.kind!=='soma') o.material.opacity=n.rel==='stub'?.35:.75; }); return; }
+    const rel=ebRel(n), timeOk=eb.by[n.p].yEnd<=eb.yr; n.rel=rel; n.vis=!off&&!!rel&&timeOk;
     const onSel=sel&&(n===sel||ebIsAnc(n.id,sel.id)||ebIsAnc(sel.id,n.id));
     const deep=eb.focus!==EB_FOREST&&!!eb.by[eb.focus].p;
     const wire=n.vis&&rel==='focus'&&(wz||onSel||n.stage&&deep);
@@ -2669,7 +2680,7 @@ function ebApply(){ if(!eb.R) return; const sel=eb.sel&&eb.by[eb.sel]?eb.by[eb.s
     (eb.objs[n.id]||[]).forEach(o=>{ o.visible=n.vis&&(o.userData.kind==='fill'||wire);
       if(o.userData.kind==='fill'){ o.material.color.copy(wire?new THREE.Color(0x1b2330):col); o.material.opacity=wire?Math.max(op,.6):op; o.material.depthWrite=op>.9; }
       else { o.material.color.copy(col); o.material.opacity=op; } }); });
-  eb.tobj.forEach(o=>o.visible=eb.trad);
+  eb.tobj.forEach(o=>o.visible=eb.trad); if(eb.map) eb.map.visible=eb.mapOn;
   EB_CONTACT.forEach(([a,b],i)=>{ const L=eb.cobj[i]; if(!L) return; const A=eb.by[a], B=eb.by[b];
     L.visible=A.vis&&B.vis&&B.y0<=eb.yr&&(eb.focus===EB_FOREST||A.rel==='focus'||B.rel==='focus'); L.material.opacity=A.rel==='focus'&&B.rel==='focus'||eb.focus===EB_FOREST?1:.45; });
   ebCrumb(); ebLegend(); }
@@ -2758,8 +2769,8 @@ function ebCard(id){ const box=document.getElementById('ebCardBody'); if(!box) r
   if(!id){ box.innerHTML=`<div class="eyebrow">Cara membaca</div><h3 class="ebh">Hutan Neuron Bahasa</h3>
     <p>Setiap <b>keluarga bahasa</b> ialah satu neuron, dan badan selnya ialah bahasa induk keluarga itu. Setiap bahasa diletakkan pada <b>kawasannya di peta dunia</b>: kiri ke kanan ialah barat ke timur, belakang ke hadapan ialah utara ke selatan. Kumpulan bahasa yang tiada titik sendiri diletakkan di tengah-tengah cabangnya.</p>
     <p><b>Tekan satu neuron atau dahan untuk membukanya.</b> Cabang-cabangnya akan menyala, dan yang lain bertukar kelabu. Laluan di atas model (contohnya Hutan Bahasa › Austronesia › … › Melayu Klasik) membawa anda kembali ke tahap sebelumnya.</p>
-    <p>Dahan tumbuh <b>ke atas mengikut masa</b>. Lapisan bergaris putus-putus menandakan tahun, dan zaman kebelakangan diregangkan supaya cabang terkini tidak bersesak. Bahasa yang masih dituturkan sampai ke aras hari ini. Dahan pendek dan pudar ialah bahasa yang telah pupus. Garis lime putus-putus yang melengkung ke atas ialah <b>sentuhan</b> antara bahasa, bukan keturunan. Contohnya tulisan Jawi, yang menghubungkan bahasa Arab dengan bahasa Melayu, serta kata pinjaman Sanskrit dan Parsi dalam bahasa Melayu.</p>
-    <p class="ebmuted">Seret untuk memutar model. Tahan Shift sambil menyeret, seret dengan butang kanan tetikus atau gerakkan dua jari untuk mengalihkan pandangan. Zum dengan roda, cubit, klik dua kali atau butang + / −. ⛶ atau kekunci F untuk skrin penuh. Lapisan tradisi (al-Quran dan Bible) boleh dibuka dengan butangnya.</p>`; return; }
+    <p>Dahan tumbuh <b>ke atas mengikut masa</b>. Lapisan bergaris putus-putus menandakan tahun, peta dunia di lantai menunjukkan kawasan setiap bahasa, dan zaman kebelakangan diregangkan supaya cabang terkini tidak bersesak. Bahasa yang masih dituturkan sampai ke aras hari ini. Dahan pendek dan pudar ialah bahasa yang telah pupus. Garis lime putus-putus yang melengkung ke atas ialah <b>sentuhan</b> antara bahasa, bukan keturunan. Contohnya tulisan Jawi, yang menghubungkan bahasa Arab dengan bahasa Melayu, serta kata pinjaman Sanskrit dan Parsi dalam bahasa Melayu.</p>
+    <p class="ebmuted">Seret untuk memutar model. Tahan Shift sambil menyeret, seret dengan butang kanan tetikus atau gerakkan dua jari untuk mengalihkan pandangan. Zum dengan roda, cubit, klik dua kali atau butang + / −. ⛶ atau kekunci F untuk skrin penuh. Lapisan tradisi (al-Quran dan Bible) boleh dibuka dengan butangnya. Butang nama keluarga di bahagian atas menyembunyikan atau memaparkan semula keluarga itu, dan butang “Peta dunia” menyembunyikan atau memaparkan peta di lantai model.</p>`; return; }
   const t=EB_TRAD.find(x=>x.id===id);
   if(t){ box.innerHTML=`<div class="eyebrow" style="color:#F2DFB4">Lapisan tradisi · bukan dapatan linguistik</div><h3 class="ebh">${esc(t.n)}</h3><p>${esc(t.txt)}</p>
     ${t.tok?`<div class="ebtok"><b>Dalam Pokok Induk:</b> <button type="button" class="rchip" data-tok="${esc(t.tok)}">${esc(eb.tokName(t.tok))} →</button></div>`:''}${ebRefs(t.refs)}`; return; }
@@ -2802,6 +2813,8 @@ function ebInit(){ const pane=document.getElementById('tab-bahasa'); if(!pane||e
    <div class="ttl"><span class="eyebrow" style="color:var(--lime)">Jejak Samawi</span><b>Evolusi Bahasa</b><small id="ebCount">Memuatkan data…</small></div>
    <div class="ebctl">
     <div class="xsrch" id="ebSearch"></div>
+    <span class="ebfams" id="ebFams" role="group" aria-label="Keluarga bahasa yang dipaparkan"></span>
+    <button type="button" class="rchip on" id="ebMap" aria-pressed="true">Peta dunia</button>
     <button type="button" class="rchip" id="ebTrad">Lapisan tradisi</button>
     <select id="ebLab" class="rsort" aria-label="Label"><option value="auto" selected>Label: automatik</option><option value="all">Label: semua</option><option value="none">Label: tiada</option></select>
     <button type="button" class="rchip" id="ebRot">⟳ Putar 3D</button>
@@ -2835,6 +2848,13 @@ function ebInit(){ const pane=document.getElementById('tab-bahasa'); if(!pane||e
   const fail=msg=>{ const l=document.getElementById('ebLoad'); if(l) l.textContent=msg; };
   const go=()=>{ document.getElementById('ebLoad').remove(); try{ ebBuild(); }catch(err){ document.getElementById('ebStage').innerHTML='<div class="ebload">Model 3D tidak dapat dipaparkan pada peranti ini. Gunakan senarai teks di bawah.</div>'; console.error(err); return; }
     document.getElementById('ebTrad').onclick=e=>{ eb.trad=!eb.trad; e.currentTarget.classList.toggle('on',eb.trad); ebApply(); };
+    document.getElementById('ebMap').onclick=e=>{ eb.mapOn=!eb.mapOn; e.currentTarget.classList.toggle('on',eb.mapOn); e.currentTarget.setAttribute('aria-pressed',eb.mapOn); ebApply(); };
+    const fams=document.getElementById('ebFams');
+    fams.innerHTML=eb.roots.map(r=>`<button type="button" class="rchip on" data-fam="${esc(r.id)}" aria-pressed="true" title="Tunjuk atau sembunyikan keluarga ini"><i></i>${esc(ebShort(r))}</button>`).join('');
+    fams.onclick=e=>{ const b=e.target.closest('[data-fam]'); if(!b) return; const id=b.dataset.fam, hide=!eb.hid.has(id);
+      if(hide&&eb.hid.size>=eb.roots.length-1) return; // keep at least one family on screen
+      if(hide) eb.hid.add(id); else eb.hid.delete(id); b.classList.toggle('on',!hide); b.setAttribute('aria-pressed',!hide);
+      const f=eb.focus!==EB_FOREST&&eb.by[eb.focus]; if(hide&&f&&f.famRoot.id===id){ eb.sel=null; ebCard(null); ebFocus(EB_FOREST,true); } else ebApply(); };
     document.getElementById('ebLab').onchange=e=>{ eb.labels=e.target.value; };
     document.getElementById('ebRot').onclick=()=>{ eb.rot=!eb.rot; eb.tilt=eb.tilt||eb.rot; if(eb.rot&&Math.abs(eb.pitch)<.05) eb.pitch=.18; ebRotBtn(); };
     const fit=()=>{ eb.goal={tgt:new THREE.Vector3(eb.home.x,eb.home.y,0),dist:ebHD()}; eb.yaw=eb.home.yaw; eb.pitch=eb.home.pitch; eb.rot=false; eb.tilt=true; ebRotBtn(); };
