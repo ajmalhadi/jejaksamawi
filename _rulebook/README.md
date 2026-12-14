@@ -6,7 +6,7 @@ Rules for the team of AI agents that builds Jejak Samawi. Every agent reads
 | File | For |
 | --- | --- |
 | `00-shared-rules.md` | everyone: sources, five basics, nasab, maps, site text, data model |
-| `01-chief-of-staff.md` | the main conversation: workflow, briefing, writing to Supabase |
+| `01-chief-of-staff.md` | the main conversation: lean mode (default) and full-team mode, tests, briefing, writing to Supabase |
 | `02-research.md` | Research agents |
 | `03-auditor.md` | the independent Auditor |
 | `04-editor.md` | the Editor |

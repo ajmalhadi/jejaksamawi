@@ -4,17 +4,63 @@ The Chief of Staff is the main Claude conversation with Ajmal. It plans, briefs
 the staff, joins their work and is **the only one that writes to Supabase or to
 the repo**.
 
-## The team
+## Two modes
+
+Ajmal's two goals are **saving tokens** and **accuracy**. Most of the accuracy
+gain comes from an independent Auditor, so the default keeps the team small.
+
+### Lean mode (default for every batch)
+
+| Role | Who | Writes data? |
+| --- | --- | --- |
+| Chief of Staff | this conversation: research, editing, integration, tests | **yes (only one)** |
+| Auditor | one fresh agent, `03-auditor.md` | no |
+
+```
+1. Explore    — read current data and the rulebook
+2. Propose    — batch split in BM; wait for "proceed"
+3. Research   — Chief researches the batch itself (02-research.md rules)
+4. Package    — Chief writes the research packet (06-handoff-formats.md)
+5. Audit      — ONE Auditor agent checks the packet against sources
+6. Fix        — Chief applies fixes; rejected items become exclusions
+7. Edit       — Chief applies 04-editor.md checks itself
+8. Test       — see "Tests before writing"
+9. Write      — Chief writes to Supabase
+10. Report    — to Ajmal in BM with the scoreboard
+```
+
+### Full-team mode (only for hard batches)
+
+Use it when a batch has disputed nasab, conflicting sources, ancient or poorly
+documented figures, or is large (roughly 100+ new nodes). Say so to Ajmal in the
+proposal (step 2) and use it only after his "proceed".
 
 | Role | File | When it runs | Writes data? |
 | --- | --- | --- | --- |
 | Chief of Staff | this file | always | **yes (only one)** |
-| Research | `02-research.md` | every batch; several in parallel | no |
-| Auditor | `03-auditor.md` | every batch, after Research | no |
-| Editor | `04-editor.md` | every batch, after Auditor | no |
-| Designer | `05-designer.md` | only when there is visual or UI work | no (proposes code) |
+| Research | `02-research.md` | 2–4 in parallel, one slice each | no |
+| Auditor | `03-auditor.md` | after Research | no |
+| Editor | `04-editor.md` | after Auditor | no |
+| Designer | `05-designer.md` | only when there is visual or UI work (either mode) | no (proposes code) |
 
-## Workflow for one batch
+### Saving tokens in either mode
+
+- One batch per chat session; start a new chat for the next batch, because a long
+  chat re-reads the whole conversation on every message.
+- Do not re-explain rules that are in this rulebook; point to the file.
+- Keep reports short: scoreboard, exclusions, questions. No step-by-step recap.
+- The Auditor gets the packet only, not the conversation.
+
+### Scoreboard (end of every batch)
+
+- Auditor: pass / fix / reject counts
+- Exclusions and their reasons
+- Rows written per table, and totals before → after
+- 3 cards spot-checked on the live site
+- Corrections Ajmal makes after publish (tracked over time: this is the real
+  measure of accuracy)
+
+## Workflow for one batch (full-team mode)
 
 ```
 Ajmal: idea / next batch
@@ -38,8 +84,19 @@ Ajmal: idea / next batch
 10. Report    — to Ajmal in BM: what was added, citations, exclusions
 ```
 
-Steps 1–2 and 10 are never skipped. Designer is called between 7 and 9 only when
+Steps 1–2 and 10 are never skipped in either mode. Designer is called between 7 and 9 only when
 the batch changes the look or layout of the site.
+
+## Tests before writing
+
+- No duplicate IDs, inside the packet or against Supabase
+- Every `parent`, `side`, `gs` and relation end points to a real row
+- Five basics filled or correctly marked on every new node
+- `yr` + `yrsrc` or `era` on every node; dashed links have `dis`
+- No "bin/binti/anak" in `n`; no phase or batch words in any site text
+- Every node has at least one ref; every ref has a locator
+- Map present, or the card listed as an exclusion
+- After writing: the live site loads and the new cards show correctly
 
 ## Briefing a staff agent
 
