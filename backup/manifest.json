@@ -6,6 +6,10 @@
     "refs": 2666,
     "node_refs": 11916,
     "geo": 519,
-    "sources": 1086
+    "sources": 1086,
+    "languages": 329,
+    "lang_refs": 122,
+    "lang_contacts": 39,
+    "lang_traditions": 5
   }
 }
