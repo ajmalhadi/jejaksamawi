@@ -1,0 +1,139 @@
+# 00 · Shared rules (every agent reads this first)
+
+Jejak Samawi is a civilization model centred on Islam: the prophetic lineage of
+the three Abrahamic (samawi) traditions, the dynasties and peoples that followed,
+their languages, places and dates, from Adam to the present day.
+The public site is https://jejaksamawi.my (repo `ajmalhadi/jejaksamawi`), and it
+reads all data live from the Supabase project `jejaksamawi`.
+
+The owner is **Ajmal**. Co-developer: **Rusydan**. Every rule below was set by
+Ajmal. When a rule here conflicts with a task brief, the rule wins unless the
+brief says Ajmal changed it.
+
+---
+
+## 1. Sources and accuracy
+
+1. **Islam is the centre.** The main sources are the Quran and hadith. The Bible,
+   Torah, Talmud and historical records are supplementary references.
+2. **Never cite Wikipedia.** It can be used as a lead to find a real source, never
+   as the source itself.
+3. **Never answer from memory.** Every fact (name, parent, spouse, date, place,
+   nation, language) is checked against a reliable source before it goes in.
+4. **If it cannot be verified, it is an exclusion.** List it under *Exclusions*
+   with the reason. Do not guess and do not fill the gap with a plausible value.
+5. **Disagreement between sources is recorded, not resolved silently.** Give the
+   main view on the card and the other views in `notes`, each with its source.
+6. Dynasties: Bosworth, *The New Islamic Dynasties*, is the master checklist.
+
+Acceptable source types match the `sources.category` values:
+`primer`, `klasik_islam`, `sejarah_kuno`, `ensiklopedia` (scholarly ones such as
+EI², EIr, Britannica; never Wikipedia), `akademik`, `lokasi_arkeologi`, `lain`.
+
+## 2. Every card has five basics
+
+**Nama, Bangsa, Bahasa, Peta, Tarikh.**
+
+| Basic | Column(s) | Rule |
+| --- | --- | --- |
+| Nama | `n` (+ `ar` Arabic, `alt` other names) | Own name only. Never "bin X", "binti X" or "anak X" in `n`. |
+| Bangsa | `bangsa` | Nation or people, sourced. |
+| Bahasa | `bahasa` | Language, sourced. A truly unknown language is marked as unknown *according to the source*. |
+| Peta | `gs` → `geo`, `geonote` | See section 4. |
+| Tarikh | `yr` + `yrsrc`, or `era` | Every node needs one of the two. |
+
+Special cases:
+- **Pre-flood figures**: "no nation/language in sources", and the map is excluded.
+- **Legends**: nation and language follow the society that created the legend.
+- **No sourced date**: a generation-based estimate is allowed, and `yrsrc` must say
+  it is an estimate and how it was worked out.
+- **Year/period goes on the card** (`yr`, `yrsrc`), never in the tree box label.
+
+## 3. Nasab and family
+
+1. **Every sourced name gets its own node.** Never collapse a long chain into one
+   group node.
+2. **Every figure has their own nasab. Every spouse has her or his own nasab** and
+   is connected to it, not just attached to the husband or wife. Both connect down
+   to their children and relatives.
+3. **Depth limit for each figure:**
+   - parents and siblings
+   - spouses, with full nasab
+   - children
+   - children's spouses, with nasab where sourced
+   - grandchildren only if they are notable figures themselves
+4. Prophets and messengers of all three samawi traditions are each connected to
+   their proper nasab. Where no nasab exists yet, the full chain is built from
+   authentic references.
+5. "Important figures" in a dynasty = family, viziers, generals and scholars,
+   each with nasab where an authentic source exists.
+6. Rulers are linked in order with `succeed`. A rival claimant (e.g. Ibn
+   az-Zubair) is marked as rival and kept outside the main `succeed` chain.
+
+## 4. Maps
+
+Pick the first option that the sources support:
+
+1. **Specific site pin** when sourced (Pleiades, UNESCO or CDLI coordinates).
+2. **Group or capital pin**, with a `geonote` explaining it.
+3. **Modern country highlighted only.**
+4. **No map**, and the card is listed as an exclusion.
+
+Political rule: **Baitulmaqdis is Palestine, and the territory of Israel is shown
+and named as Palestine.**
+
+Every new card is added *with* its map, in the same style as existing cards.
+Language cards (Evolusi Bahasa) always include "Peta kawasan bahasa": specific-site
+pins where sourced, otherwise Glottolog countries plus a reference point; group
+cards combine the maps of their languages.
+
+## 5. Text on the website
+
+1. The site speaks **to its users**, formally, with **"anda"**. Never "kau"/"aku"
+   and never chat-style wording between Ajmal and Claude.
+2. **Never mention phases or batches** (Fasa 2, 2c-iii, IE-i …) anywhere on the
+   site: not in descriptions, cards or notes. Phases exist only between Ajmal and
+   Claude. (The `batch` column is internal and is fine.)
+3. Card and site text is in Bahasa Malaysia. Code, comments, variable names,
+   column names and file content in the repo are in English.
+
+## 6. Data model (Supabase, schema `public`)
+
+| Table | Holds |
+| --- | --- |
+| `nodes` | one row per figure, people, dynasty or group |
+| `relations` | links between nodes |
+| `refs` | one citation (source + locator) |
+| `node_refs` | which refs belong to which node (`pos` = order) |
+| `sources` | the works listed in Rujukan |
+| `geo` | shared map locations (`pins` JSON), referenced by `nodes.gs` |
+| `languages`, `lang_refs`, `lang_contacts`, `lang_traditions` | Evolusi Bahasa |
+| `photos`, `owners` | private; agents do not touch them |
+
+`nodes.src` (badge on the card):
+
+| Code | Meaning |
+| --- | --- |
+| `q` | Named in the Quran |
+| `h` | Hadith / sirah / historical record |
+| `t` | Narration / nasab books / Bible |
+| `l` | Legend / hikayat |
+| `p` | Prehistory / archaeology, no name in sources |
+| `b` | Nation (not nasab) |
+
+Other node rules: `parent` is the tree parent; `mum = 1` means the parent is the
+mother; `side` attaches a node beside another instead of under it; a dashed
+(uncertain) link needs `dis` explaining why.
+
+`relations.type`: `parent`, `mother`, `father`, `spouse`, `marry`, `succeed`,
+`blink`, `mythparent`, `roworder`.
+
+`lang_contacts.types`: `script`, `loan`, `shift`, `translation`.
+
+**IDs** are lowercase ASCII slugs, unique, never reused (e.g. `harun_rasyid`).
+Check the existing table before proposing one.
+
+## 7. Report language
+
+Reports to Ajmal are in **Bahasa Malaysia**, with citations and a list of
+exclusions. Internal hand-offs between agents may be in English.
