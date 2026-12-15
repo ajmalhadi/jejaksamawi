@@ -29,7 +29,7 @@
 <meta name="twitter:title" content="Jejak Samawi: Pokok Salasilah Samawi">
 <meta name="twitter:description" content="Dari Adam hingga hari ini. Lebih 5,000 tokoh, setiap satu dengan rujukan.">
 <meta name="twitter:image" content="https://jejaksamawi.my/og-image.png">
-<meta name="claude:search" content="Peta salasilah interaktif tradisi samawi: pokok induk dari Adam dan Nuh hingga dinasti Islam, dengan kad bersumber bagi setiap tokoh. Tab Jadual Bangsa memaparkan Sungai Bangsa, jalur masa bangsa-bangsa dari zaman purba hingga kini dengan perubahan nama, bahasa dan hubungan antara bangsa. Ada peta dunia dan senarai rujukan. Seumpama pokok keluarga dan atlas sejarah bertema gelap. Tab Evolusi Bahasa memaparkan keluarga bahasa sebagai hutan neuron 3D bersumber yang meletakkan setiap bahasa pada kawasannya di peta dunia dan tumbuh ke atas mengikut masa, dengan garis sentuhan merentas keluarga: Afro-Asiatik (Semitik, Mesir, Berber, Kushitik, Chadik), Austronesia (Formosa hingga Melayu dan Polinesia) dan Indo-Eropah (Anatolia, Indo-Iran, Yunani, Italik, Germanik, Keltik, Balto-Slavik, Armenia, Albania dan Tokharia: Hitti, Sanskrit, Parsi, Yunani, Latin, Rumantik, Inggeris, Jerman, Irlandia, Rusia, Lithuania, Armenia dan Albania) dan Turkik (Bolgar dan Turkik Umum: Chuvash, Turki Kuno Orkhon, Uyghur Lama, Khalaj dan Yugur Barat).">
+<meta name="claude:search" content="Peta salasilah interaktif tradisi samawi: pokok induk dari Adam dan Nuh hingga dinasti Islam, dengan kad bersumber bagi setiap tokoh. Tab Jadual Bangsa memaparkan Sungai Bangsa, jalur masa bangsa-bangsa dari zaman purba hingga kini disusun mengikut wilayah dunia, dengan perubahan nama, bahasa dan hubungan antara bangsa. Ada peta dunia dan senarai rujukan. Seumpama pokok keluarga dan atlas sejarah bertema gelap. Tab Evolusi Bahasa memaparkan keluarga bahasa sebagai hutan neuron 3D bersumber yang meletakkan setiap bahasa pada kawasannya di peta dunia dan tumbuh ke atas mengikut masa, dengan garis sentuhan merentas keluarga: Afro-Asiatik (Semitik, Mesir, Berber, Kushitik, Chadik), Austronesia (Formosa hingga Melayu dan Polinesia) dan Indo-Eropah (Anatolia, Indo-Iran, Yunani, Italik, Germanik, Keltik, Balto-Slavik, Armenia, Albania dan Tokharia: Hitti, Sanskrit, Parsi, Yunani, Latin, Rumantik, Inggeris, Jerman, Irlandia, Rusia, Lithuania, Armenia dan Albania) dan Turkik (Bolgar dan Turkik Umum: Chuvash, Turki Kuno Orkhon, Uyghur Lama, Khalaj dan Yugur Barat).">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap">
 <style>
 :root{
@@ -699,6 +699,7 @@ body.noscroll{overflow:hidden}
 #sgSvg{display:block}
 .sgtk{stroke:rgba(255,255,255,.06)}.sgtk.z{stroke:rgba(220,235,148,.25)}
 .sgtl{font-size:11px;fill:var(--muted)}
+.sgrh{font-size:13px;font-weight:800;letter-spacing:.04em;fill:var(--lime)}
 .sggh{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;fill:var(--muted)}
 .sggl{stroke:var(--line)}
 .sghit{fill:transparent}
@@ -1946,7 +1947,7 @@ document.getElementById('refgroups').addEventListener('click',e=>{
 async function refExtend(){
   const ex=[], ext=new Map();
   const add=(key,n,reg,kind,texts)=>{ ext.set(key,{n,reg,kind}); texts.forEach(t=>{ if(t&&t.trim()) ex.push({key,text:t.trim()}); }); };
-  try{ SG.forEach(l=>add('B:'+l.id,l.n,'bangsa','B',(l.src||[]).filter(r=>!/^Kad /.test(r)))); }catch(err){ console.error(err); }
+  try{ await sgLoad(); SG.forEach(l=>add('B:'+l.id,l.n,'bangsa','B',(l.src||[]).filter(r=>!/^Kad /.test(r)))); }catch(err){ console.error('Rujukan Jadual Bangsa tidak dapat dimuatkan:',err); }
   try{
     const get=(t,sel)=>fetch(`${SB_URL}/rest/v1/${t}?select=${sel}`,{headers:{apikey:SB_KEY}}).then(r=>{ if(!r.ok) throw new Error(`${t}: HTTP ${r.status}`); return r.json(); });
     const [L,R,T,C]=await Promise.all([get('languages','id,name,refs,year_refs'),get('lang_refs','id,citation'),get('lang_traditions','id,name,refs'),get('lang_contacts','from_id,refs')]);
@@ -2422,147 +2423,61 @@ function jbInit(){
   if(!pane.querySelector('#sgHost')) pane.innerHTML=`<section>
  <div class="eyebrow">Jejak Samawi · Jadual Bangsa</div>
  <h2>Sungai Bangsa</h2>
- <p class="sub">Bangsa-bangsa Timur Tengah, Afrika Utara dan Nusantara dari zaman purba hingga kini. Setiap jalur ialah satu bangsa. Jalur itu boleh bertukar nama atau bahasa, bercabang, diserap ke dalam bangsa lain, atau berterusan hingga hari ini. Warna jalur menunjukkan keluarga bahasa. Tekan jalur untuk kad bangsa.</p>
+ <p class="sub">Bangsa-bangsa dunia dari zaman purba hingga kini, disusun mengikut wilayah. Setiap jalur ialah satu bangsa. Jalur itu boleh bertukar nama atau bahasa, bercabang, diserap ke dalam bangsa lain, atau berterusan hingga hari ini. Warna jalur menunjukkan keluarga bahasa. Pilih wilayah untuk memfokus, dan tekan jalur untuk kad bangsa.</p>
  <div class="sgsec" id="sgHost"></div>
 </section>`;
   sgInit();
 }
-// ---------- Sungai Bangsa (Fasa 1: Timur Tengah & Afrika Utara) ----------
+// ---------- Sungai Bangsa (peoples as timeline lanes, grouped by world region) ----------
 // Each lane is one people (bangsa). Phases are names or language stages of the same people.
 // Years: negative = SM. fz:'a'|'b'|'ab' marks a fuzzy start/end. kini:true = still exists.
 const SG_FAM={semitik:['Semitik','#E8B04B'],mesir:['Mesir (Afro-Asia)','#F38C75'],berber:['Berber (Afro-Asia)','#C8A27A'],iran:['Iran (Indo-Eropah)','#9CC8FF'],anatolia:['Anatolia (Indo-Eropah)','#7E9CF0'],phrygia:['Phrygia (Indo-Eropah)','#C4A6F0'],armenia:['Armenia (Indo-Eropah)','#B9A4FF'],yunani:['Yunani (Indo-Eropah)','#5FC9D8'],turkik:['Turkik','#FF7A7A'],austronesia:['Austronesia','#FFE17A'],austroasia:['Austroasia','#B9D46A'],hurri:['Hurri-Urartu','#A5DDAF'],isolat:['Isolat / tidak terkelas','#9BA7B6']};
 const SG_LT={serap:['Diserap / digantikan','#9BA7B6',''],pecah:['Bercabang','#DCEB94',''],gabung:['Bergabung / memerintah','#DCEB94','6 3'],bahasa:['Tukar bahasa','#F1BC62','2 3'],dakwaan:['Dakwaan kesinambungan','#C9B8F5','1 4'],pewaris:['Pewaris wilayah','#5FC9D8','8 4']};
-const SG_GRP=[['meso','Mesopotamia & Iran'],['anat','Anatolia & Kaukasus'],['levant','Levant (Syam)'],['arab','Semenanjung Arab'],['afrika','Afrika Utara & Timur Laut'],['med','Mediterranean Timur'],['nusa','Asia Tenggara (Nusantara)']];
-const SG=[
- {id:'sumeria',g:'meso',n:'Sumeria',fam:'isolat',tok:['sumer'],ph:[{a:-3100,b:-2000,n:'Sumeria',l:'sum'}],end:'Diganti sebagai bahasa pertuturan oleh Akkadia sekitar 2000 SM; kekal sebagai bahasa tulisan hampir hingga awal Masihi.',
-  note:'Bahasa bertulis tertua yang diketahui, isolat tanpa keluarga. Rekod Sumeria pertama muncul sekitar 3100 SM di selatan Mesopotamia.',src:['Encyclopaedia Britannica, “Sumerian language”']},
- {id:'akkadia',g:'meso',n:'Akkadia',fam:'semitik',tok:['sargonakkad'],ph:[{a:-2334,b:-2000,n:'Akkadia',l:'akk'}],end:'Sekitar 2000 SM bahasa Akkadia berpecah kepada dialek Assyria (utara) dan Babylon (selatan).',
-  note:'Bahasa Akkadia tersebar dari Laut Mediterranean hingga Teluk Parsi pada zaman Sargon (c. 2334–2279 SM).',src:['Encyclopaedia Britannica, “Akkadian language”']},
- {id:'assyria',g:'meso',n:'Assyria',fam:'semitik',tok:['assurlama'],ph:[{a:-2000,b:-609,n:'Assyria',l:'akk'}],end:'Kerajaan Assyria dikalahkan Media dan Babylonia pada 612–609 SM. Bahasa Aram mula menggantikan bahasa Akkadia pada abad ke-7 dan ke-6 SM.',
-  note:'Penutur dialek Assyria bahasa Akkadia di utara Mesopotamia.',src:['Encyclopaedia Britannica, “Akkadian language”','Encyclopaedia Britannica, “Assyria” (ringkasan)']},
- {id:'babylonia',g:'meso',n:'Babylonia',fam:'semitik',tok:['babyloncity','hammurabi','nabonidus'],ph:[{a:-1894,b:-539,n:'Babylonia',l:'akk'}],end:'Babylon dimasuki tentera Koresy pada 539 SM. Dari abad ke-9 SM dialek Babylon menjadi lingua franca, tetapi bahasa Aram beransur-ansur menggantikannya pada abad ke-7 dan ke-6 SM.',
-  note:'Dinasti Amori memerintah Babylon dari 1894 SM; Hammurabi raja keenamnya. Dinasti Kassite memerintah c. 1595–1155 SM.',src:['Met Museum, “Babylon” (c. 1894–1595 SM)','Encyclopaedia Britannica, “Akkadian language”','Kronikel Nabonidus (ABC 7)']},
- {id:'amori',g:'meso',n:'Amori',fam:'semitik',tok:['amori'],ph:[{a:-2000,b:-1600,n:'Amori (Amurru)',l:'amo'}],end:'Diserap ke dalam negeri-negeri yang mereka perintah, termasuk Babylon.',
-  note:'Bangsa berbahasa Semitik yang menguasai sejarah Mesopotamia, Syria dan Palestin dari sekitar 2000 hingga 1600 SM. Dalam bahasa Akkadia, Amurru bermaksud bangsa, bahasa dan juga wilayah di Syria.',src:['Encyclopaedia Britannica, “Amorite”','World History Encyclopedia, “Amorite” (garis masa)']},
- {id:'kassite',g:'meso',n:'Kassite',fam:'isolat',tok:['kassitebangsa','kassite'],ph:[{a:-1800,b:-1155,n:'Kassite (Kaššu)',l:'kas',fz:'a'}],end:'Dinasti Kassite di Babylon runtuh pada 1155 SM akibat serangan Elam.',
-  note:'Menetap di barat Iran (Hamadan–Kermanshah) menjelang 1800 SM, kemudian memerintah Babylonia c. 1595–1155 SM. Bahasa mereka belum dapat dikelaskan.',src:['Encyclopaedia Britannica, “Mesopotamia: the Kassites in Babylonia”','Met Museum, “The Middle Babylonian / Kassite Period (ca. 1595–1155 B.C.)”']},
- {id:'elam',g:'meso',n:'Elam',fam:'isolat',tok:['elamkingdom','neoelam'],ph:[{a:-3300,b:-539,n:'Elam',l:'elx'}],end:'Kerajaan Elam berakhir dengan penaklukan Koresy; wilayahnya menjadi sebahagian Parsi.',
-  note:'Dari Proto-Elam hingga penaklukan Koresy. Bahasa Elam ialah isolat, bukan Semitik, walaupun tradisi Kejadian meletakkan Elam di bawah Sam.',src:['Kad Kerajaan Elam (Kelley 2026; Britannica)','Encyclopaedia Britannica, “Elamite language”']},
- {id:'media',g:'meso',n:'Media',fam:'iran',tok:['madai'],ph:[{a:-836,b:-550,n:'Media (Mada)'}],end:'Dengan kemenangan Koresy ke atas Astyages pada 550 SM, orang Media tunduk kepada Parsi.',
-  note:'Pertama kali muncul dalam teks Shalmaneser III (858–824 SM) sebagai penduduk negeri “Mada”.',src:['Encyclopaedia Britannica, “Media”','Encyclopaedia Judaica, “Medes and Media”']},
- {id:'parsi',g:'meso',n:'Parsi',fam:'iran',tok:['koresy'],kini:'Bangsa Parsi bersatu melalui bahasa Parsi (Farsi). Dari, varian Parsi, ialah lingua franca dan bahasa rasmi di Afghanistan.',
-  ph:[{a:-850,b:-300,n:'Parsua / Parsi Kuno',l:'peo'},{a:-300,b:800,n:'Parsi Pertengahan',fz:'ab'},{a:800,b:2026,n:'Parsi Moden',l:'fa'}],
-  note:'Rujukan bertulis pertama tentang Parsa terdapat dalam catatan raja Assyria abad ke-9 SM. Dinasti Akhemeniyah (559–330 SM) meluaskan kuasa mereka ke seluruh dataran tinggi Iran.',src:['Encyclopaedia Britannica, “Persian”','EBSCO Research Starters, “Persian language” (peringkat Kuno, Pertengahan, Moden)']},
- {id:'parthia',g:'meso',n:'Parthia',fam:'iran',tok:[],ph:[{a:-520,b:-247,n:'Parthava',fz:'a'},{a:-247,b:224,n:'Parthia (Arsakid)',l:'xpr'}],end:'Dinasti Arsakid digulingkan oleh Sasaniyah, dinasti Parsi, pada 224 M.',
-  note:'Nama Parthava muncul dengan pasti dalam inskripsi Bisitun (c. 520 SM). Orang Parni, suku nomad dari Asia Tengah, berpindah ke Parthia, mengambil bahasa orang Parthia dan diserap ke dalam penduduknya; dinasti Arsakid mereka memerintah empayar Parthia (247 SM–224 M).',src:['Encyclopaedia Britannica, “Parthia”','Encyclopaedia Britannica, “Arsacid dynasty”']},
- {id:'kurdi',g:'meso',n:'Kurdi',fam:'iran',tok:[],kini:'Kebanyakan tinggal di kawasan bersambung di Iran, Iraq dan Turki, dikenali sebagai Kurdistan. Bahasa Kurdi ialah bahasa Iran Barat yang hampir dengan Parsi.',ph:[{a:640,b:2026,n:'Kurdi',l:'kur',fz:'a'}],
-  note:'Nama Kurd boleh ditarikh dengan pasti sejak suku-suku itu memeluk Islam pada abad ke-7 M. Sebelum itu, rekod empayar Mesopotamia menyebut suku gunung yang namanya dikatakan mirip, seperti Guti; kaitan itu hanya cadangan.',src:['Encyclopaedia Britannica, “Kurd”']},
- {id:'hurri',g:'anat',n:'Hurri',fam:'hurri',tok:['hurri','mitanni'],ph:[{a:-2300,b:-1190,n:'Hurri · Mitanni',l:'hur',fz:'a'}],end:'Hurri sebagai bangsa berasingan hilang selepas sekitar 1190 SM.',
-  note:'Kerajaan Mitanni, yang kebanyakan rakyatnya orang Hurri, wujud dari abad ke-16 SM hingga ditakluk Shalmaneser I.',src:['Kad Hurri (Britannica)','Kad Kerajaan Mitanni (Britannica; Univ. Hamburg CSMC)']},
- {id:'hitti',g:'anat',n:'Hitti',fam:'anatolia',tok:['hittitelama','hittitebaru'],ph:[{a:-1650,b:-1180,n:'Hitti',l:'hit'}],end:'Empayar Hitti berakhir sekitar 1180 SM.',
-  note:'Bangsa Indo-Eropah di Anatolia. Kerajaan Lama c. 1650–1500 SM, Kerajaan Baharu c. 1350–1180 SM. Mursilis I menamatkan dinasti Amori di Babylon sekitar 1590 SM.',src:['Encyclopaedia Britannica, “Hittite” (ringkasan dan rencana)']},
- {id:'phrygia',g:'anat',n:'Phrygia',fam:'phrygia',tok:[],ph:[{a:-1200,b:-625,n:'Phrygia',l:'xpg',fz:'a'},{a:-625,b:250,n:'Phrygia (bahasa bertahan)',l:'xpg',fz:'b'}],end:'Lydia menakluk Phrygia sekitar 625 SM; inskripsi menunjukkan bahasa Phrygia masih digunakan pada abad ke-3 M.',
-  note:'Menguasai Asia Kecil antara keruntuhan Hitti (abad ke-12 SM) dan kebangkitan Lydia (abad ke-7 SM), dengan ibu kota di Gordium. Bahasa Phrygia ialah bahasa Indo-Eropah tersendiri yang berkongsi beberapa ciri dengan bahasa Yunani.',src:['Encyclopaedia Britannica, “Phrygia”','Encyclopaedia Britannica, “Anatolia: from the end of the Hittite Empire to the Achaemenian period”','World History Encyclopedia, “Phrygia”']},
- {id:'lydia',g:'anat',n:'Lydia',fam:'anatolia',tok:[],ph:[{a:-700,b:-546,n:'Kerajaan Lydia',l:'xld',fz:'a'},{a:-546,b:-50,n:'Lydia (di bawah Parsi, kemudian Yunani)',l:'xld',fz:'b'}],end:'Parsi di bawah Koresy menamatkan monarki Lydia (c. 546–540 SM). Bahasa Lydia digunakan hingga abad pertama SM.',
-  note:'Pada abad ke-7 SM Lydia mengisi kekosongan selepas Cimmeria memusnahkan Phrygia, dan mengasaskan dinasti di Sardis. Orang Lydia dikatakan pencipta syiling emas dan perak.',src:['Encyclopaedia Britannica, “Lydia”','Met Museum, “Lydia and Phrygia”','World History Encyclopedia, “Lydia”']},
- {id:'urartu',g:'anat',n:'Urartu',fam:'hurri',tok:[],ph:[{a:-860,b:-590,n:'Urartu',fz:'b'}],end:'Urartu lenyap selepas serangan Cimmeria, Scythia dan Media pada abad ke-7 SM. Pada abad ke-6 SM, orang Armenia menggantikan orang Urartu di wilayah itu.',
-  note:'Disebut dalam sumber Assyria dari abad ke-13 SM dan berkuasa pada abad ke-9 hingga ke-8 SM. Raja pertama yang diketahui ialah Arame (c. 860–840 SM).',src:['Encyclopaedia Britannica, “Urartu”','World History Encyclopedia, “Urartu”']},
- {id:'armenia',g:'anat',n:'Armenia',fam:'armenia',tok:['hayk'],kini:'Masih wujud.',ph:[{a:-520,b:2026,n:'Armenia'}],
-  note:'Rujukan pertama yang diketahui ialah inskripsi Behistun Darius I (c. 520 SM).',src:['World History Encyclopedia, “Ancient Armenia”','Encyclopaedia Britannica, “Urartu”']},
- {id:'turk',g:'anat',n:'Turk (Oghuz)',fam:'turkik',tok:['turk'],kini:'Masih wujud.',ph:[{a:950,b:2026,n:'Oghuz · Seljuk · Turki',l:'trk',fz:'a'}],
-  note:'Bani Seljuk, keluarga pemerintah suku Oghuz, memasuki barat daya Asia pada abad ke-11. Kemenangan Alp-Arslan di Manzikert (1071) membuka Anatolia kepada penaklukan Seljuk.',src:['Encyclopaedia Britannica, “Seljuq”','Encyclopaedia Britannica, “Battle of Manzikert”']},
- {id:'kanaan',g:'levant',n:'Kanaan · Fenisia',fam:'semitik',tok:['kanaanham','funiqi'],ph:[{a:-2000,b:-1200,n:'Kanaan',l:'can',fz:'a'},{a:-1200,b:0,n:'Fenisia',l:'phn',fz:'b'}],end:'Identiti Fenisia luntur dalam zaman Helenistik dan Rom; tiada tarikh tamat yang tepat.',
-  note:'Orang Fenisia menamakan diri mereka orang Kanaan; nama “Fenisia” ialah nama Yunani. Pemisahan Kanaan–Fenisia sekitar 1200 SM ialah pembahagian sarjana moden.',src:['Encyclopaedia Britannica, “Lebanon: Phoenicia as a colonial and commercial power”','Kad Kan‘an–Phoenicia']},
- {id:'punik',g:'levant',n:'Punik (Carthage)',fam:'semitik',tok:['funiqi'],ph:[{a:-814,b:-146,n:'Punik',l:'phn'}],end:'Rom memusnahkan Carthage pada 146 SM selepas Perang Punik (264–146 SM).',
-  note:'Carthage diasaskan c. 814 SM menurut tradisi (Ratu Dido); sarjana menerima tarikh sekitar itu walaupun kisah Dido diragui.',src:['World History Encyclopedia, “Carthage”']},
- {id:'israel',g:'levant',n:'Bani Israil · Yahudi',fam:'semitik',tok:['yaakub'],kini:'Masih wujud.',ph:[{a:-1208,b:2026,n:'Bani Israil · Yahudi',l:'heb'}],
-  note:'Stela Merneptah (c. 1208 SM) mengandungi rujukan terawal kepada Israel di luar Bible. Bahasa harian mereka di Palestin pada abad pertama ialah Aram; Ibrani kekal bahasa ibadat.',src:['Encyclopaedia Britannica, “Israel Stela”','Kad Yahudi zaman Rom (Britannica, “Aramaic language”)']},
- {id:'filistin',g:'levant',n:'Filistin',fam:'isolat',tok:['filistin'],ph:[{a:-1175,b:-604,n:'Filistin'}],end:'Nebukadnezar II menyerang Filistia pada 604 SM; selepas itu orang Filistin hilang daripada rekod sejarah.',
-  note:'Bangsa berasal dari Aegean yang menetap di pantai selatan Palestin pada abad ke-12 SM. Rekod pertama mereka ialah relief Ramses III di Madinat Habu (c. 1190 SM).',src:['Encyclopaedia Britannica, “Philistine”','World History Encyclopedia, “Philistines”']},
- {id:'aram',g:'levant',n:'Aram · Suryani',fam:'semitik',tok:['iram','kgaramdamsyik'],kini:'Ramai orang Assyria hari ini bertutur bahasa Aram; bahasa Suryani Klasik dari Edessa abad ke-3 menjadi bahasa sastera dan liturgi mereka.',
-  ph:[{a:-1100,b:200,n:'Aram',l:'arc'},{a:200,b:2026,n:'Suryani · Assyria kini',l:'arc',fz:'a'}],
-  note:'Gabungan suku berbahasa Aram yang menduduki Syria utara antara abad ke-11 dan ke-8 SM. Pemusnahan Hamat oleh Sargon II pada 720 SM menandakan berakhirnya kerajaan-kerajaan Aram di barat, tetapi bahasa Aram terus menjadi lingua franca.',src:['Encyclopaedia Britannica, “Aramaean”','Encyclopaedia Britannica, “Assyrian” (kini)']},
- {id:'nabataea',g:'arab',n:'Nabataea',fam:'semitik',tok:['kgnabataea'],ph:[{a:-312,b:106,n:'Nabataea',l:'nbt'}],end:'Rom menganeksasi kerajaan Nabataea pada 105/106 M dan menjadikannya wilayah Arabia.',
-  note:'Bangsa Arab purba di sempadan Syria–Arab. Sedikit sahaja diketahui tentang mereka sebelum 312 SM, apabila Demetrius I gagal menyerang Petra.',src:['Encyclopaedia Britannica, “Nabataean”','Encyclopaedia Britannica, “Arabia (Roman province)”']},
- {id:'arabselatan',g:'arab',n:'Arab Selatan (Saba’ · Himyar)',fam:'semitik',tok:['kgsaba','himyar'],ph:[{a:-1000,b:275,n:'Saba’',l:'osa',fz:'a'},{a:275,b:525,n:'Himyar'}],end:'Himyar dikalahkan penyerang Habsyah pada 525; wilayah itu kemudian menjadi Arab berbahasa Arab.',
-  note:'Penggalian di Yaman tengah mencadangkan tamadun Saba’ bermula seawal abad ke-10 hingga ke-12 SM; Assyria menyebutnya dari akhir abad ke-8 SM. Himyar akhirnya menyerap Saba’ pada akhir abad ke-3 M.',src:['Encyclopaedia Britannica, “Saba”','Encyclopaedia Britannica, “Sabaean”','Encyclopaedia Britannica, “Himyar”']},
- {id:'arab',g:'arab',n:'Arab',fam:'semitik',tok:['ismail','qahtan','adnan'],kini:'Masih wujud.',ph:[{a:-853,b:2026,n:'Arab',l:'ara'}],
-  note:'Sebutan pertama yang diketahui: raja Gindibu “orang Arab” dalam gabungan yang menentang Shalmaneser III di Qarqar (853 SM).',src:['Monolit Kurkh (Shalmaneser III), pertempuran Qarqar 853 SM','Ohio State University, Herodotos Project, “Arabians”']},
- {id:'mesir',g:'afrika',n:'Mesir',fam:'mesir',tok:['qibti'],kini:'Bertutur bahasa Arab Mesir; bahasa Koptik kekal bahasa liturgi Gereja Koptik.',
-  ph:[{a:-3100,b:250,n:'Mesir Purba',l:'egy'},{a:250,b:1400,n:'Koptik',l:'cop'},{a:1400,b:2026,n:'Mesir (berbahasa Arab)',l:'ara',fz:'a'}],
-  note:'Bahasa Koptik muncul sebagai bahasa tersendiri pada abad ke-3 M. Selepas penaklukan Arab (640), bahasa Arab perlahan-lahan menggantikan Koptik; Koptik kekal dalam tulisan hingga sekitar abad ke-14, dan sebagai bahasa pertuturan tarikh berakhirnya sukar ditentukan.',src:['Kad Qibti (Dee et al. 2013; Livius)','Peust, C. (1999), Egyptian Phonology, §2.1–2.2','Biblical Archaeology Society, “What Is Coptic?”']},
- {id:'hyksos',g:'afrika',n:'Hyksos',fam:'semitik',tok:['hyksos'],ph:[{a:-1630,b:-1530,n:'Hyksos (Dinasti ke-15)'}],end:'Ahmose I menghalau mereka dan mengasaskan Dinasti ke-18.',
-  note:'Dinasti berasal dari Palestin yang memerintah utara Mesir sebagai Dinasti ke-15. Nama Hyksos hampir pasti merujuk kepada raja-raja asing itu, bukan satu kumpulan etnik; kebanyakan nama raja mereka ialah nama Semitik.',src:['Encyclopaedia Britannica, “Hyksos”']},
- {id:'kush',g:'afrika',n:'Kush (Nubia)',fam:'isolat',tok:['kerma','alara'],ph:[{a:-2500,b:-1500,n:'Kerma'},{a:-800,b:350,n:'Kush (Napata · Meroe)'}],end:'Kerajaan Kush berakhir sekitar 350 M selepas serangan Aksum.',
-  note:'Firaun Kerajaan Pertengahan menamakan negeri di selatan Lata Kedua sebagai “Kush”. Kerajaan Kush baharu muncul sekitar 800 SM; ibu kota kemudian berpindah dari Napata ke Meroe.',src:['Kad Kerajaan Kerma (ISAC Chicago; UCL Petrie)','Encyclopaedia Britannica, “Nubia”; “Sudan: The kingdom of Kush”','World History Encyclopedia, “Kush”']},
- {id:'aksum',g:'afrika',n:'Aksum · Habsyah',fam:'semitik',tok:['habsyah','abrahah'],kini:'Tulisan Ge‘ez masih digunakan di Ethiopia.',ph:[{a:100,b:1100,n:'Aksum',l:'gez'},{a:1100,b:2026,n:'Habsyah (Ethiopia)',l:'amh',fz:'a'}],
-  note:'Kerajaan berkuasa di utara Ethiopia (c. 100–1100 menurut Britannica); antara negara pertama yang menerima agama Kristian secara rasmi, sekitar 350 M.',src:['Encyclopaedia Britannica, “Aksum”','World History Encyclopedia, “Kingdom of Axum”']},
- {id:'amazigh',g:'afrika',n:'Amazigh (Berber)',fam:'berber',tok:['barbar'],kini:'Tinggal dalam komuniti berselerak di Maghribi, Algeria, Tunisia, Libya, Mesir, Mali, Niger dan Mauritania.',
-  ph:[{a:-1208,b:2026,n:'Libya purba · Amazigh',l:'ber',fz:'a'}],
-  note:'Penduduk Afrika Utara sebelum kedatangan Arab. Menjelang alaf pertama SM, mereka ialah penduduk asal yang ditemui orang Yunani, Carthage dan Rom. Stela Merneptah (c. 1208 SM) merekodkan kemenangan Mesir ke atas gabungan suku Libya.',src:['Encyclopaedia Britannica, “Berber”','Biblical Archaeology Society, “The Merneptah Stela”']},
- {id:'yunani',g:'med',n:'Yunani · Rum',fam:'yunani',tok:['mycenae','yunan','rumbangsa'],kini:'Masih wujud.',
-  ph:[{a:-1650,b:-1200,n:'Mycenae',l:'gmy'},{a:-1200,b:330,n:'Yunani Kuno',l:'grc',fz:'a'},{a:330,b:1453,n:'Rum (Romaioi)',l:'gbz'},{a:1453,b:2026,n:'Yunani',fz:'a'}],
-  note:'Rakyat Empayar Byzantine menamakan diri mereka Romaioi (orang Rom), tetapi bertutur bahasa Yunani; dunia Islam memanggil mereka Rum. Empayar itu bermula dengan Konstantinopel (330) dan berakhir apabila kota itu jatuh kepada Uthmaniyah (1453).',src:['Kad Tamadun Mycenaean (Cambridge; UNESCO)','Encyclopaedia Britannica, “Byzantine Empire”']},
-
- {id:'austronesia',g:'nusa',n:'Austronesia awal',fam:'austronesia',tok:[],ph:[{a:-4000,b:-1000,n:'Penutur Austronesia awal (Taiwan → Filipina)',fz:'ab'}],end:'Bukan satu bangsa yang berakhir, tetapi rumpun yang bercabang menjadi ratusan bangsa di Asia Tenggara kepulauan, Pasifik dan Madagascar.',
-  note:'Penyebaran keluarga bahasa Austronesia dan penuturnya bermula selepas 4000 SM di kalangan petani Neolitik di selatan China dan Taiwan, kemudian ke utara Filipina (Bellwood). Britannica: bahasa-bahasa asli Taiwan membentuk beberapa cabang utama keluarga ini, setara dengan seluruh cabang Melayu-Polinesia.',src:['Bellwood, P. (2011). Current Anthropology 52(S4) (University of Chicago Press)','Encyclopaedia Britannica, “Austronesian languages: Classification and prehistory”']},
- {id:'orangasli',g:'nusa',n:'Orang Asli',fam:'austroasia',tok:[],kini:'Tinggal terutamanya di Semenanjung Malaysia dan bertutur bahasa Austroasia (Mon-Khmer).',ph:[{a:-8000,b:2026,n:'Semang · Senoi (orang Senoi sejak ≈8000–6000 SM)',l:'asl',fz:'a'}],
-  note:'Orang Senoi tiba di Semenanjung sekitar 8000–6000 SM dan mungkin bercampur dengan orang Semang yang sudah ada di situ (Dentan, eHRAF). Jalur ini bermula di luar paksi rajah, iaitu lebih awal daripada 3500 SM.',src:['Encyclopaedia Britannica, “Senoi”; “Semang”','R.K. Dentan, “Semai” (eHRAF World Cultures, Yale)']},
- {id:'melayu',g:'nusa',n:'Melayu',fam:'austronesia',tok:['parameswara','rajasuran'],kini:'Masih wujud.',
-  ph:[{a:683,b:1400,n:'Melayu Kuno',l:'omy',fz:'b'},{a:1400,b:1922,n:'Melayu Klasik',l:'msa',fz:'a'},{a:1922,b:2026,n:'Melayu Moden',l:'zsm'}],
-  note:'Bukti tertulis terawal bahasa Melayu ialah inskripsi Kedukan Bukit (683 M) di Sumatera Selatan, dalam tulisan Pallava; inskripsi Melayu Kuno Srivijaya lain bertarikh 684–686. Bahasa Melayu moden muncul pada abad ke-20, antaranya dengan penubuhan Maktab Perguruan Sultan Idris di Tanjong Malim (1922).',src:['J.G. de Casparis, dinukil dalam ANU Press, “Śrīwijaya: A Centre of Learning?”','National Library Board Singapore, BiblioAsia, “Unveiling Secrets of the Past Through the Passage of Malay Scripts” (2010)']},
- {id:'jawa',g:'nusa',n:'Jawa',fam:'austronesia',tok:['nurcahya'],kini:'Masih wujud.',ph:[{a:804,b:1500,n:'Jawa Kuno (Kawi)',l:'jav',fz:'b'},{a:1500,b:2026,n:'Jawa',l:'jav',fz:'a'}],
-  note:'Inskripsi Jawa Kuno tertua yang bertarikh ialah dari 804 M, hampir satu setengah abad selepas inskripsi Melayu Kuno Srivijaya; ratusan inskripsi Jawa Kuno ditemui merentasi lebih enam abad. Britannica mengaitkan bahasa Jawa Kuno dengan negeri-negeri di timur Jawa dari sekitar abad ke-9 hingga ke-15.',src:['ANU Press, “Temples of Language in Ancient Java”','Encyclopaedia Britannica, “Old Javanese language”']},
- {id:'cham',g:'nusa',n:'Cham',fam:'austronesia',tok:[],kini:'Tinggal sebagai minoriti di Vietnam dan Kemboja; kebanyakannya Muslim.',ph:[{a:192,b:1600,n:'Champa',l:'cjm',fz:'b'},{a:1600,b:2026,n:'Cham (minoriti)',l:'cjm',fz:'a'}],
-  note:'Champa diasaskan oleh orang Cham, bangsa Melayu-Polinesia, pada 192 M di sekitar Hue. Wilayahnya dianeksasi satu demi satu sehingga diserap sepenuhnya oleh Vietnam pada abad ke-17.',src:['Encyclopaedia Britannica, “Champa”','Encyclopedia.com, “Cham” (Worldmark Encyclopedia of Cultures)']},
-];
-// Links between peoples: [from, to, year, type, note]
-const SGL=[
- ['sumeria','akkadia',-2000,'serap','Akkadia menggantikan Sumeria sebagai bahasa pertuturan'],
- ['akkadia','assyria',-2000,'pecah','Dialek Assyria di utara'],
- ['akkadia','babylonia',-2000,'pecah','Dialek Babylon di selatan'],
- ['amori','babylonia',-1894,'gabung','Dinasti Amori di Babylon'],
- ['kassite','babylonia',-1595,'gabung','Dinasti Kassite memerintah Babylonia'],
- ['assyria','aram',-609,'bahasa','Bahasa Aram menggantikan Akkadia'],
- ['babylonia','aram',-539,'bahasa','Bahasa Aram menggantikan Babylon'],
- ['assyria','aram',300,'dakwaan','Orang Assyria kini mengaitkan identiti mereka dengan Assyria purba'],
- ['elam','parsi',-539,'serap','Wilayah Elam menjadi sebahagian Parsi'],
- ['media','parsi',-550,'gabung','Media tunduk kepada Parsi'],
- ['urartu','armenia',-560,'pewaris','Orang Armenia menggantikan Urartu di wilayah itu'],
- ['kanaan','punik',-814,'pecah','Koloni Fenisia di Afrika Utara'],
- ['nabataea','arab',106,'serap','Bangsa Arab purba; diserap selepas aneksasi Rom'],
- ['arabselatan','arab',600,'serap','Yaman menjadi berbahasa Arab'],
- ['arab','mesir',640,'bahasa','Bahasa Arab beransur-ansur menggantikan Koptik'],
- ['arab','amazigh',700,'bahasa','Penaklukan Arab abad ke-7–8; sebahagian menjadi berbahasa Arab'],
- ['kush','aksum',350,'serap','Aksum menyerang Kush (c. 350)'],
- ['parthia','parsi',224,'serap','Sasaniyah (Parsi) menggulingkan Arsakid'],
- ['phrygia','lydia',-625,'serap','Lydia menakluk Phrygia'],
- ['lydia','parsi',-546,'serap','Koresy menamatkan monarki Lydia'],
- ['hyksos','mesir',-1630,'gabung','Dinasti ke-15 memerintah utara Mesir'],
- ['austronesia','cham',192,'pecah','Bahasa Cham tergolong dalam rumpun Austronesia (Melayu-Polinesia)'],
- ['austronesia','melayu',683,'pecah','Bahasa Melayu tergolong dalam rumpun Austronesia (Melayu-Polinesia)'],
- ['austronesia','jawa',804,'pecah','Bahasa Jawa tergolong dalam rumpun Austronesia (Melayu-Polinesia)'],
-];
+// Lane data lives in Supabase (people_regions, people_groups, peoples, people_phases, people_links); see sgLoad().
+let SG_REG=[], SG_GRP=[], SG=[], SGL=[], sgBy={};
 const SGX=[[-3500,0],[-2000,.22],[-1000,.40],[0,.56],[1000,.76],[2026,1]];
 function sgx(y){ for(let i=1;i<SGX.length;i++){ const [y0,p0]=SGX[i-1],[y1,p1]=SGX[i]; if(y<=y1) return p0+(p1-p0)*(Math.max(y,y0)-y0)/(y1-y0); } return 1; }
 const sgYr=y=>y<0?`${-y} SM`:y===0?'0':`${y} M`;
-const sg={sel:null,hov:null,built:false,ro:null};
-const sgBy=Object.fromEntries(SG.map(l=>[l.id,l]));
+const sg={sel:null,hov:null,built:false,ro:null,reg:''};
+// Load the lanes once from Supabase and rebuild the in-page shapes: SG_REG [id,name], SG_GRP [id,name,region], SG lanes, SGL links.
+let sgP=null;
+function sgLoad(){
+  if(sgP) return sgP;
+  const get=async(t,o)=>{ const r=await fetch(`${SB_URL}/rest/v1/${t}?select=*&order=${o}`,{headers:{apikey:SB_KEY}}); if(!r.ok) throw new Error(`${t}: HTTP ${r.status}`); return r.json(); };
+  sgP=Promise.all([get('people_regions','ord.asc'),get('people_groups','ord.asc'),get('peoples','ord.asc'),get('people_phases','people_id.asc,pos.asc'),get('people_links','id.asc')]).then(([R,G,P,H,L])=>{
+    SG_REG=R.map(r=>[r.id,r.name]); const rOrd=Object.fromEntries(R.map((r,i)=>[r.id,i]));
+    G.sort((a,b)=>rOrd[a.region_id]-rOrd[b.region_id]||a.ord-b.ord); SG_GRP=G.map(g=>[g.id,g.name,g.region_id]);
+    const gOrd=Object.fromEntries(G.map((g,i)=>[g.id,i])), ph={};
+    H.forEach(h=>{ const x={a:h.y0,b:h.y1,n:h.name}; if(h.lang) x.l=h.lang; if(h.fuzzy) x.fz=h.fuzzy; (ph[h.people_id]=ph[h.people_id]||[]).push(x); });
+    SG=P.filter(p=>ph[p.id]&&gOrd[p.group_id]!=null).sort((a,b)=>gOrd[a.group_id]-gOrd[b.group_id]||a.ord-b.ord)
+      .map(p=>({id:p.id,g:p.group_id,n:p.name,fam:SG_FAM[p.family]?p.family:'isolat',tok:p.tokoh||[],ph:ph[p.id],kini:p.today||undefined,end:p.ending||undefined,note:p.note||'',src:p.sources||[]}));
+    sgBy=Object.fromEntries(SG.map(l=>[l.id,l]));
+    SGL=L.filter(k=>sgBy[k.from_id]&&sgBy[k.to_id]&&SG_LT[k.type]).map(k=>[k.from_id,k.to_id,k.year,k.type,k.note]);
+  }).catch(err=>{ sgP=null; throw err; });
+  return sgP;
+}
+const sgRegOf=l=>(SG_GRP.find(g=>g[0]===l.g)||[])[2]||'';
+const sgGrpName=id=>(SG_GRP.find(g=>g[0]===id)||[])[1]||'';
+const sgRegName=id=>(SG_REG.find(r=>r[0]===id)||[])[1]||'';
+const sgVis=()=>SG.filter(l=>!sg.reg||sgRegOf(l)===sg.reg);
 function sgCol(l){ return SG_FAM[l.fam][1]; }
 function sgSpan(l){ return [l.ph[0].a, l.ph[l.ph.length-1].b]; }
 function sgDraw(){
   const s=document.getElementById('sgSvg'); if(!s) return; const box=s.parentNode; const W=Math.max(box.clientWidth,940);
   const L=150, R=W-58, X=y=>L+(R-L)*sgx(y), RH=27, GH=26, top=34;
   let y=top, rows=[], h='', defs='';
-  SG_GRP.forEach(([g,gn])=>{ const ls=SG.filter(l=>l.g===g); if(!ls.length) return; rows.push({hdr:gn,y}); y+=GH; ls.forEach(l=>{ rows.push({l,y}); y+=RH; }); y+=4; });
+  const vis=sgVis();
+  SG_REG.forEach(([r,rn])=>{ const gs=SG_GRP.filter(g=>g[2]===r&&vis.some(l=>l.g===g[0])); if(!gs.length) return; rows.push({reg:rn,y}); y+=GH+2;
+    gs.forEach(([g,gn])=>{ const ls=vis.filter(l=>l.g===g); rows.push({hdr:gn,y}); y+=GH; ls.forEach(l=>{ rows.push({l,y}); y+=RH; }); y+=4; }); y+=6; });
   const H=y+14; s.setAttribute('viewBox',`0 0 ${W} ${H}`); s.style.width=W+'px'; s.style.height=H+'px';
   const ticks=[-3500,-3000,-2500,-2000,-1500,-1000,-500,0,500,1000,1500,2026];
   h+=ticks.map(t=>`<line x1="${X(t)}" x2="${X(t)}" y1="${top-6}" y2="${H-8}" class="sgtk${t===0?' z':''}"/><text x="${X(t)}" y="${top-14}" class="sgtl" text-anchor="middle">${t===2026?'2026':sgYr(t)}</text>`).join('');
   const ypos={}, focus=sg.hov||sg.sel, rel=new Set();
   if(focus){ rel.add(focus); SGL.forEach(k=>{ if(k[0]===focus) rel.add(k[1]); if(k[1]===focus) rel.add(k[0]); }); }
-  rows.forEach(r=>{ if(r.hdr){ h+=`<text x="12" y="${r.y+17}" class="sggh">${esc(r.hdr)}</text><line x1="12" x2="${W-12}" y1="${r.y+22}" y2="${r.y+22}" class="sggl"/>`; return; }
+  rows.forEach(r=>{ if(r.reg){ h+=`<text x="12" y="${r.y+19}" class="sgrh">${esc(r.reg)}</text>`; return; }
+    if(r.hdr){ h+=`<text x="22" y="${r.y+17}" class="sggh">${esc(r.hdr)}</text><line x1="22" x2="${W-12}" y1="${r.y+22}" y2="${r.y+22}" class="sggl"/>`; return; }
     const l=r.l, c=sgCol(l), cy=r.y+RH/2, dim=focus&&!rel.has(l.id); ypos[l.id]=cy;
-    h+=`<g class="sgl${dim?' dim':''}${sg.sel===l.id?' on':''}" data-id="${l.id}"><rect class="sghit" x="0" y="${r.y}" width="${W}" height="${RH}"/><text x="12" y="${cy}" class="sgn" dominant-baseline="central">${esc(l.n)}</text>`;
+    h+=`<g class="sgl${dim?' dim':''}${sg.sel===l.id?' on':''}" data-id="${l.id}"><rect class="sghit" x="0" y="${r.y}" width="${W}" height="${RH}"/><text x="22" y="${cy}" class="sgn" dominant-baseline="central">${esc(l.n)}</text>`;
     l.ph.forEach((p,i)=>{ const x0=X(p.a), x1=X(p.b), w=Math.max(3,x1-x0), gid=`sgg_${l.id}_${i}`, fa=(p.fz||'').includes('a'), fb=(p.fz||'').includes('b');
       let fill=c; if(fa||fb){ defs+=`<linearGradient id="${gid}" x1="0" x2="1"><stop offset="0" stop-color="${c}" stop-opacity="${fa?0:.88}"/><stop offset="${fa?Math.min(.35,30/w):0}" stop-color="${c}" stop-opacity=".88"/><stop offset="${fb?1-Math.min(.35,30/w):1}" stop-color="${c}" stop-opacity=".88"/><stop offset="1" stop-color="${c}" stop-opacity="${fb?0:.88}"/></linearGradient>`; fill=`url(#${gid})`; }
       h+=`<rect x="${x0}" y="${cy-8}" width="${w}" height="16" rx="5" fill="${fill}" class="sgp"${fill===c?' fill-opacity=".88"':''}/>`;
@@ -2581,10 +2496,13 @@ function sgDraw(){
 }
 function sgYearAt(px){ const p=(px-sg.L)/(sg.R-sg.L); if(p<0||p>1) return null; for(let i=1;i<SGX.length;i++){ const [y0,p0]=SGX[i-1],[y1,p1]=SGX[i]; if(p<=p1) return Math.round(y0+(y1-y0)*(p-p0)/(p1-p0)); } return 2026; }
 function sgLegend(){ const lg=document.getElementById('sgLeg'); if(!lg) return;
-  const fams=Object.entries(SG_FAM).filter(([k])=>SG.some(l=>l.fam===k)).map(([,v])=>`<span><i style="background:${v[1]}"></i>${esc(v[0])}</span>`).join('');
+  const vis=sgVis(), fams=Object.entries(SG_FAM).filter(([k])=>vis.some(l=>l.fam===k)).map(([,v])=>`<span><i style="background:${v[1]}"></i>${esc(v[0])}</span>`).join('');
   lg.innerHTML=`<div>${fams}</div><div>${Object.values(SG_LT).map(([n,c,d])=>`<span><svg width="26" height="8"><line x1="1" x2="25" y1="4" y2="4" stroke="${c}" stroke-width="2"${d?` stroke-dasharray="${d}"`:''}/></svg>${esc(n)}</span>`).join('')}<span><svg width="26" height="10"><rect x="1" y="1" width="24" height="8" rx="3" fill="url(#sgFadeL)"/><defs><linearGradient id="sgFadeL"><stop offset="0" stop-color="#9BA7B6" stop-opacity="0"/><stop offset=".6" stop-color="#9BA7B6"/></linearGradient></defs></svg>Tarikh kabur</span></div>`; }
 function sgOpen(id){ showTab('bangsa',true);
-  setTimeout(()=>{ if(!sgBy[id]) return; sg.sel=id; sgDraw(); sgCard(id); const c=document.getElementById('sgCard'); if(c) c.scrollIntoView({behavior:'smooth',block:'center'}); },80); }
+  sgLoad().then(()=>setTimeout(()=>{ if(!sgBy[id]) return; sgShow(id); const c=document.getElementById('sgCard'); if(c) c.scrollIntoView({behavior:'smooth',block:'center'}); },80)).catch(()=>{}); }
+// Select a lane; if the region filter hides it, show all regions first.
+function sgShow(id){ const l=sgBy[id]; if(!l) return; if(sg.reg&&sgRegOf(l)!==sg.reg){ sg.reg=''; const r=document.getElementById('sgReg'); if(r) r.value=''; sgLegend(); sgCount(); }
+  sg.sel=id; sgDraw(); sgCard(id); }
 function sgCard(id){ const pn=document.getElementById('sgCard'); const l=sgBy[id]; if(!pn) return;
   if(!l){ pn.innerHTML=`<p class="pd" style="margin:0">Tekan mana-mana jalur untuk membuka kad bangsa: dari mana datangnya, apa yang berlaku kepadanya, dan siapa pewarisnya hari ini.</p>`; return; }
   const [a,b]=sgSpan(l), c=SG_FAM[l.fam][1];
@@ -2592,7 +2510,7 @@ function sgCard(id){ const pn=document.getElementById('sgCard'); const l=sgBy[id
   const inc=SGL.filter(k=>k[1]===id), out=SGL.filter(k=>k[0]===id);
   const rel=(arr,dir)=>arr.map(([f,t,yr,ty,nt])=>`<li><span class="sgdot" style="background:${SG_LT[ty][1]}"></span><b>${esc(SG_LT[ty][0])}</b> · ${dir==='in'?'daripada':'kepada'} <button type="button" class="lnk" data-sg="${dir==='in'?f:t}">${esc(sgBy[dir==='in'?f:t].n)}</button> <span class="sgyr">${sgYr(yr)}</span><br><small>${esc(nt)}</small></li>`).join('');
   pn.style.setProperty('--bc',c);
-  pn.innerHTML=`<div class="sgch"><span class="eyebrow" style="color:${c}">${esc(SG_FAM[l.fam][0])} · ${esc((SG_GRP.find(g=>g[0]===l.g)||[])[1]||'')}</span><h3>${esc(l.n)}</h3>
+  pn.innerHTML=`<div class="sgch"><span class="eyebrow" style="color:${c}">${esc(SG_FAM[l.fam][0])} · ${esc(sgRegName(sgRegOf(l)))} › ${esc(sgGrpName(l.g))}</span><h3>${esc(l.n)}</h3>
     <p class="sgspan">${l.ph[0].fz&&l.ph[0].fz.includes('a')?'≈ ':''}${sgYr(a)} – ${l.kini?'kini':sgYr(b)}</p></div>
    <div class="sgcols"><div>
     <h4 class="vh">Fasa nama dan bahasa</h4><ol class="sgph">${l.ph.map(p=>`<li><b>${esc(p.n)}</b> <span class="sgyr">${(p.fz||'').includes('a')?'≈':''}${sgYr(p.a)} – ${p.b>=2026?'kini':((p.fz||'').includes('b')?'≈':'')+sgYr(p.b)}</span>${p.l&&LANGS[p.l]?`<br><small>Bahasa: ${esc(LANGS[p.l][0])} · ${esc(LANGS[p.l][1].join(' › '))}</small>`:''}</li>`).join('')}</ol>
@@ -2601,13 +2519,20 @@ function sgCard(id){ const pn=document.getElementById('sgCard'); const l=sgBy[id
    </div><div>
     ${inc.length||out.length?`<h4 class="vh">Hubungan dengan bangsa lain</h4><ul class="sgrel">${rel(inc,'in')}${rel(out,'out')}</ul>`:''}
     ${l.tok&&l.tok.filter(x=>by[x]).length?`<h4 class="vh">Kad dalam Pokok Induk</h4><p class="pd">${l.tok.map(lk).filter(Boolean).join(' · ')}</p>`:''}
-    <h4 class="vh">Sumber</h4><ul class="drefs">${l.src.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+    <h4 class="vh">Sumber</h4><ul class="drefs">${(l.src||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
    </div></div>`;
 }
+function sgCount(){ const c=document.getElementById('sgCnt'); if(!c) return; const vis=sgVis(), ids=new Set(vis.map(l=>l.id));
+  c.textContent=`${vis.length} bangsa · ${SGL.filter(k=>ids.has(k[0])&&ids.has(k[1])).length} hubungan · hubungan merentas kawasan dipaparkan bila jalur ditekan`; }
 function sgInit(){ const host=document.getElementById('sgHost'); if(!host) return; if(sg.built){ sgDraw(); return; } sg.built=true;
-  host.innerHTML=`<div class="xsrch sgsrch" id="sgSearch"></div><div class="sgbar"><span class="sgcount">Warna jalur ikut keluarga bahasa</span><span class="sgcount">${SG.length} bangsa · ${SGL.length} hubungan · hubungan merentas kawasan dipaparkan bila jalur ditekan</span></div>
+  host.innerHTML='<p class="pd">Memuatkan Sungai Bangsa…</p>';
+  sgLoad().then(()=>sgBuild(host)).catch(err=>{ console.error(err); sg.built=false; host.innerHTML='<p class="pd">Sungai Bangsa tidak dapat dimuatkan. Sila muat semula halaman ini.</p>'; });
+}
+function sgBuild(host){
+  const regs=SG_REG.filter(([r])=>SG.some(l=>sgRegOf(l)===r));
+  host.innerHTML=`<div class="xsrch sgsrch" id="sgSearch"></div><div class="sgbar"><span class="rchips"><select id="sgReg" class="rsort" aria-label="Wilayah"><option value="">Semua wilayah</option>${regs.map(([r,n])=>`<option value="${esc(r)}">${esc(n)}</option>`).join('')}</select><span class="sgcount">Warna jalur ikut keluarga bahasa</span></span><span class="sgcount" id="sgCnt"></span></div>
    <div class="sgleg" id="sgLeg"></div>
-   <div class="sgscroll card"><svg id="sgSvg" role="img" aria-label="Sungai Bangsa: jalur masa bangsa-bangsa Timur Tengah, Afrika Utara dan Nusantara dari 3500 SM hingga 2026"></svg></div>
+   <div class="sgscroll card"><svg id="sgSvg" role="img" aria-label="Sungai Bangsa: jalur masa bangsa-bangsa dunia mengikut wilayah, dari 3500 SM hingga 2026"></svg></div>
    <div class="card sgcard" id="sgCard" aria-live="polite"></div>`;
   const s=document.getElementById('sgSvg');
   s.addEventListener('pointermove',e=>{ const pt=s.getBoundingClientRect(), px=e.clientX-pt.left, yr=sgYearAt(px), cur=document.getElementById('sgCur'), ct=document.getElementById('sgCurT');
@@ -2615,15 +2540,15 @@ function sgInit(){ const host=document.getElementById('sgHost'); if(!host) retur
     const g=e.target.closest('.sgl'); const id=g?g.dataset.id:null; if(id!==sg.hov&&e.pointerType!=='touch'){ sg.hov=id; sgDraw(); } });
   s.addEventListener('pointerleave',()=>{ if(sg.hov){ sg.hov=null; sgDraw(); } });
   s.addEventListener('click',e=>{ const g=e.target.closest('.sgl'); if(!g) return; sg.sel=sg.sel===g.dataset.id?null:g.dataset.id; sgDraw(); sgCard(sg.sel); });
-  host.addEventListener('click',e=>{ const r=e.target.closest('[data-sg]'); if(r){ sg.sel=r.dataset.sg; sgDraw(); sgCard(sg.sel); return; }
+  document.getElementById('sgReg').addEventListener('change',e=>{ sg.reg=e.target.value; if(sg.sel&&sgBy[sg.sel]&&sg.reg&&sgRegOf(sgBy[sg.sel])!==sg.reg){ sg.sel=null; sgCard(null); } sg.hov=null; sgLegend(); sgCount(); sgDraw(); });
+  host.addEventListener('click',e=>{ const r=e.target.closest('[data-sg]'); if(r){ sgShow(r.dataset.sg); return; }
     const t=e.target.closest('[data-tok]'); if(t){ showTab('pokok',true); setTimeout(()=>mtSelect(t.dataset.tok,true),80); return; } });
   sg.ro=new ResizeObserver(()=>sgDraw()); sg.ro.observe(s.parentNode);
-  sgLegend(); sgDraw(); sgCard(null);
-  const grp=Object.fromEntries(SG_GRP);
+  sgLegend(); sgCount(); sgDraw(); sgCard(null);
   xSearch(document.getElementById('sgSearch'),'Cari bangsa, nama lain atau bahasa…',
     ()=>SG.map(l=>{ const ph=[...new Set(l.ph.map(p=>p.n).filter(x=>x&&x!==l.n))];
-      return {id:l.id,n:l.n,sub:[grp[l.g],ph.join(' · ')].filter(Boolean).join(' · '),txt:[(SG_FAM[l.fam]||[])[0],l.note,l.end].join(' ')}; }),
-    id=>{ sg.sel=id; sgDraw(); sgCard(id); const c=document.getElementById('sgCard'); if(c) c.scrollIntoView({behavior:'smooth',block:'center'}); });
+      return {id:l.id,n:l.n,sub:[sgRegName(sgRegOf(l)),sgGrpName(l.g),ph.join(' · ')].filter(Boolean).join(' · '),txt:[(SG_FAM[l.fam]||[])[0],l.note,l.end].join(' ')}; }),
+    id=>{ sgShow(id); const c=document.getElementById('sgCard'); if(c) c.scrollIntoView({behavior:'smooth',block:'center'}); });
 }
 // ---------- Evolusi Bahasa: 3D geographic neuron forest (data from Supabase; Three.js r128 loaded on first visit) ----------
 // Every language sits at its own place (longitude, latitude) and grows upward through time; families overlap where they meet. Focus levels: forest -> family -> branch.

@@ -27,6 +27,11 @@ TABLES = {
     'lang_refs': 'id.asc',
     'lang_contacts': 'id.asc',
     'lang_traditions': 'ord.asc',
+    'people_regions': 'id.asc',
+    'people_groups': 'id.asc',
+    'peoples': 'id.asc',
+    'people_phases': 'people_id.asc,pos.asc',
+    'people_links': 'id.asc',
 }
 
 

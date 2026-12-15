@@ -108,6 +108,7 @@ cards combine the maps of their languages.
 | `sources` | the works listed in Rujukan |
 | `geo` | shared map locations (`pins` JSON), referenced by `nodes.gs` |
 | `languages`, `lang_refs`, `lang_contacts`, `lang_traditions` | Evolusi Bahasa |
+| `people_regions`, `people_groups`, `peoples`, `people_phases`, `people_links` | Sungai Bangsa (Jadual Bangsa): world region → group → people lane, its name/language stages, and links between peoples |
 | `photos`, `owners` | private; agents do not touch them |
 
 `nodes.src` (badge on the card):
