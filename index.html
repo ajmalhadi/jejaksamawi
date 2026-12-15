@@ -667,6 +667,12 @@ body.noscroll{overflow:hidden}
 .ebtree,.ebtree ul{list-style:none;margin:0;padding-left:18px}.ebtree{padding-left:0;margin-top:8px}
 .ebtree button{background:none;border:0;color:var(--ink);font:inherit;font-size:13.5px;padding:2px 4px;cursor:pointer;border-radius:6px}.ebtree button.dead{opacity:.6}.ebtree button.on{background:var(--surface-2)}
 .ebtree small{color:var(--muted)}
+.ebtree li.shut>ul{display:none}
+.ebtree li{display:block}
+.ebtree .ebtg,.ebtree .ebtg0{display:inline-block;width:22px;text-align:center;color:var(--muted);padding:2px 0;font-size:12px}
+.ebtree .ebtg:hover{color:var(--lime)}
+.ebtree small.ebn{font-size:11.5px}
+.ebtgall{display:flex;gap:6px;margin-top:10px}
 .ebcrumb{position:absolute;left:12px;top:12px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:calc(100% - 90px);background:rgba(20,26,34,.82);border:1px solid var(--line);border-radius:12px;padding:5px 8px;font-size:13px}
 .ebcrumb span{color:var(--muted)}.ebcrumb button{background:none;border:0;color:var(--ink-2);font:600 13px/1.2 inherit;padding:4px 6px;border-radius:8px;cursor:pointer;min-height:32px}
 .ebcrumb button.on{color:#141A22;background:var(--c)}.ebcrumb button:not(.on):hover{color:var(--c)}
@@ -2798,7 +2804,7 @@ function ebOpen(id){ showTab('bahasa',true); let n=0;
     if(n++<150) setTimeout(t,100); }; t(); }
 function ebSelect(id,fly){ eb.sel=id; const n=eb.by[id];
   if(n){ ebFocus(id,fly!==false); } else ebApply();
-  ebCard(id); document.querySelectorAll('#ebList [data-eb]').forEach(b=>b.classList.toggle('on',b.dataset.eb===id));
+  ebCard(id); document.querySelectorAll('#ebList [data-eb]').forEach(b=>b.classList.toggle('on',b.dataset.eb===id)); if(id) ebListReveal(id);
   const side=document.getElementById('ebCard'); if(side&&id) side.classList.add('open'); }
 function ebCrumb(){ const el=document.getElementById('ebCrumb'); if(!el) return; const out=[]; let n=eb.focus===EB_FOREST?null:eb.by[eb.focus]; while(n){ out.unshift(n); n=n.p?eb.by[n.p]:null; }
   el.innerHTML=`<button type="button" data-focus="${EB_FOREST}" class="${eb.focus===EB_FOREST?'on':''}" style="--c:#E6EAF0">Hutan Bahasa</button>`+out.map(k=>`<span>›</span><button type="button" data-focus="${k.id}" class="${k.id===eb.focus?'on':''}" style="--c:${ebCol(k)}">${esc(ebShort(k))}</button>`).join(''); }
@@ -2900,8 +2906,14 @@ function ebGeo(n){ const box=document.getElementById('ebGeo'); if(!box||typeof g
   box.innerHTML=geoMap(pl).replace(/<p[^>]*>\s*<button type="button" class="ghostbtn pmgo"[\s\S]*?<\/p>/,'').replace('>Peta lokasi<','>Peta kawasan bahasa<');
   try{ geoInit(box.querySelector('.geomap'),pl); }catch(err){ console.error(err); box.innerHTML=''; } }
 function ebRotBtn(){ const b=document.getElementById('ebRot'); if(b){ b.classList.toggle('on',eb.rot); b.textContent=eb.rot?'⏸ Henti putaran':'⟳ Putar 3D'; } }
-function ebList(){ const li=n=>`<li><button type="button" data-eb="${esc(n.id)}" class="${n.dead?'dead':''}"><i style="background:${ebCol(n)}"></i>${esc(n.n)}${n.yq==='s'?` <small>${esc(ebYr(n.y0))}</small>`:''}</button>${n.kids.length?`<ul>${n.kids.map(li).join('')}</ul>`:''}</li>`;
-  return eb.roots.map(r=>`<ul class="ebtree">${li(r)}</ul>`).join(''); }
+// Text list: every branch with children is collapsed by default; the arrow opens or closes it.
+function ebList(){ const li=n=>`<li${n.kids.length?' class="shut"':''}>${n.kids.length?`<button type="button" class="ebtg" data-ebtg aria-expanded="false" aria-label="Buka cabang ${esc(n.n)}">▸</button>`:'<span class="ebtg0"></span>'}<button type="button" data-eb="${esc(n.id)}" class="${n.dead?'dead':''}"><i style="background:${ebCol(n)}"></i>${esc(n.n)}${n.yq==='s'?` <small>${esc(ebYr(n.y0))}</small>`:''}${n.kids.length?` <small class="ebn">(${n.kids.length})</small>`:''}</button>${n.kids.length?`<ul>${n.kids.map(li).join('')}</ul>`:''}</li>`;
+  return `<div class="ebtgall"><button type="button" class="rchip" data-ebtgall="1">Buka semua</button><button type="button" class="rchip" data-ebtgall="0">Tutup semua</button></div>`+eb.roots.map(r=>`<ul class="ebtree">${li(r)}</ul>`).join(''); }
+function ebListSet(li,open){ li.classList.toggle('shut',!open); const b=li.querySelector(':scope>.ebtg'); if(b){ b.textContent=open?'▾':'▸'; b.setAttribute('aria-expanded',open); } }
+function ebListWire(el){ el.addEventListener('click',e=>{ const t=e.target.closest('[data-ebtg]'); if(t){ const li=t.parentNode; ebListSet(li,li.classList.contains('shut')); return; }
+    const a=e.target.closest('[data-ebtgall]'); if(a){ const o=a.dataset.ebtgall==='1'; el.querySelectorAll('li:has(>ul)').forEach(li=>ebListSet(li,o)); } }); }
+// Open the list down to the selected language so its highlighted row is visible.
+function ebListReveal(id){ const b=document.querySelector(`#ebList [data-eb="${CSS.escape(id||'')}"]`); if(!b) return; let li=b.parentNode.parentNode.closest('li'); while(li){ ebListSet(li,true); li=li.parentNode.closest('li'); } }
 function ebInit(){ const pane=document.getElementById('tab-bahasa'); if(!pane||eb.built) return; eb.built=true;
   eb.tokName=id=>{ const p=(typeof P!=='undefined'?P:[]).find(x=>x.id===id); return p?p.n:id; };
   pane.innerHTML=`<section>
@@ -2993,7 +3005,7 @@ function ebInit(){ const pane=document.getElementById('tab-bahasa'); if(!pane||e
   };
   const three=()=>new Promise((ok,no)=>{ if(window.THREE) return ok(); const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
   Promise.all([ebLoad(),three().catch(()=>'nothree')]).then(([,t])=>{
-    ebTree(); document.getElementById('ebList').innerHTML=ebList(); document.getElementById('ebRefsAll').innerHTML=ebRefs(EB_REFS.map((_,i)=>i));
+    ebTree(); document.getElementById('ebList').innerHTML=ebList(); ebListWire(document.getElementById('ebList')); document.getElementById('ebRefsAll').innerHTML=ebRefs(EB_REFS.map((_,i)=>i));
     document.getElementById('ebCount').textContent=`${eb.roots.length} keluarga · ${EB.length} bahasa & kumpulan · ${EB_CONTACT.length} sentuhan · ${EB_TRAD.length} nota tradisi`;
     if(t==='nothree'){ fail('Model 3D gagal dimuatkan. Senarai teks di bawah masih boleh digunakan.'); return; }
     go(); }).catch(err=>{ console.error(err); fail('Data bahasa tidak dapat dimuatkan. Semak sambungan internet dan cuba muat semula halaman.'); eb.built=false; });
