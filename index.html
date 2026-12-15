@@ -693,7 +693,9 @@ body.noscroll{overflow:hidden}
 .sgbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:10px 0 6px}
 .sgbar .rchips{margin:0;align-items:center}
 .sgcount{font-size:12px;color:var(--muted)}
-.sgleg{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--ink-2);margin:0 0 10px}
+.sgleg{display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--ink-2);margin:0 0 10px;padding:10px 12px;background:rgba(15,21,32,.6);border:1px solid var(--line);border-radius:12px}
+.sgleg[hidden]{display:none}
+.sglegbtn span{display:inline-block;transition:transform .15s}.sglegbtn[aria-expanded="true"] span{transform:rotate(180deg)}
 .sgleg>div{display:flex;flex-wrap:wrap;gap:6px 14px}
 .sgleg span{display:inline-flex;align-items:center;gap:6px}
 .sgleg i{width:12px;height:10px;border-radius:3px;display:inline-block}
@@ -2577,8 +2579,8 @@ function sgInit(){ const host=document.getElementById('sgHost'); if(!host) retur
 }
 function sgBuild(host){
   const regs=SG_REG.filter(([r])=>SG.some(l=>sgRegOf(l)===r));
-  host.innerHTML=`<div class="xsrch sgsrch" id="sgSearch"></div><div class="sgbar"><span class="rchips"><select id="sgReg" class="rsort" aria-label="Wilayah"><option value="">Semua wilayah</option>${regs.map(([r,n])=>`<option value="${esc(r)}">${esc(n)}</option>`).join('')}</select><span class="sgcount">Warna jalur ikut keluarga bahasa</span></span><span class="sgcount" id="sgCnt"></span></div>
-   <div class="sgleg" id="sgLeg"></div>
+  host.innerHTML=`<div class="xsrch sgsrch" id="sgSearch"></div><div class="sgbar"><span class="rchips"><select id="sgReg" class="rsort" aria-label="Wilayah"><option value="">Semua wilayah</option>${regs.map(([r,n])=>`<option value="${esc(r)}">${esc(n)}</option>`).join('')}</select><button type="button" class="rchip sglegbtn" id="sgLegBtn" aria-expanded="false" aria-controls="sgLeg">Panduan warna &amp; garisan <span aria-hidden="true">▾</span></button></span><span class="sgcount" id="sgCnt"></span></div>
+   <div class="sgleg" id="sgLeg" hidden></div>
    <div class="sgscroll card"><svg id="sgSvg" role="img" aria-label="Sungai Bangsa: jalur masa bangsa-bangsa dunia mengikut wilayah, dari 3500 SM hingga 2026"></svg></div>
    <div class="card sgcard" id="sgCard" aria-live="polite"></div>`;
   const s=document.getElementById('sgSvg');
@@ -2590,6 +2592,7 @@ function sgBuild(host){
   document.getElementById('sgReg').addEventListener('change',e=>{ sg.reg=e.target.value; if(sg.sel&&sgBy[sg.sel]&&sg.reg&&sgRegOf(sgBy[sg.sel])!==sg.reg){ sg.sel=null; sgCard(null); } sg.hov=null; sgLegend(); sgCount(); sgDraw(); });
   host.addEventListener('click',e=>{ const r=e.target.closest('[data-sg]'); if(r){ sgShow(r.dataset.sg); return; }
     const t=e.target.closest('[data-tok]'); if(t){ showTab('pokok',true); setTimeout(()=>mtSelect(t.dataset.tok,true),80); return; } });
+  document.getElementById('sgLegBtn').addEventListener('click',e=>{ const b=e.currentTarget, lg=document.getElementById('sgLeg'), open=lg.hidden; lg.hidden=!open; b.setAttribute('aria-expanded',open); b.classList.toggle('on',open); });
   sg.ro=new ResizeObserver(()=>sgDraw()); sg.ro.observe(s.parentNode);
   sgLegend(); sgCount(); sgDraw(); sgCard(null);
   xSearch(document.getElementById('sgSearch'),'Cari bangsa, nama lain atau bahasa…',
