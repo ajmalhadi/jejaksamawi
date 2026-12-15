@@ -13,6 +13,14 @@ Read `00-shared-rules.md` first.
 - Tabs, in this order: **Pokok Induk · Jadual Bangsa · Evolusi Bahasa · Peta ·
   Garis Masa · Rujukan**. Unfinished tabs show "Akan datang".
 - Analytics: GoatCounter. Backup: GitHub Actions into `backup/`.
+- Content pages for search engines: `.github/scripts/build_pages.py` writes plain
+  HTML pages from the Supabase data (`/tokoh/<id>/`, `/bahasa/<id>/`,
+  `/bangsa/<id>/`, hubs `/pokok-induk/`, `/peta-induk/`, `/evolusi-bahasa/`,
+  `/sungai-bangsa/`, `/rujukan/`) plus `sitemap.xml`, styled by
+  `assets/halaman.css`. The workflow `pages.yml` rebuilds them daily and on demand
+  (Actions tab, "Build content pages"). Never edit those folders by hand; change
+  the script. Each page links back to the interactive view (`/#<id>`, `/#bahasa` …),
+  so keep those hash routes working.
 
 ## Visual identity
 

@@ -2,7 +2,7 @@
 // - Page (HTML): network first, so new versions show right away; cached copy when offline.
 // - Icons, fonts and libraries: served from cache, refreshed in the background.
 // - Supabase data and analytics are not touched here (data is cached in IndexedDB by the page).
-const VERSION = 'js-v1';
+const VERSION = 'js-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'favicon.svg', 'favicon-32.png',
                'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
 const STATIC_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com'];
@@ -17,14 +17,21 @@ self.addEventListener('activate', e => {
     .then(() => self.clients.claim()));
 });
 
+// The main page is cached as 'index.html'; other pages (tokoh, bahasa, bangsa ...)
+// are cached under their own address, so they never replace the main page offline.
+function isMainPage(url) {
+  return url.pathname === '/' || url.pathname === '/index.html';
+}
+
 async function networkFirst(req) {
   const cache = await caches.open(VERSION);
+  const main = isMainPage(new URL(req.url));
   try {
     const res = await fetch(req);
-    if (res.ok) cache.put('index.html', res.clone());
+    if (res.ok) cache.put(main ? 'index.html' : req, res.clone());
     return res;
   } catch (err) {
-    return (await cache.match('index.html')) || Response.error();
+    return (await cache.match(main ? 'index.html' : req)) || (await cache.match('index.html')) || Response.error();
   }
 }
 

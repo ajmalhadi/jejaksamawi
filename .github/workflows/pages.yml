@@ -1,0 +1,53 @@
+name: Build content pages
+
+# Rebuild the static, crawlable pages (tokoh, bahasa, bangsa, hubs, sitemap.xml)
+# from the live Supabase data, and commit any changes. GitHub Pages then
+# publishes them with the rest of the site.
+
+on:
+  schedule:
+    - cron: '41 19 * * *'   # every day, 03:41 Malaysia time
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - '.github/scripts/build_pages.py'
+      - '.github/workflows/pages.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: content-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build pages
+        run: python .github/scripts/build_pages.py
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A .
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git commit -q -m "Rebuild content pages from Supabase ($(date -u +%Y-%m-%d))"
+          # Other work may have pushed meanwhile; these folders are only written here.
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
