@@ -2595,8 +2595,8 @@ function ebCT(t){ return EB_CTYPE[t]||EB_CTYPE.loan; }
 const eb={built:false,sel:null,focus:'__hutan',hover:null,trad:false,labels:'auto',rot:false,yr:2026,play:0,hid:new Set(),mapOn:true,ctHid:new Set()};
 const EB_FOREST='__hutan', EB_Y0=-12500, EB_Y1=2026, EB_SOMA=7, EB_R=175, EB_GAP=70;
 // Family order (labels, legend, search): west to east by homeland region; families not listed go last.
-const EB_FAMORDER=['afroasiatik','indoeropah','turkik','austronesia'];
-const EB_FAMREGION={afroasiatik:'Afrika & Asia Barat',indoeropah:'Eropah & Asia Selatan',turkik:'Asia Tengah & Utara',austronesia:'Asia Tenggara & Pasifik'};
+const EB_FAMORDER=['afroasiatik','kartvelia','indoeropah','ural','dravida','turkik','mongolik','sinotibet','austroasia','austronesia'];
+const EB_FAMREGION={afroasiatik:'Afrika & Asia Barat',kartvelia:'Afrika & Asia Barat',indoeropah:'Eropah & Asia Selatan',ural:'Asia Tengah & Utara',dravida:'Eropah & Asia Selatan',turkik:'Asia Tengah & Utara',mongolik:'Asia Tengah & Utara',sinotibet:'Asia Timur',austroasia:'Asia Tenggara & Pasifik',austronesia:'Asia Tenggara & Pasifik'};
 function ebFamOrd(id){ const i=EB_FAMORDER.indexOf(id); return i<0?EB_FAMORDER.length:i; }
 // camera distance that fits the whole forest in the stage (vertical fov 38°: visible height = 0.689 × distance)
 function ebHD(){ const s=document.getElementById('ebStage'); const a=s&&s.clientHeight?s.clientWidth/s.clientHeight:1.4; if(!eb.box) return 600;
