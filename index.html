@@ -1181,6 +1181,16 @@ const LANGS={
   oui:['Turki Kuno',['Turkik','Turkik Umum'],'Glottolog, "Old Turkic" (oldu1238)'],
   uig:['Uyghur',['Turkik','Turkik Umum','Kipchak-Turkestan','Turkestan','Turkestan Moden','Uyghurik'],'Glottolog, "Uighur" (uigh1240)'],
   qwm:['Kuman',['Turkik','Turkik Umum','Kipchak-Turkestan','Kipchak'],'Glottolog, "Cuman" (cuma1241)'],
+  omx:['Mon Kuno',["Austroasia", "Monik"],'Glottolog, "Old Mon" (oldm1242)'],
+  mnw:['Mon',["Austroasia", "Monik"],'Glottolog, "Mon" (monn1252)'],
+  pyx:['Pyu',["Sino-Tibet", "Brahmaputra", "Jingpho-Luish", "Luish", "Luish tidak terkelas"],'Glottolog, "Burma Pyu" (burm1262)'],
+  obr:['Burma Kuno',["Sino-Tibet", "Burmo-Qiang", "Lolo-Burma", "Burmish", "Burmish Selatan", "Mranmaik", "Mranmaik Inti"],'Glottolog, "Old Burmese" (oldb1235)'],
+  mya:['Burma',["Sino-Tibet", "Burmo-Qiang", "Lolo-Burma", "Burmish", "Burmish Selatan", "Mranmaik", "Mranmaik Inti"],'Glottolog, "Burmese" (nucl1310)'],
+  okz:['Khmer Kuno',["Austroasia", "Khmerik"],'Glottolog, "Old Khmer" (oldk1249)'],
+  khm:['Khmer',["Austroasia", "Khmerik"],'Glottolog, "Central Khmer" (cent1989)'],
+  vie:['Vietnam',["Austroasia", "Vietik", "Viet-Muong"],'Glottolog, "Vietnamese" (viet1252)'],
+  tha:['Thai',["Tai-Kadai", "Kam-Tai", "Daic-Beic", "Daic", "Tai Tengah-Barat Daya", "Tai Wenma-Barat Daya", "Tai Sapa-Barat Daya", "Tai Barat Daya", "Thai Barat Daya PH", "Lao-Thai"],'Glottolog, "Thai" (thai1261)'],
+  lao:['Lao',["Tai-Kadai", "Kam-Tai", "Daic-Beic", "Daic", "Tai Tengah-Barat Daya", "Tai Wenma-Barat Daya", "Tai Sapa-Barat Daya", "Tai Barat Daya", "Thai Barat Daya PH", "Lao-Thai"],'Glottolog, "Lao" (laoo1244)'],
   kaz:['Kazakh',['Turkik', 'Turkik Umum', 'Kipchak-Turkestan', 'Kipchak', 'Kipchak Tenggara', 'Kipchak Selatan'],'Glottolog, "Kazakh" (kaza1248)'],
   kir:['Kirghiz',['Turkik', 'Turkik Umum', 'Kipchak-Turkestan', 'Kipchak', 'Kipchak Tenggara', 'Kipchak Timur'],'Glottolog, "Kirghiz" (kirg1245)'],
   tat:['Tatar',['Turkik', 'Turkik Umum', 'Kipchak-Turkestan', 'Kipchak', 'Kipchak Barat Laut', 'Kipchak Utara', 'Bashkirik'],'Glottolog, "Tatar" (tata1255)'],
@@ -2446,7 +2456,7 @@ function jbInit(){
 // ---------- Sungai Bangsa (peoples as timeline lanes, grouped by world region) ----------
 // Each lane is one people (bangsa). Phases are names or language stages of the same people.
 // Years: negative = SM. fz:'a'|'b'|'ab' marks a fuzzy start/end. kini:true = still exists.
-const SG_FAM={semitik:['Semitik','#E8B04B'],mesir:['Mesir (Afro-Asia)','#F38C75'],berber:['Berber (Afro-Asia)','#C8A27A'],iran:['Iran (Indo-Eropah)','#9CC8FF'],anatolia:['Anatolia (Indo-Eropah)','#7E9CF0'],phrygia:['Phrygia (Indo-Eropah)','#C4A6F0'],armenia:['Armenia (Indo-Eropah)','#B9A4FF'],yunani:['Yunani (Indo-Eropah)','#5FC9D8'],turkik:['Turkik','#FF7A7A'],austronesia:['Austronesia','#FFE17A'],austroasia:['Austroasia','#B9D46A'],hurri:['Hurri-Urartu','#A5DDAF'],mongolik:['Mongolik','#F59AD3'],isolat:['Isolat / tidak terkelas','#9BA7B6']};
+const SG_FAM={semitik:['Semitik','#E8B04B'],mesir:['Mesir (Afro-Asia)','#F38C75'],berber:['Berber (Afro-Asia)','#C8A27A'],iran:['Iran (Indo-Eropah)','#9CC8FF'],anatolia:['Anatolia (Indo-Eropah)','#7E9CF0'],phrygia:['Phrygia (Indo-Eropah)','#C4A6F0'],armenia:['Armenia (Indo-Eropah)','#B9A4FF'],yunani:['Yunani (Indo-Eropah)','#5FC9D8'],turkik:['Turkik','#FF7A7A'],austronesia:['Austronesia','#FFE17A'],austroasia:['Austroasia','#B9D46A'],hurri:['Hurri-Urartu','#A5DDAF'],mongolik:['Mongolik','#F59AD3'],taikadai:['Tai-Kadai','#4FD1A5'],sinotibet:['Sino-Tibet','#D98A3D'],isolat:['Isolat / tidak terkelas','#9BA7B6']};
 const SG_LT={serap:['Diserap / digantikan','#9BA7B6',''],pecah:['Bercabang','#DCEB94',''],gabung:['Bergabung / memerintah','#DCEB94','6 3'],bahasa:['Tukar bahasa','#F1BC62','2 3'],dakwaan:['Dakwaan kesinambungan','#C9B8F5','1 4'],pewaris:['Pewaris wilayah','#5FC9D8','8 4']};
 // Lane data lives in Supabase (people_regions, people_groups, peoples, people_phases, people_links); see sgLoad().
 let SG_REG=[], SG_GRP=[], SG=[], SGL=[], sgBy={};
