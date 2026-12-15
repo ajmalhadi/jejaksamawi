@@ -2970,15 +2970,15 @@ function ebInit(){ const pane=document.getElementById('tab-bahasa'); if(!pane||e
     go(); }).catch(err=>{ console.error(err); fail('Data bahasa tidak dapat dimuatkan. Semak sambungan internet dan cuba muat semula halaman.'); eb.built=false; });
 }
 
-// Upcoming sections: placeholder panes and tab buttons. Tab order: Pokok Induk, Jadual Bangsa, Bahasa, Peta, Garis Masa, Rujukan.
-const SOON_TABS=[['bangsa','Jadual Bangsa','peta'],['bahasa','Evolusi Bahasa','peta'],['garismasa','Garis Masa','rujukan']];
+// Upcoming sections: placeholder panes and tab buttons. Tab order: Pokok Induk, Peta, Jadual Bangsa, Evolusi Bahasa, Garis Masa, Rujukan.
+const SOON_TABS=[['bangsa','Jadual Bangsa','rujukan'],['bahasa','Evolusi Bahasa','rujukan'],['garismasa','Garis Masa','rujukan']];
 (()=>{ const tp=document.getElementById('tab-peta'), tr=document.getElementById('tab-rujukan'), bp=document.querySelector('.ntabs button[data-tab="peta"]'), br=document.querySelector('.ntabs button[data-tab="rujukan"]');
   SOON_TABS.forEach(([id,label,before])=>{ if(document.getElementById('tab-'+id)) return;
     const tP=before==='peta'?tp:tr, bB=before==='peta'?bp:br;
     const pane=tp.cloneNode(false); pane.id='tab-'+id; pane.classList.remove('on');
     pane.innerHTML=`<div class="pmsoon"><h2>${esc(label)}</h2><p>Akan datang</p></div>`; tP.parentNode.insertBefore(pane,tP);
     const b=bp.cloneNode(false); b.dataset.tab=id; b.textContent=label; b.setAttribute('aria-selected','false'); bB.parentNode.insertBefore(b,bB); }); })();
-const TABS=['pokok','bangsa','bahasa','peta','garismasa','rujukan'];
+const TABS=['pokok','peta','bangsa','bahasa','garismasa','rujukan'];
 function showTab(id,push){
   if(!TABS.includes(id)) id='pokok';
   TABS.forEach(t=>document.getElementById('tab-'+t).classList.toggle('on',t===id));
