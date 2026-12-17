@@ -12,12 +12,15 @@
   <url><loc>https://jejaksamawi.my/bahasa/abkhaz/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/abkhazabaza/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/aceh/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/acheron/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/acherontocho/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/acholi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/adangme/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/adholaalurluo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/adi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/adyghe/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/afar/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/afitti/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/afrikaans/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/afroasiatik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/agaw/</loc><priority>0.5</priority></url>
@@ -33,6 +36,9 @@
   <url><loc>https://jejaksamawi.my/bahasa/ainuhokkaidokuril/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ainukuril/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ainusakhalin/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/aja/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/aka/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/akakelomolo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/akan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/akha/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/akhvakhik/</loc><priority>0.5</priority></url>
@@ -46,21 +52,27 @@
   <url><loc>https://jejaksamawi.my/bahasa/altaiutarachulym/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/alur/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/alutor/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ama/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/amami/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/amamioshimaselatan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/amamioshimautara/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/amamiteras/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ambon/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/amdang/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/amharic/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/amira/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/amis/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/amkoe/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/amorite/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ana/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/anaang/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/anakhoe/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/anatolia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/anatolialama/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/andi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/andik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/angami/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ani/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/anuak/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/anyin/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ao/</loc><priority>0.5</priority></url>
@@ -113,6 +125,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/aslitengahutara/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/asliutara/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/assam/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/assangori/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/assyria/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/asturia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/atayal/</loc><priority>0.5</priority></url>
@@ -129,6 +142,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/awngi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/azerbaijanselatan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/azerbaijanutara/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/baaleolam/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/baatonum/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/babuza/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/badaga/</loc><priority>0.5</priority></url>
@@ -152,8 +166,10 @@
   <url><loc>https://jejaksamawi.my/bahasa/baltik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/baltoslavik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bambara/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/bambassi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bamum/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bandabambari/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/bangime/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/banjar/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bantoidselatan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bantuab/</loc><priority>0.5</priority></url>
@@ -190,6 +206,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/bathari/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bats/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bavaria/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/baygo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bcms/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/beja/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/belanda/</loc><priority>0.5</priority></url>
@@ -203,6 +220,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/berber/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/beria/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/berom/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/berta/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/berti/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/betawi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/betedaloa/</loc><priority>0.5</priority></url>
@@ -221,6 +239,8 @@
   <url><loc>https://jejaksamawi.my/bahasa/bindonesia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/birked/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bisaya/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/biseni/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/biseniokordia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bissa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/biumandara/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/blang/</loc><priority>0.5</priority></url>
@@ -247,12 +267,15 @@
   <url><loc>https://jejaksamawi.my/bahasa/buduma/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bugis/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bugun/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/bukankhoekhoe/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bukusu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bulgaria/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bulu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bunu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bunun/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/bura/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/buramhillchain/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/buramsaraf/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/buriat/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/buriatchina/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/buriatmongolia/</loc><priority>0.5</priority></url>
@@ -303,17 +326,28 @@
   <url><loc>https://jejaksamawi.my/bahasa/cushitic/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/cuvette/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/czech/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/daatsiin/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dagaaretengah/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dagbani/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/daghestan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dagik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dagur/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dahalo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/daik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/daikbeik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/daikutara/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dair/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/daju/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dajubarat/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dajudardaju/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dajudarfur/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dajudarsila/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dajunyala/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dajutimur/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dalmatia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dana/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/danaopo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/danaw/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dargwabaratdaya/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dargwaselatan/</loc><priority>0.5</priority></url>
@@ -322,6 +356,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/dari/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dataranbarat/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dazaga/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/defaka/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dendi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/denmark/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dhimal/</loc><priority>0.5</priority></url>
@@ -329,6 +364,9 @@
   <url><loc>https://jejaksamawi.my/bahasa/dhivehi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dholuo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/didayocoboue/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/didinga/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/didingalongarim/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/didingamurle/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/digarish/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dilling/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dimasa/</loc><priority>0.5</priority></url>
@@ -337,6 +375,30 @@
   <url><loc>https://jejaksamawi.my/bahasa/dinkabaratlaut/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dinkaik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dinkanuer/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogon/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogonampari/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogonanatinga/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogonbankantey/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogonbarat/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogonbentey/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogonbunoge/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogondataran/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogondataranbarat/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogondoguldom/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogondonnoso/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogonescarpment/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogonjamsay/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogonmombo/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogonnanga/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogonplateauutara/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogontebulure/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogontengoutogo/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogontiranigediga/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogontommoso/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogontomokan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogontoroso/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogontorotegu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/dogonyandadom/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dogri/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/dolgan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/domari/</loc><priority>0.5</priority></url>
@@ -359,6 +421,9 @@
   <url><loc>https://jejaksamawi.my/bahasa/east/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/eastchad/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/eastcush/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ebang/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ebanglaru/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ebanglogol/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ebira/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ebiranupoid/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/eblaite/</loc><priority>0.5</priority></url>
@@ -408,8 +473,11 @@
   <url><loc>https://jejaksamawi.my/bahasa/fulfuldeadamawa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/fulfuldehausa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/fulfuldemaasina/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/fur/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/furan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/futuna/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ga/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/gaam/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/gadabamudhili/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/gadabapottangi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/gadangme/</loc><priority>0.5</priority></url>
@@ -421,7 +489,10 @@
   <url><loc>https://jejaksamawi.my/bahasa/galiatransalpin/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/galisia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/gan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/gana/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/gandhari/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/gane/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ganza/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/garo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/gayo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/gbayabaratlaut/</loc><priority>0.5</priority></url>
@@ -438,6 +509,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/germanikbarat/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/germanikbl/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/germaniktimur/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ghaapkalahari/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ghadames/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/gheg/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ghomala/</loc><priority>0.5</priority></url>
@@ -458,6 +530,11 @@
   <url><loc>https://jejaksamawi.my/bahasa/guanche/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/guerekrahn/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/gujarati/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/gule/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/gumuz/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/gumuzselatan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/gumuzteras/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/gumuzutara/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/gun/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/guragesebatbet/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/gurmaotivolta/</loc><priority>0.5</priority></url>
@@ -465,10 +542,14 @@
   <url><loc>https://jejaksamawi.my/bahasa/gurtengahselatan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/gurung/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/gusii/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/gwama/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/gwi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/hachijo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/hadiyya/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/hadramaut/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/hadza/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/hainan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/haiomakhoe/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/hakka/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/halh/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/hamerbanna/</loc><priority>0.5</priority></url>
@@ -482,6 +563,11 @@
   <url><loc>https://jejaksamawi.my/bahasa/hawaii/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/haya/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/hebrew/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/heiban/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/heibanbarat/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/heibanbarattengah/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/heibantengah/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/heibantimur/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/herero/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/hiligaynon/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/himalayabarat/</loc><priority>0.5</priority></url>
@@ -502,7 +588,10 @@
   <url><loc>https://jejaksamawi.my/bahasa/ho/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/hobyot/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/honshu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/hozo/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/hozoseze/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/hre/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/hua/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/huizhou/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/humburisenni/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/hungarik/</loc><priority>0.5</priority></url>
@@ -512,6 +601,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/hurri/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/hurriurartu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/iban/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ibani/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/iberia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ibibio/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ibranimishnah/</loc><priority>0.5</priority></url>
@@ -520,6 +610,14 @@
   <url><loc>https://jejaksamawi.my/bahasa/idu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/igala/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/igbo/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ijo/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ijobarat/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ijoid/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ijokio/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ijopedalaman/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ijotenggara/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ijotimur/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/iliturki/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ilokano/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/indoarya/</loc><priority>0.5</priority></url>
@@ -544,12 +642,15 @@
   <url><loc>https://jejaksamawi.my/bahasa/itelmentimurlaut/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/itsekiri/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/iumien/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/izon/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/jahhut/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/jalaa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/jambi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/japanesik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/japonik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/jarai/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/jawa/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/jebeltimur/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/jedek/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/jehai/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/jeju/</loc><priority>0.5</priority></url>
@@ -569,18 +670,28 @@
   <url><loc>https://jejaksamawi.my/bahasa/jolafonyi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/joolamanjaku/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/juang/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/jukung/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/jukuntakum/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/julud/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/jurchen/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/jutengah/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/jutenggara/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/juutara/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/juutaratengah/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kabardia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kabyle/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kabyleatlas/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kacipobalesi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kadaik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kadaru/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kadazandusun/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kaduglikrongo/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kaduglikrongotb/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kafa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kagoshima/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kaili/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kajtak/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kalabari/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kalanga/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kaldea/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kalenjin/</loc><priority>0.5</priority></url>
@@ -597,6 +708,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/kamtai/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kanembu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kanembuik/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kanga/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kangjia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kannada/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kannadakuno/</loc><priority>0.5</priority></url>
@@ -615,6 +727,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/karakalpak/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/karakhanid/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/karamojong/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/karanga/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/karatatukita/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/karbi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/karelia/</loc><priority>0.5</priority></url>
@@ -627,6 +740,11 @@
   <url><loc>https://jejaksamawi.my/bahasa/kashmiri/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kashubia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/katalan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/katchakaduglimiri/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/katchakaduglimirikanga/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/katla/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/katlajulud/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/katlatima/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/katuik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/katutimur/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kaukasusbaratlaut/</loc><priority>0.5</priority></url>
@@ -636,10 +754,13 @@
   <url><loc>https://jejaksamawi.my/bahasa/kayan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kazakh/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kedah/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/keiga/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kelabit/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kelantan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kelo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/keltiberia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/keltik/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kendeje/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kensiu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kenuzidongola/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kenyah/</loc><priority>0.5</priority></url>
@@ -672,11 +793,17 @@
   <url><loc>https://jejaksamawi.my/bahasa/khmu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/khmuik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/khobwa/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/khoe/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/khoekhoeik/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/khoekhoeselatan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/khoekhoeutara/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/khoekwadi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/khorasan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/khotan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/khowar/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/khwarazm/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/khwarshi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kibet/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kikai/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kikongo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kikuyu/</loc><priority>0.5</priority></url>
@@ -699,6 +826,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/kipsigis/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kirgiz/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kiribati/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kirike/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kirundi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kissiutara/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kitan/</loc><priority>0.5</priority></url>
@@ -707,7 +835,9 @@
   <url><loc>https://jejaksamawi.my/bahasa/klao/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kman/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kmanmeyor/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/koalibrere/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kodava/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/koheiban/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/koho/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/koine/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kokborok/</loc><priority>0.5</priority></url>
@@ -715,19 +845,24 @@
   <url><loc>https://jejaksamawi.my/bahasa/kolaminaiki/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kolamitenggara/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kolymik/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/koman/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/komantengah/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/komi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/komipermyak/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/komiyazva/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/komizyrian/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/komo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/komoroanjouan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/komoromayotte/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/komoromoheli/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/komorongazidja/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/komouduk/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kondakui/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/konkani/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/konso/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/konyak/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/koongokituba/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/korana/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/korandje/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/korea/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/koreanik/</loc><priority>0.5</priority></url>
@@ -747,8 +882,14 @@
   <url><loc>https://jejaksamawi.my/bahasa/kpelleliberia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/krabarat/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/krahnbarat/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kreshaja/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kreshdongo/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kreshik/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kreshworo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/krimeaik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/krimeaurum/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/krongo/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/krongotumtum/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kru/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/krubarat/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/krubaratraya/</loc><priority>0.5</priority></url>
@@ -757,8 +898,11 @@
   <url><loc>https://jejaksamawi.my/bahasa/kryz/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kubachi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kui/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kujarge/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kukichinnaga/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kuliak/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kumyk/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kunama/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kunene/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kunigami/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kuranko/</loc><priority>0.5</priority></url>
@@ -774,13 +918,22 @@
   <url><loc>https://jejaksamawi.my/bahasa/kuy/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kven/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kwa/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kwadi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/kwanyama/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kwegu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kxa/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kxoe/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kxoeani/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kxoebarat/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/kxoetimur/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/laal/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/lachi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ladakh/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ladin/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ladino/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ladoga/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ladogatimur/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/lafofa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/lahu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/lak/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/lakkia/</loc><priority>0.5</priority></url>
@@ -792,6 +945,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/lanoh/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/lao/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/laothai/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/laru/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/latinfalisk/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/latinkuno/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/latinsastera/</loc><priority>0.5</priority></url>
@@ -817,6 +971,8 @@
   <url><loc>https://jejaksamawi.my/bahasa/lithuania/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/liv/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/livvi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/logol/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/logorik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/loloburma/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/loma/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/lombard/</loc><priority>0.5</priority></url>
@@ -829,9 +985,12 @@
   <url><loc>https://jejaksamawi.my/bahasa/luganda/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/lugbara/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/lulepite/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/lumun/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/lumuntorona/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/lunda/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/lundayeh/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/luri/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/lute/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/luwihieroglif/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/luwik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/luwikuneiform/</loc><priority>0.5</priority></url>
@@ -846,6 +1005,11 @@
   <url><loc>https://jejaksamawi.my/bahasa/maanyan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/maasai/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/maateras/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/maba/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/mabamasalit/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/maban/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/mabang/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/mabaraya/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/macedonia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/madi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/madura/</loc><priority>0.5</priority></url>
@@ -858,6 +1022,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/mahmeri/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/main/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/maithili/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/majang/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/makassar/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/makhuwa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/makonde/</loc><priority>0.5</priority></url>
@@ -905,18 +1070,25 @@
   <url><loc>https://jejaksamawi.my/bahasa/mansiutaratengah/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/mansoanka/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/manx/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/maobarat/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/maonilbiru/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/maori/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/maoricook/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/maranao/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/mararit/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/marathi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/marathilama/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/marfa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/mari/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/maribarat/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/maritimur/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/marshall/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/marwari/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/masachad/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/masalit/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/masalitraya/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/masana/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/massalat/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/mator/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/mazandarani/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/mbamnkamselatan/</loc><priority>0.5</priority></url>
@@ -925,6 +1097,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/mbum/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/meankieli/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/media/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/meen/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/mehri/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/meitei/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/mel/</loc><priority>0.5</priority></url>
@@ -947,9 +1120,12 @@
   <url><loc>https://jejaksamawi.my/bahasa/midob/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/mienik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/mienmun/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/miisiirii/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/miji/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/mikronesia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/milya/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/mimigaudefroy/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/miminachtigal/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/min/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/minangkabau/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/minbei/</loc><priority>0.5</priority></url>
@@ -970,6 +1146,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/mogholi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/moken/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/moksha/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/molo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/mon/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/mongghul/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/mongo/</loc><priority>0.5</priority></url>
@@ -986,6 +1163,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/moore/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/mordvin/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/moriori/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/moro/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/moru/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/morumadi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/motu/</loc><priority>0.5</priority></url>
@@ -1003,22 +1181,33 @@
   <url><loc>https://jejaksamawi.my/bahasa/mundari/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/mundautara/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/muong/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/murle/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/mursi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/musey/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/mycenae/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nafusi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/najambakindige/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nakh/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nakhdaghestan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nam/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/nama/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nanai/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nancere/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nandi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/nanga/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/napoli/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/naqiang/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/nara/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/narim/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/naro/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/naroana/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nauru/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/naxi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ndau/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ndebeleselatantanahrendah/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ndebelezimbabwe/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/nding/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ndingtasomi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ndonga/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ndongaik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ndut/</loc><priority>0.5</priority></url>
@@ -1034,15 +1223,19 @@
   <url><loc>https://jejaksamawi.my/bahasa/newar/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/neyo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/neyodida/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ngaalam/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ngaju/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ngambay/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nganasan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ngangeaso/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ngas/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ngile/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ngizim/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ngunitsongacopi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nias/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nighvng/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nihali/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/nikio/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nikobar/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nikobarcar/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nikobartengah/</loc><priority>0.5</priority></url>
@@ -1053,8 +1246,11 @@
   <url><loc>https://jejaksamawi.my/bahasa/niue/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nivkh/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nivkhamur/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/njalgulgule/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/njila/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/njilaselatan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/nkoroo/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/nng/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nobiin/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nobiinik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nogai/</loc><priority>0.5</priority></url>
@@ -1063,6 +1259,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/nordik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/norsekuno/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/norway/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/nosophilir/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nubia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nubiakordofan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nubiakordofanbarat/</loc><priority>0.5</priority></url>
@@ -1080,8 +1277,10 @@
   <url><loc>https://jejaksamawi.my/bahasa/nyakyusa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nyamwezi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nyamweziik/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/nyangi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nyanja/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nyanzabarat/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/nyimang/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nyishi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/nzema/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/odia/</loc><priority>0.5</priority></url>
@@ -1094,6 +1293,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/okinawatengah/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/okinoerabu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/okinoerabutokunoshima/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/okodia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/okopusem/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/oksitan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/olekha/</loc><priority>0.5</priority></url>
@@ -1103,17 +1303,21 @@
   <url><loc>https://jejaksamawi.my/bahasa/omotikselatan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/omotikutara/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ongbebarat/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/ongota/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/opo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/oroch/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/orochudihe/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/orok/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/oromo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/oroqen/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/oruma/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/oseanik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/oshima/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/oska/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ossetia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/otivoltabaratlaut/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/otivoltabaratteras/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/otoro/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/pacoh/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/pahariasauria/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/paharikumarbhag/</loc><priority>0.5</priority></url>
@@ -1142,6 +1346,8 @@
   <url><loc>https://jejaksamawi.my/bahasa/pear/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/pearik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/pecheneg/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/penange/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/penangik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/perancis/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/permik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/phoenician/</loc><priority>0.5</priority></url>
@@ -1183,6 +1389,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/rajiraute/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/rakhine/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/rapanui/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/rashad/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/rawang/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/rejang/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/romani/</loc><priority>0.5</priority></url>
@@ -1192,6 +1399,8 @@
   <url><loc>https://jejaksamawi.my/bahasa/rotuma/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/rukai/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/rumelia/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/runga/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/rungakibet/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/runik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/runyankole/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/rusia/</loc><priority>0.5</priority></url>
@@ -1246,6 +1455,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/samurbarat/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/samurselatan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/samurtimur/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/sandawe/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/sangir/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/sango/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/sanskritklasik/</loc><priority>0.5</priority></url>
@@ -1281,10 +1491,13 @@
   <url><loc>https://jejaksamawi.my/bahasa/sepanyollama/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/sereer/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/sesotholozi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/seze/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/shabo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/shambala/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/shan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/shanik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/shanikselatan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/shatt/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/shauraseni/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/she/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/sherpa/</loc><priority>0.5</priority></url>
@@ -1296,14 +1509,18 @@
   <url><loc>https://jejaksamawi.my/bahasa/shonaik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/shonateras/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/shor/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/shua/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/shughni/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/shwai/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/shwng/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/siamou/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/siberiaselatan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/sicilia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/sidamo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/sidetik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/sikka/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/sikkim/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/silaik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/silesia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/silte/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/sindhi/</loc><priority>0.5</priority></url>
@@ -1328,6 +1545,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/songhaytimur/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/songhayutara/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/soninke/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/soo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/soqotri/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/sora/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/sorani/</loc><priority>0.5</priority></url>
@@ -1351,6 +1569,12 @@
   <url><loc>https://jejaksamawi.my/bahasa/sundakuno/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/sungaizaireutara/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/supyire/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/surbakhal/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/surma/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/surmabaratdaya/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/surmapastoral/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/surmaselatan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/surmatenggara/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/susu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/svan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/swahili/</loc><priority>0.5</priority></url>
@@ -1359,12 +1583,15 @@
   <url><loc>https://jejaksamawi.my/bahasa/sweden/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/sylheti/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/syriac/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/taa/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/taatimur/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tabasaran/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tabasaranaghullezgi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tachelhit/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tadaksahak/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tagalog/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tagdal/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tagoi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tahiti/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/taibaratdaya/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/taibaratdayap/</loc><priority>0.5</priority></url>
@@ -1375,10 +1602,15 @@
   <url><loc>https://jejaksamawi.my/bahasa/taitengahbaratdaya/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/taiwenma/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tajik/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/talodi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/talysh/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tama/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tamahaq/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tamaik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tamangtimur/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tamasheq/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tamasungor/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tamasungormiisiirii/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tamazight/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tamil/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tamilkannada/</loc><priority>0.5</priority></url>
@@ -1395,6 +1627,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/tarifit/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tarjumo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tasawaq/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tasomitata/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tat/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tatar/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tatarkrimea/</loc><priority>0.5</priority></url>
@@ -1405,12 +1638,18 @@
   <url><loc>https://jejaksamawi.my/bahasa/tay/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tebu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tedaga/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tegali/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tegem/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/telugu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/teluguik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/telugukuno/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/temein/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/temeinik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/temiar/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/temne/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/temoq/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tennet/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tese/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/teso/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tesolotuxomaa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tesoturkana/</loc><priority>0.5</priority></url>
@@ -1429,9 +1668,14 @@
   <url><loc>https://jejaksamawi.my/bahasa/tibetklasik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tigre/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tigrinya/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tima/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/timorbabar/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tindi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tira/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tirmachai/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tirmachaimursi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tiv/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tocho/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/toda/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tokelau/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tokharia/</loc><priority>0.5</priority></url>
@@ -1445,6 +1689,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/tonga/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tongazambia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/toraja/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/torona/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tosk/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tregami/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tsakhur/</loc><priority>0.5</priority></url>
@@ -1455,6 +1700,10 @@
   <url><loc>https://jejaksamawi.my/bahasa/tsezikbarat/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tseziktimur/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tshangla/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tshwa/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tshwaselatan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tshwautara/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tsixa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tsonga/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tsou/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tsouik/</loc><priority>0.5</priority></url>
@@ -1462,11 +1711,13 @@
   <url><loc>https://jejaksamawi.my/bahasa/tswana/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tuareg/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tujiautara/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tulishi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tulu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tuluik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tumbuka/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tumbukasenanyanja/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tumshuq/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tumtum/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tumzabt/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tungus/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tungustengahbarat/</loc><priority>0.5</priority></url>
@@ -1483,6 +1734,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/turkikuno/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/turkmen/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/turoyo/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/tuu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tuva/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tuvalu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/tyap/</loc><priority>0.5</priority></url>
@@ -1493,7 +1745,11 @@
   <url><loc>https://jejaksamawi.my/bahasa/udiaghwan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/udihe/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/udmurt/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/uduk/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ugaritic/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/uidanster/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/uiik/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/uitimur/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ukraine/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ulch/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/ulchaik/</loc><priority>0.5</priority></url>
@@ -1512,6 +1768,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/uzbek/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/uzbekselatan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/uzbekutara/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/vaalorange/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/vai/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/venda/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/venetik/</loc><priority>0.5</priority></url>
@@ -1530,6 +1787,7 @@
   <url><loc>https://jejaksamawi.my/bahasa/wancho/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/wandala/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/waray/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/warnang/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/waselatan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/waxianghua/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/weebassaklao/</loc><priority>0.5</priority></url>
@@ -1540,15 +1798,21 @@
   <url><loc>https://jejaksamawi.my/bahasa/wolio/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/wolof/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/wu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/xam/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/xamtanga/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/xegwi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/xhosa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/xiang/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/xibe/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/xiri/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/xoonbarat/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/yaeyama/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/yaeyamamakro/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/yaghnobi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/yakan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/yami/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/yandaana/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/bahasa/yandabondumtebul/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/yao/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/yap/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/bahasa/yaundefang/</loc><priority>0.5</priority></url>
@@ -2169,6 +2433,8 @@
   <url><loc>https://jejaksamawi.my/tokoh/alibinisamahan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/alihadi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/aliharun/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/alihaydar/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/alihersek/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/alikhali/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/alimahdi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/alimamun/</loc><priority>0.5</priority></url>
@@ -2449,6 +2715,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/ashuruballitfe/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ashusikildingir/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/asidabilis/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/asilhan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/asimaziz/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/asimumar2/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/asinum/</loc><priority>0.5</priority></url>
@@ -2535,6 +2802,8 @@
   <url><loc>https://jejaksamawi.my/tokoh/ay/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/aybak/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ayham/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/aynisahhersek/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/aysehanimdukakin/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/aysehatun/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/aysekaramani/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ayu/</loc><priority>0.5</priority></url>
@@ -3320,6 +3589,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/elonhet/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/elulu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/elymais/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/emirmahmud/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/emisum/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/empressmatilda/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/emrullah/</loc><priority>0.5</priority></url>
@@ -3395,6 +3665,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/ev_basasiri/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ev_belgrad860/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ev_buwaihibaghdad/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/ev_caldiran920/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ev_dimyat618/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ev_dimyat648/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ev_franka490/</loc><priority>0.5</priority></url>
@@ -3406,6 +3677,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/ev_istanbul857/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ev_kepungbaghdad/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ev_khazindar699/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/ev_khilafah923/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ev_khutba567/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ev_konstantinopel1204/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ev_konstantinopel1261/</loc><priority>0.5</priority></url>
@@ -3518,8 +3790,10 @@
   <url><loc>https://jejaksamawi.my/tokoh/fatimahwalid/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/fatimakhassbak/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/fatimatatar/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/fatmakorkut/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/fatmaselim1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/felipe6/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/ferahsadkorkut/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/fihr/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/fihrwalid2/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/filipus/</loc><priority>0.5</priority></url>
@@ -3652,6 +3926,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/hafizarslanshah/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hafsah/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hafsahabdullah/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/hafsaishak/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hafsaselim1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hafsasultan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hafsumar2/</loc><priority>0.5</priority></url>
@@ -3777,6 +4052,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/hawilayoktan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hayanu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hayasumu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/haydarsafawi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hayk/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hayyan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hazaelaram/</loc><priority>0.5</priority></url>
@@ -4086,6 +4362,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/ibrahimhabib/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ibrahiminal/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ibrahimisfandiyar/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/ibrahimishak/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ibrahimiskandar/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ibrahimjhr1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ibrahimkazim/</loc><priority>0.5</priority></url>
@@ -4292,6 +4569,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/ismailibrahim_b/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ismailjhr/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ismailkazim/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/ismailkhwaja/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ismailmamun/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ismailmuqtadir/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ismailmutawakkil/</loc><priority>0.5</priority></url>
@@ -4405,6 +4683,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/judith/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/julbanbarsbay/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jumanahabitalib/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/junayd/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jurhum/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/justinian2/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/juwairiyah/</loc><priority>0.5</priority></url>
@@ -4603,6 +4882,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/kalibum/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/kalkolitik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/kalumum/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/kamersahhersek/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/kamersahselim1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/kamilmuhammad/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/kamilshaban/</loc><priority>0.5</priority></url>
@@ -4722,6 +5002,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/kh_zaid/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/khaba/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/khabebesh/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/khadijabegum/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/khadijah/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/khadijahharun/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/khadijahmustasim/</loc><priority>0.5</priority></url>
@@ -4778,6 +5059,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/khuzaimah/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/khuzaimahhilal/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/khuzestanfath/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/khwajaali/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/khwandnukay/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/khwandsaadat/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/khwandtankiz/</loc><priority>0.5</priority></url>
@@ -5222,6 +5504,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/mahasammata/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mahdi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mahdimuntazar/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/mahdumzadehersek/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mahlail/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mahmudbayezid2/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mahmudghazni/</loc><priority>0.5</priority></url>
@@ -5346,6 +5629,9 @@
   <url><loc>https://jejaksamawi.my/tokoh/mehetabel/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mehmed1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mehmed2/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/mehmeddukakin/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/mehmedsehinsah/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/mehmedyunus/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mehrgarh/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mehtenweskhet/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mehuyael/</loc><priority>0.5</priority></url>
@@ -5543,6 +5829,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/muqtafi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/murad1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/murad2/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/muradahmad/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/muradisfandiyar/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/murrah/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/murrah_k/</loc><priority>0.5</priority></url>
@@ -5562,6 +5849,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/musajaun/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/musajawad/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/musakazim/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/musamahmud/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/musamuhammad/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/musamuktafi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/musamuqtadir/</loc><priority>0.5</priority></url>
@@ -5578,6 +5866,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/muslimhajjaj/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mustadi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mustafabayezid/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/mustafahersek/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mustafamehmed1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mustafamehmed2/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mustain/</loc><priority>0.5</priority></url>
@@ -5823,9 +6112,12 @@
   <url><loc>https://jejaksamawi.my/tokoh/onam/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/orestes/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/orhan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/orhanmahmud/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/orhanmehmed1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/oryxnome/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/osman1/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/osmanalemsah/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/osmandukakin/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/osochor/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/osorkon1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/osorkon2/</loc><priority>0.5</priority></url>
@@ -5924,6 +6216,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/pippin2/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/pippin3/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/piramidlegenda/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/piriishak/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/pirimehmed/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/pisidice/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/pisistratus/</loc><priority>0.5</priority></url>
@@ -6335,10 +6628,13 @@
   <url><loc>https://jejaksamawi.my/tokoh/sadahabdullah/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/sadaqahwalid/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/sadbujair/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/sadiishak/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/sadraddin/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/sadullahaksemseddin/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/saduq/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/safaridubays/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/saffah/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/safiaddin/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/safiyyah/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/safiyyahabilas/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/safiyyahmuttalib/</loc><priority>0.5</priority></url>
@@ -6448,6 +6744,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/sealand1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/seba/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/sehinsah/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/sehzadesultanishak/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/seir/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/sekhemkhet/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/selcuksultan/</loc><priority>0.5</priority></url>
@@ -6486,6 +6783,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/shahanshahayyub/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/shahanshahmasud/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/shahanshahsinjar/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/shahismail/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/shahjahan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/shahryagul/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/shahurunuwa/</loc><priority>0.5</priority></url>
@@ -6775,12 +7073,14 @@
   <url><loc>https://jejaksamawi.my/tokoh/tabari/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/tabrimon/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/tacizade/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/tacunnisa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/taduhepa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/tadukhepa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/tagrishdamu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/taharqa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/tahash/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/tahir/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/tahmasb/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/tahmuras/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/tai/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/taiding1/</loc><priority>0.5</priority></url>
