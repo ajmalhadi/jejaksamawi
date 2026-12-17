@@ -2019,7 +2019,7 @@ async function refExtend(){
   const add=(key,n,reg,kind,texts)=>{ ext.set(key,{n,reg,kind}); texts.forEach(t=>{ if(t&&t.trim()) ex.push({key,text:t.trim()}); }); };
   try{ await sgLoad(); SG.forEach(l=>add('B:'+l.id,l.n,'bangsa','B',(l.src||[]).filter(r=>!/^Kad /.test(r)))); }catch(err){ console.error('Rujukan Jadual Bangsa tidak dapat dimuatkan:',err); }
   try{
-    const get=(t,sel)=>fetch(`${SB_URL}/rest/v1/${t}?select=${sel}`,{headers:{apikey:SB_KEY}}).then(r=>{ if(!r.ok) throw new Error(`${t}: HTTP ${r.status}`); return r.json(); });
+    const get=t=>sbAll(t,'id.asc'); // paged: languages is past the API's 1000-row cap
     const [L,R,T,C]=await Promise.all([get('languages','id,name,refs,year_refs'),get('lang_refs','id,citation'),get('lang_traditions','id,name,refs'),get('lang_contacts','from_id,refs')]);
     const cit=[]; R.forEach(r=>{ cit[r.id]=r.citation; });
     const extra={}; C.forEach(c=>{ (extra[c.from_id]=extra[c.from_id]||[]).push(...(c.refs||[])); });
@@ -2513,7 +2513,7 @@ const sg={sel:null,hov:null,built:false,ro:null,reg:''};
 let sgP=null;
 function sgLoad(){
   if(sgP) return sgP;
-  const get=async(t,o)=>{ const r=await fetch(`${SB_URL}/rest/v1/${t}?select=*&order=${o}`,{headers:{apikey:SB_KEY}}); if(!r.ok) throw new Error(`${t}: HTTP ${r.status}`); return r.json(); };
+  const get=(t,o)=>sbAll(t,o); // paged past the API's 1000-row cap
   sgP=Promise.all([get('people_regions','ord.asc'),get('people_groups','ord.asc'),get('peoples','ord.asc'),get('people_phases','people_id.asc,pos.asc'),get('people_links','id.asc')]).then(([R,G,P,H,L])=>{
     SG_REG=R.map(r=>[r.id,r.name]); const rOrd=Object.fromEntries(R.map((r,i)=>[r.id,i]));
     G.sort((a,b)=>rOrd[a.region_id]-rOrd[b.region_id]||a.ord-b.ord); SG_GRP=G.map(g=>[g.id,g.name,g.region_id]);
@@ -2646,15 +2646,18 @@ function ebYr(y){ y=Math.round(y); return y<0?(-y)+' SM':y+' M'; }
 function ebShort(n){ return n.short||n.n; }
 function ebCol(n){ return n.colHex||n.col||'#C9D1DC'; }
 async function ebLoad(){
-  const get=async(t,o)=>{ const r=await fetch(`${SB_URL}/rest/v1/${t}?select=*&order=${o}`,{headers:{apikey:SB_KEY}}); if(!r.ok) throw new Error(`${t}: HTTP ${r.status}`); return r.json(); };
-  const [L,R,C,T]=await Promise.all([get('languages','family.asc,ord.asc'),get('lang_refs','id.asc'),get('lang_contacts','id.asc'),get('lang_traditions','ord.asc')]);
+  // sbAll pages past the API's 1000-row cap (languages > 1000 rows); id.asc keeps the order stable across pages
+  const get=(t,o)=>sbAll(t,o);
+  const [L,R,C,T]=await Promise.all([get('languages','family.asc,ord.asc,id.asc'),get('lang_refs','id.asc'),get('lang_contacts','id.asc'),get('lang_traditions','ord.asc,id.asc')]);
   EB_REFS=[]; R.forEach(r=>{ EB_REFS[r.id]=r.citation; });
   EB=L.map(r=>({id:r.id,p:r.parent_id||undefined,fam:r.family,n:r.name,short:r.short_name,nat:r.native,col:r.colour,y0:r.y0,y1:r.y1,yq:r.year_sourced?'s':'v',yl:r.year_label,ys:r.year_refs||[],
     trunk:r.trunk,dead:r.dead,lit:r.liturgical,disp:r.disputed,stage:r.stage,place:r.place,script:r.script,speakers:r.speakers,status:r.status,notes:r.notes||[],tok:r.tokoh,refs:r.refs||[],geo:r.geo||null,geonote:r.geonote||null}));
   EB_CONTACT=C.map(c=>[c.from_id,c.to_id,c.note,c.refs||[],c.types&&c.types.length?c.types:['loan']]);
   EB_TRAD=T.map(t=>({id:t.id,s:t.short_name,n:t.name,to:t.target_id,tok:t.tokoh,pos:t.pos,txt:t.body,refs:t.refs||[]}));
 }
-function ebTree(){ const by={}; EB.forEach(n=>{ by[n.id]=n; n.kids=[]; }); EB.forEach(n=>{ if(n.p&&by[n.p]) by[n.p].kids.push(n); });
+function ebTree(){ const by={}; EB.forEach(n=>{ by[n.id]=n; n.kids=[]; });
+  for(let cut=1;cut;){ cut=0; EB=EB.filter(n=>{ if(n.p&&!by[n.p]){ console.warn('Evolusi Bahasa: parent not found, skipped',n.id,n.p); delete by[n.id]; cut=1; return false; } return true; }); } // an orphan has no position and would break the whole model
+  EB.forEach(n=>{ if(n.p&&by[n.p]) by[n.p].kids.push(n); });
   eb.by=by; eb.roots=EB.filter(n=>!n.p).sort((a,b)=>ebFamOrd(a.id)-ebFamOrd(b.id)); const dep=(n,d,top,fam)=>{ n.depth=d; n.top=top; n.famRoot=fam; n.kids.forEach(k=>dep(k,d+1,d===0?k:top,fam)); }; eb.roots.forEach(r=>dep(r,0,null,r)); }
 // Geographic layout: x = longitude (west to east), z = latitude (north at the back, south at the front), y = time (upward).
 // Position = the language's own point in the data; groups without one take the mean of their branches; the rest take their parent's point.
