@@ -1247,7 +1247,9 @@ const LANGS={
   ojp:['Jepun Kuno',["Japonik", "Japanesik"],'Glottolog, "Old Japanese" (oldj1239)'],
   jpn:['Jepun',["Japonik", "Japanesik", "Honshu", "Jepun-Taiwan"],'Glottolog, "Japanese" (nucl1643)'],
   ain:['Ainu Hokkaido',["Ainu", "Ainu Hokkaido-Kuril"],'Glottolog, "Hokkaido Ainu" (ainu1240)'],
-  ryu:['Okinawa Tengah',["Japonik", "Ryukyu", "Ryukyu Utara", "Okinawa"],'Glottolog, "Central Okinawan" (cent2126)']
+  ryu:['Okinawa Tengah',["Japonik", "Ryukyu", "Ryukyu Utara", "Okinawa"],'Glottolog, "Central Okinawan" (cent2126)'],
+  zyb:['Zhuang Utara (Yongbei)',["Tai-Kadai", "Kam-Tai", "Daic-Beic", "Daic", "Daic-Sek Utara", "Daic Utara", "Yongnan-Yongbei"],'Glottolog, "Yongbei Zhuang" (yong1276)'],
+  mww:['Hmong Daw',["Hmong-Mien", "Hmongik", "Hmongik Inti-Ho Ne", "Hmongik Inti", "Hmongik Barat", "Chuanqiandian Raya", "Chuanqiandian", "Hmong Vernakular Pertama", "Miao Jauh Barat"],'Glottolog, "Hmong Daw" (hmon1333)'],
 };
 // Group rules: node id -> [nation, language key or null, source, note]. Descendants inherit the nearest rule up the tree.
 const NLG={
@@ -2499,7 +2501,7 @@ function jbInit(){
 // ---------- Sungai Bangsa (peoples as timeline lanes, grouped by world region) ----------
 // Each lane is one people (bangsa). Phases are names or language stages of the same people.
 // Years: negative = SM. fz:'a'|'b'|'ab' marks a fuzzy start/end. kini:true = still exists.
-const SG_FAM={semitik:['Semitik','#E8B04B'],mesir:['Mesir (Afro-Asia)','#F38C75'],berber:['Berber (Afro-Asia)','#C8A27A'],iran:['Iran (Indo-Eropah)','#9CC8FF'],anatolia:['Anatolia (Indo-Eropah)','#7E9CF0'],phrygia:['Phrygia (Indo-Eropah)','#C4A6F0'],armenia:['Armenia (Indo-Eropah)','#B9A4FF'],yunani:['Yunani (Indo-Eropah)','#5FC9D8'],turkik:['Turkik','#FF7A7A'],austronesia:['Austronesia','#FFE17A'],austroasia:['Austroasia','#B9D46A'],hurri:['Hurri-Urartu','#A5DDAF'],mongolik:['Mongolik','#F59AD3'],taikadai:['Tai-Kadai','#4FD1A5'],sinotibet:['Sino-Tibet','#D98A3D'],italik:['Italik (Indo-Eropah)','#E8607F'],kelt:['Kelt (Indo-Eropah)','#5DBB63'],jermanik:['Jermanik (Indo-Eropah)','#3C8DDB'],slavik:['Slavik (Indo-Eropah)','#B07CE0'],uralik:['Uralik','#B5835A'],tungusik:['Tungusik','#7A86FF'],koreanik:['Koreanik','#F7C6E0'],japonik:['Japonik','#F2F2B0'],isolat:['Isolat / tidak terkelas','#9BA7B6']};
+const SG_FAM={semitik:['Semitik','#E8B04B'],mesir:['Mesir (Afro-Asia)','#F38C75'],berber:['Berber (Afro-Asia)','#C8A27A'],iran:['Iran (Indo-Eropah)','#9CC8FF'],anatolia:['Anatolia (Indo-Eropah)','#7E9CF0'],phrygia:['Phrygia (Indo-Eropah)','#C4A6F0'],armenia:['Armenia (Indo-Eropah)','#B9A4FF'],yunani:['Yunani (Indo-Eropah)','#5FC9D8'],turkik:['Turkik','#FF7A7A'],austronesia:['Austronesia','#FFE17A'],austroasia:['Austroasia','#B9D46A'],hurri:['Hurri-Urartu','#A5DDAF'],mongolik:['Mongolik','#F59AD3'],taikadai:['Tai-Kadai','#4FD1A5'],sinotibet:['Sino-Tibet','#D98A3D'],italik:['Italik (Indo-Eropah)','#E8607F'],kelt:['Kelt (Indo-Eropah)','#5DBB63'],jermanik:['Jermanik (Indo-Eropah)','#3C8DDB'],slavik:['Slavik (Indo-Eropah)','#B07CE0'],uralik:['Uralik','#B5835A'],tungusik:['Tungusik','#7A86FF'],koreanik:['Koreanik','#F7C6E0'],japonik:['Japonik','#F2F2B0'],hmongmien:['Hmong-Mien','#E76F51'],isolat:['Isolat / tidak terkelas','#9BA7B6']};
 const SG_LT={serap:['Diserap / digantikan','#9BA7B6',''],pecah:['Bercabang','#DCEB94',''],gabung:['Bergabung / memerintah','#DCEB94','6 3'],bahasa:['Tukar bahasa','#F1BC62','2 3'],dakwaan:['Dakwaan kesinambungan','#C9B8F5','1 4'],pewaris:['Pewaris wilayah','#5FC9D8','8 4']};
 // Lane data lives in Supabase (people_regions, people_groups, peoples, people_phases, people_links); see sgLoad().
 let SG_REG=[], SG_GRP=[], SG=[], SGL=[], sgBy={};
