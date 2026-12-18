@@ -27,13 +27,14 @@ Sheets: Dashboard (formulas only, never type there), Content Planner (one row pe
 and Performance (linked), Workflow, Lists. Read the header row 4 of Content Planner before writing: the
 columns used here are Hook, **Script (Doc)**, **Caption (Claude)**,
 Main Sources, Ustaz Review, Status, the Y/N step ticks (Script, Fact Check, Visual, Voice-over, Final),
-Poster, Video Draf, Video Voiceover, Video Final, Asset / File, Claude Review, Suggestion.
+Poster, Video, Asset / File, Claude Review, Suggestion.
 
 **Tracker = dashboard, Drive = files (since 18 Dec 2026).** Scripts and captions are never typed into
 tracker cells. Each one is a Google Doc in the "Jejak Samawi Database" Drive folder, in its stage folder and
 **series subfolder** (Perkenalan / Generasi Nabi / Siri Ramadan / …), and the cell holds a short
 `=HYPERLINK(...,"📄 Skrip")` / `"💬 Kapsyen"` link. Posters and videos go in `03 Poster` and
-`04 Video › 1 Draf / 2 Voiceover / 3 Final`, also by series, with links in their columns. Folder IDs, file
+`04 Video`, also by series, with links in their columns. **Only final videos go to Drive**: drafts are
+sent in the chat for review and passed to Rusydan by Ajmal outside Drive. Folder IDs, file
 names and the exact steps are in **`references/drive-database.md`**: read it before writing anything.
 Short fields (Hook, Main Sources, Status, ticks, Claude Review) stay as text in the row.
 Once Rusydan has edited a script Doc (Status Voiceover or later), do not change it unless asked; never

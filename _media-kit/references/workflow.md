@@ -29,8 +29,8 @@ pack, two formats); post the carousel on IG and the video on TikTok/Reels on the
 
 ## Hand-offs
 - Claude → Ajmal/Rusydan (step 3): script as a Doc (link in the tracker) and in chat.
-- Files between Ajmal, Rusydan and Claude move only through the Drive database; talk stays in Telegram
-  (see `drive-database.md`).
+- Draft and voiced videos move in the chat and Telegram (Ajmal ↔ Rusydan); only the final video, the
+  script Doc and the caption Doc live in the Drive database (see `drive-database.md`).
 - Claude → Ajmal (step 5): numbered final script with estimated timestamps (see `examples/video-voiceover-scripts.md`)
   plus a draft MP4 or stills so he can feel the pace while recording.
 - Ajmal → Claude (step 7): voice file (m4a/mp3/wav), any changed wording. If he deviated from the
@@ -42,7 +42,7 @@ pack, two formats); post the carousel on IG and the video on TikTok/Reels on the
 - Carousel: `carousel-<slug>/<slug>-<n>.png` + `caption.txt`
 - Video: `jejak-samawi-<key>.mp4`, key = `<NN>-<slug>` (e.g. `14-generasi-1`), caption `caption-<key>.txt`
 - Use the tracker Content ID in the slug when there is one (e.g. `js014-generasi-1`).
-- In Drive, use the names in `drive-database.md` (`JS0XX_video_draf.mp4`, `JS0XX Kapsyen - <title>`, …).
+- In Drive, use the names in `drive-database.md` (`JS0XX_video.mp4` for the final video only, `JS0XX Kapsyen - <title>`, …).
 
 ## Recording tips for Ajmal (give him these with each script)
 - Quiet room, phone about a hand-span from the mouth, calm and clear voice.
