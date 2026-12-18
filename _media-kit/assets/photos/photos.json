@@ -1,0 +1,62 @@
+{
+ "nile": {
+  "file": "met-283148-nile-thebes.jpg",
+  "met_id": 283148,
+  "title": "[The Nile in front of the Theban Hills]",
+  "artist": "John Beasley Greene",
+  "date": "1853–54",
+  "credit_bm": "John Beasley Greene, Sungai Nil dan bukit Thebes, 1853–54",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/283148"
+ },
+ "giza": {
+  "file": "met-286141-giza.jpg",
+  "met_id": 286141,
+  "title": "The Great Pyramid and The Great Sphinx",
+  "artist": "Francis Frith",
+  "date": "1858",
+  "credit_bm": "Francis Frith, Piramid Besar dan Sphinx, Giza, 1858",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/286141"
+ },
+ "sinai": {
+  "file": "met-260957-sinai.jpg",
+  "met_id": 260957,
+  "title": "The Written Valley, Sinai",
+  "artist": "Francis Frith",
+  "date": "ca. 1857",
+  "credit_bm": "Francis Frith, The Written Valley, Sinai, c. 1857",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/260957"
+ },
+ "kufic": {
+  "file": "met-453579-quran-folio.jpg",
+  "met_id": 453579,
+  "title": "Folio from a Qur'an Manuscript",
+  "artist": "",
+  "date": "second half 8th century",
+  "credit_bm": "Folio mushaf al-Quran, abad ke-8",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/453579"
+ },
+ "blue": {
+  "file": "met-454662-blue-quran.jpg",
+  "met_id": 454662,
+  "title": "Folio from the \"Blue Qur'an\"",
+  "artist": "",
+  "date": "second half 9th–mid-10th century",
+  "credit_bm": "Folio “Blue Qur'an”, abad ke-9 hingga ke-10",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/454662"
+ }
+}

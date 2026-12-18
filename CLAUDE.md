@@ -10,6 +10,8 @@ Before any work, read:
 3. The department file for the task: `07-media.md`, `08-impact.md` or
    `09-developer.md` (Research uses `02`–`04`)
 
-Only Brain writes to Supabase or this repo.
+Only Brain writes to Supabase or this repo. This repo is the single source of
+truth: rules in `_rulebook/`, the media kit in `_media-kit/`. If AI tools are
+unavailable, see `_rulebook/10-without-ai.md`.
 
 Talk to Ajmal in Bahasa Malaysia. Code, comments and repo files in English.

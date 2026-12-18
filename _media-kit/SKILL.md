@@ -1,0 +1,88 @@
+---
+name: "jejak-samawi-poster"
+description: "Use when Ajmal asks for any Jejak Samawi social content (poster, IG carousel, Threads cover, TikTok/Reels video, caption or voice-over script). Built in Claude with the bundled kit; never Canva."
+---
+
+# Jejak Samawi content kit
+
+Everything for @jejaksamawi social content is made **inside Claude** with the bundled
+Python kit: posters/carousels as PNG (SVG → cairosvg) and short videos as MP4 (cairo →
+ffmpeg). **Do not use Canva** for any part of it (Ajmal's decision, 17 Dec 2026).
+
+The Duet work of 15–17 Dec 2026 (6 carousels, Threads cover, 6 videos) is the approved
+baseline. Match its look, then make each new piece *better*: use `references/ideas.md`
+for fresh formats, hooks and design upgrades. The baseline is a floor, not a ceiling.
+
+## Who does what (fixed)
+- **Claude**: research and fact-check (sources first), **drafts the script** (or slide copy), builds visuals,
+  syncs the video to Ajmal's voice, **writes the caption + hashtags**, runs QA, and **saves both as Google Docs in the Drive database, linked from the tracker**.
+- **Ajmal**: picks the topic, **reviews the draft and writes his own final script**, records the voice-over
+  himself, approves, uploads. His final script (not Claude's draft) is what goes into the video and subtitles.
+- Never post anything; Ajmal uploads.
+
+## Content tracker (Google Sheets, single source of truth)
+"Jejak Samawi Content Tracker", id `1oLUmo_H5GPbFHnUEral-2g6L7eEbwqUXfnwDOZeWDC4` (Google Sheets connector).
+Sheets: Dashboard (formulas only, never type there), Content Planner (one row per item), Editorial Calendar
+and Performance (linked), Workflow, Lists. Read the header row 4 of Content Planner before writing: the
+columns used here are Hook, **Script Draft (Claude)**, **Script Final (Ajmal)**, **Caption (Claude)**,
+Main Sources, Ustaz Review, Status, the Y/N step ticks (Script, Fact Check, Visual, Voice-over, Final),
+Poster, Video Draf, Video Voiceover, Video Final, Asset / File, Claude Review, Suggestion.
+
+**Tracker = dashboard, Drive = files (since 18 Dec 2026).** Scripts and captions are never typed into
+tracker cells. Each one is a Google Doc in the "Jejak Samawi Database" Drive folder, in its stage folder and
+**series subfolder** (Perkenalan / Generasi Nabi / Siri Ramadan / …), and the cell holds a short
+`=HYPERLINK(...,"📄 Skrip")` / `"💬 Kapsyen"` link. Posters and videos go in `03 Poster` and
+`04 Video › 1 Draf / 2 Voiceover / 3 Final`, also by series, with links in their columns. Folder IDs, file
+names and the exact steps are in **`references/drive-database.md`**: read it before writing anything.
+Short fields (Hook, Main Sources, Status, ticks, Claude Review) stay as text in the row.
+Never overwrite Script Final or Published URL. When Ajmal's final script differs from the draft, build the
+video from Script Final.
+
+## Start every job
+0. Attach the repo `ajmalhadi/jejaksamawi` (`add_repo`, access `push`) and read `_rulebook/07-media.md`: Media roles, the Media checklist, and the standing rule that every new fact passing the Research Auditor is added to Supabase by Brain **before posting** (new figure → node with five basics; extra fact → note on the existing card; story detail → not added; contradiction → ask Ajmal). Report rows added (before → after).
+1. Read `references/content-rules.md` (non-negotiable rules), `references/brand.md` and `references/drive-database.md`.
+2. Run setup once per session: `bash scripts/setup.sh` (installs deps, registers bundled fonts).
+3. Look at the matching gallery sheet in `assets/gallery/` so the output matches the approved look.
+4. Follow `references/workflow.md` for the step order and the tracker status to report.
+
+## Pick the format
+| Ask | Build with | Guide |
+|---|---|---|
+| IG carousel / poster (1080×1350) | `scripts/poster/jslib.py` (copy `template_carousel.py`) | `references/poster-guide.md` |
+| Threads cover 4:5 / profile banner 3000×1000 | `build_threads_cover.py`, `build_threads_banner.py` | poster-guide |
+| TikTok / Reels / Threads video (1080×1920) | `scripts/video/` (`scripts.py` + scenes → `render.py` → `mix.py`) | `references/video-guide.md` |
+| **Story video: Generasi Nabi and any story/educational video** | `scripts/video/scenes_story.py` (copy `scenes_js014.py`), photos via `find_photos.py` | **`references/story-video-template.md`** |
+| Caption, hook, hashtags | `examples/captions/` as models | `references/ideas.md` |
+| New idea / series / design upgrade | — | `references/ideas.md` |
+
+## Story-video template (default for Generasi Nabi)
+Ajmal approved the JS014 look on 17 Dec 2026 and made it the template for the Generasi Nabi series:
+real public-domain photos of the places and early Qur'an manuscripts as photo cards (credit on screen),
+ayah cards with shaped Arabic + BM translation + source chip, kinetic type for hook/climax/closer,
+**no burnt-in subtitles**, no faces or figures. Read `references/story-video-template.md` before any
+Generasi Nabi episode and build from `scenes_story.py`.
+
+## Video with Ajmal's voice (core loop)
+1. Claude writes the **draft script** as numbered lines (one line ≈ one scene; feature videos 8–13 lines / 45–85 s, story videos per the template), saves it as a Doc in the
+   Drive database and links it in the tracker (Script Draft), with the caption Doc likewise, and sends it to Ajmal (format: `examples/video-voiceover-scripts.md`).
+2. Ajmal reviews and writes his **final script** (tracker: Script Final). Put those final lines in `scripts.py`.
+3. Render a **draft** with estimated timing so he can see it while recording (optional).
+4. When his recording arrives: `python3 voice_timing.py voice.m4a <key> timing.json` →
+   `python3 render.py <key> --timing timing.json` → `python3 mix.py <key> voice.m4a`.
+5. QA stills, then send the MP4 + caption.
+
+## Always before delivering
+- Open every PNG / 4–6 video stills with Read and check: logo top-left, counter pill, nothing overlapping,
+  headline line 2 lime, text inside safe zones, Arabic shaped correctly, source pills correct.
+- Re-read every fact against its source; list anything unverified as an exclusion in the report.
+- Send files with SendUserFile (carousel PNGs + caption.txt, or MP4 + caption). Report in Bahasa Malaysia.
+- Update the tracker row: links to the Script Draft and Caption Docs (and Poster / Video once Ajmal has uploaded
+  them to Drive), Main Sources, Status and step ticks.
+
+## Files
+- `references/` brand, content rules, workflow, Drive database (folder IDs + linking), poster guide, video guide, idea bank
+- `scripts/poster/` jslib engine, template, the 5 Duet builders (reproduce the baseline exactly)
+- `scripts/video/` render engine (kit, scenes, worlds, music, render, mix, voice_timing)
+- `assets/` fonts (Plus Jakarta Sans, Lora, Amiri; OFL), logo, world borders, gallery of approved work,
+  `photos/` (CC0 photos + `photos.json` registry with credits)
+- `examples/` captions of every baseline piece, voice-over scripts with timing

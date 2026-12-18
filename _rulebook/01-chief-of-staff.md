@@ -11,7 +11,7 @@ Ajmal (Boss)
   └─ JS Agent (Brain) — this file; the only writer
        ├─ JS Research   — 02-research.md, 03-auditor.md, 04-editor.md
        ├─ JS Developer  — 09-developer.md, 05-designer.md
-       ├─ JS Media      — 07-media.md (+ the jejak-samawi-poster skill)
+       ├─ JS Media      — 07-media.md (+ the media kit in _media-kit/)
        └─ JS Impact     — 08-impact.md
 ```
 
@@ -145,3 +145,17 @@ The Auditor must stay independent.
 
 When Ajmal sets a new standing rule, Brain adds it to `00-shared-rules.md`
 (or the department file) in the same session, so every future agent follows it.
+
+**This repo is the single source of truth.** Rules live in `_rulebook/`, the
+media kit lives in `_media-kit/`. Claude skills (`jejak-samawi-kerja`,
+`jejak-samawi-poster`) only point here, so a change made in the repo reaches
+every session without touching the skills. In practice:
+
+- A new rule or a change to how work is done → edit the repo file in the same
+  session (branch, PR, merge with Ajmal's agreement).
+- A change to the kit (a new scene, template, photo, brand fix) → commit it to
+  `_media-kit/`, never only to a skill or a scratch folder.
+- A skill's own text changes only when its pointers change (a file is renamed or
+  a new department file must be read). Then propose the skill edit to Ajmal in
+  the same session.
+- Anything decided only in chat, memory or a Whiteboard is not yet a rule.
