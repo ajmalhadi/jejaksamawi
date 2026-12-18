@@ -15,6 +15,7 @@ is and how a person does the work by hand.
 | Rules | `_rulebook/` | this repo |
 | Media kit | `_media-kit/` (canonical copy) | this repo |
 | Content plan and performance | "Jejak Samawi Content Tracker" (Google Sheets) | Ajmal (Google) |
+| Content files (scripts, captions, posters, videos) | Drive folder "Jejak Samawi Database", by stage and series (`_media-kit/references/drive-database.md`) | jejaksamawi@gmail.com |
 | Analytics | GoatCounter, `jejaksamawi.goatcounter.com` | Ajmal |
 
 Things that live only inside Claude (chats, memory, Whiteboards, artifacts) are
@@ -45,7 +46,8 @@ written into this rulebook the same day.
 - **Without code**: use any video editor (e.g. CapCut). Match the brand in
   `_media-kit/references/brand.md` (colours, fonts in `_media-kit/assets/fonts`,
   the JS logo) and the rules in `_media-kit/references/content-rules.md`.
-- Keep using the Content Tracker the same way.
+- Keep using the Content Tracker the same way: files in the Drive database,
+  links in the tracker.
 
 ## Restore the data
 

@@ -15,7 +15,7 @@ for fresh formats, hooks and design upgrades. The baseline is a floor, not a cei
 
 ## Who does what (fixed)
 - **Claude**: research and fact-check (sources first), **drafts the script** (or slide copy), builds visuals,
-  syncs the video to Ajmal's voice, **writes the caption + hashtags**, runs QA, and **writes both into the tracker**.
+  syncs the video to Ajmal's voice, **writes the caption + hashtags**, runs QA, and **saves both as Google Docs in the Drive database, linked from the tracker**.
 - **Ajmal**: picks the topic, **reviews the draft and writes his own final script**, records the voice-over
   himself, approves, uploads. His final script (not Claude's draft) is what goes into the video and subtitles.
 - Never post anything; Ajmal uploads.
@@ -26,13 +26,21 @@ Sheets: Dashboard (formulas only, never type there), Content Planner (one row pe
 and Performance (linked), Workflow, Lists. Read the header row 4 of Content Planner before writing: the
 columns used here are Hook, **Script Draft (Claude)**, **Script Final (Ajmal)**, **Caption (Claude)**,
 Main Sources, Ustaz Review, Status, the Y/N step ticks (Script, Fact Check, Visual, Voice-over, Final),
-Asset / File, Claude Review, Suggestion. Every time a piece is drafted or finished, write the script draft,
-caption, sources, asset file name and status into its row. Never overwrite Script Final or Published URL.
-When Ajmal's final script differs from the draft, build the video from Script Final.
+Poster, Video Draf, Video Voiceover, Video Final, Asset / File, Claude Review, Suggestion.
+
+**Tracker = dashboard, Drive = files (since 18 Dec 2026).** Scripts and captions are never typed into
+tracker cells. Each one is a Google Doc in the "Jejak Samawi Database" Drive folder, in its stage folder and
+**series subfolder** (Perkenalan / Generasi Nabi / Siri Ramadan / …), and the cell holds a short
+`=HYPERLINK(...,"📄 Skrip")` / `"💬 Kapsyen"` link. Posters and videos go in `03 Poster` and
+`04 Video › 1 Draf / 2 Voiceover / 3 Final`, also by series, with links in their columns. Folder IDs, file
+names and the exact steps are in **`references/drive-database.md`**: read it before writing anything.
+Short fields (Hook, Main Sources, Status, ticks, Claude Review) stay as text in the row.
+Never overwrite Script Final or Published URL. When Ajmal's final script differs from the draft, build the
+video from Script Final.
 
 ## Start every job
 0. Attach the repo `ajmalhadi/jejaksamawi` (`add_repo`, access `push`) and read `_rulebook/07-media.md`: Media roles, the Media checklist, and the standing rule that every new fact passing the Research Auditor is added to Supabase by Brain **before posting** (new figure → node with five basics; extra fact → note on the existing card; story detail → not added; contradiction → ask Ajmal). Report rows added (before → after).
-1. Read `references/content-rules.md` (non-negotiable rules) and `references/brand.md`.
+1. Read `references/content-rules.md` (non-negotiable rules), `references/brand.md` and `references/drive-database.md`.
 2. Run setup once per session: `bash scripts/setup.sh` (installs deps, registers bundled fonts).
 3. Look at the matching gallery sheet in `assets/gallery/` so the output matches the approved look.
 4. Follow `references/workflow.md` for the step order and the tracker status to report.
@@ -55,8 +63,8 @@ ayah cards with shaped Arabic + BM translation + source chip, kinetic type for h
 Generasi Nabi episode and build from `scenes_story.py`.
 
 ## Video with Ajmal's voice (core loop)
-1. Claude writes the **draft script** as numbered lines (one line ≈ one scene; feature videos 8–13 lines / 45–85 s, story videos per the template), puts it in the
-   tracker (Script Draft) with the caption, and sends it to Ajmal (format: `examples/video-voiceover-scripts.md`).
+1. Claude writes the **draft script** as numbered lines (one line ≈ one scene; feature videos 8–13 lines / 45–85 s, story videos per the template), saves it as a Doc in the
+   Drive database and links it in the tracker (Script Draft), with the caption Doc likewise, and sends it to Ajmal (format: `examples/video-voiceover-scripts.md`).
 2. Ajmal reviews and writes his **final script** (tracker: Script Final). Put those final lines in `scripts.py`.
 3. Render a **draft** with estimated timing so he can see it while recording (optional).
 4. When his recording arrives: `python3 voice_timing.py voice.m4a <key> timing.json` →
@@ -68,10 +76,11 @@ Generasi Nabi episode and build from `scenes_story.py`.
   headline line 2 lime, text inside safe zones, Arabic shaped correctly, source pills correct.
 - Re-read every fact against its source; list anything unverified as an exclusion in the report.
 - Send files with SendUserFile (carousel PNGs + caption.txt, or MP4 + caption). Report in Bahasa Malaysia.
-- Update the tracker row: Caption, Script Draft, Main Sources, Asset / File, Status and step ticks.
+- Update the tracker row: links to the Script Draft and Caption Docs (and Poster / Video once Ajmal has uploaded
+  them to Drive), Main Sources, Status and step ticks.
 
 ## Files
-- `references/` brand, content rules, workflow, poster guide, video guide, idea bank
+- `references/` brand, content rules, workflow, Drive database (folder IDs + linking), poster guide, video guide, idea bank
 - `scripts/poster/` jslib engine, template, the 5 Duet builders (reproduce the baseline exactly)
 - `scripts/video/` render engine (kit, scenes, worlds, music, render, mix, voice_timing)
 - `assets/` fonts (Plus Jakarta Sans, Lora, Amiri; OFL), logo, world borders, gallery of approved work,

@@ -40,7 +40,7 @@ Show the human side and the lesson.
 Title card: `("Generasi Nabi", "Zaman N: <tajuk>")`, pill `"Generasi Nabi"`, art = a faint manuscript
 photo (see `art_js014`).
 
-## Script format (tracker: Script Draft)
+## Script format (Doc in Drive, linked in tracker: Script Draft)
 ```
 SKRIP DRAF (Claude, <tarikh>) · anggaran X min Y s. Nada …; jeda ~1 s antara baris.
 
@@ -78,5 +78,5 @@ python3 render.py <key> && python3 mix.py <key>              # draft (music only
 python3 voice_timing.py voice.m4a <key> timing.json && python3 render.py <key> --timing timing.json && python3 mix.py <key> voice.m4a
 ```
 A 2.5-min video renders in about 2.5 min here. Send: draft MP4, numbered VO script with the draft's
-timestamps (from `build/<key>/timeline.json`), caption. Update the tracker row (Script Draft, Caption,
-Main Sources, Visual = Y, Asset / File, Claude Review with photo credits).
+timestamps (from `build/<key>/timeline.json`), caption. Update the tracker row (Script Draft and Caption
+as Doc links per `drive-database.md`, Main Sources, Visual = Y, Claude Review with photo credits).

@@ -70,15 +70,17 @@ added to Supabase, so the cards on jejaksamawi.my stay in step with the content.
 
 - Ajmal picks the topic and series, writes the **final script** (tracker:
   *Script Final*), records the voice-over, approves and uploads.
-- Claude drafts, builds, syncs, checks, writes the caption and updates the
-  tracker. The video is always built from *Script Final*, never from the draft.
+- Claude drafts, builds, syncs, checks, writes the caption, saves script and
+  caption as Docs in the Drive database and links them in the tracker. The
+  tracker is the dashboard; Drive holds the files. The video is always built from *Script Final*, never from the draft.
 
 ## Batch flow
 
 ```
 1. Plan       — HOD: series, 5–7 items, dates from the calendar; wait for "proceed"
 2. Research   — facts from Supabase + new facts with sources
-3. Script     — Idea & Skrip: draft script/copy + caption → tracker
+3. Script     — Idea & Skrip: draft script/copy + caption → Docs in the Drive
+                database (series folder), linked in the tracker
 4. Audit      — new facts only → Research Auditor; sensitive → ustaz flag
 5. Ajmal      — writes Script Final, records voice-over
 6. Build      — Video / Infografik from Script Final
@@ -112,7 +114,8 @@ Brand and build
 
 Publishing
 - [ ] File names follow the kit's naming
-- [ ] Tracker row: Script Draft, Caption, Main Sources, Asset / File, Status, step ticks
+- [ ] Script and caption are Docs in the right Drive series folder (`_media-kit/references/drive-database.md`)
+- [ ] Tracker row: Script Draft and Caption links, Poster/Video links once uploaded, Main Sources, Status, step ticks
 - [ ] *Script Final* and *Published URL* never overwritten
 
 An item that fails any box goes back to its role once. If it still fails, it is
