@@ -54,6 +54,9 @@ async function sb(path: string, init: RequestInit = {}) {
 
 async function upsert(table: string, rows: unknown[], conflict: string) {
   if (!rows.length) return;
+  // PostgREST bulk inserts need every object to have the same keys.
+  const keys = [...new Set(rows.flatMap((r) => Object.keys(r as object)))];
+  rows = rows.map((r: any) => Object.fromEntries(keys.map((k) => [k, r[k] ?? null])));
   await sb(`${table}?on_conflict=${conflict}`, {
     method: 'POST',
     headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
