@@ -50,6 +50,12 @@ Jadual Bangsa and the Rujukan tab):
   locators.
 - The Evolusi Bahasa tab has no separate reference panel under the branch list;
   its sources are listed in the Rujukan tab.
+- Scripture is written short: `QS <surah> <ayat>` (Quran, source 28) and the book
+  and verse alone (Bible, source 32). The year is kept in `sources.year` and shown
+  only in the Rujukan tab, not in the card citation.
+- The stored `citation` text is generated from the fields by `cite_text()` in
+  `.github/scripts/build_pages.py`; regenerate it from there after changing a
+  source or locator, never edit the text by hand.
 
 ## 2. Every card has five basics
 

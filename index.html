@@ -307,6 +307,12 @@ html.app-mode .nrefresh{display:inline-flex}
 .rlocd>summary::before{content:"▸ ";}
 .rlocd[open]>summary::before{content:"▾ ";}
 .rlocd .rlocs{max-height:320px;overflow:auto}
+.rlist .ry{color:var(--muted);font-size:12.5px}
+.rcites{list-style:none;margin:4px 0 0;padding:0;max-height:360px;overflow:auto}
+.rlist .rcites li{display:block;padding:2px 0 2px 10px;border:0;border-left:2px solid var(--line);margin:2px 0;font-size:12.5px;line-height:1.5}
+.rlist .rcites li.hit{background:rgba(220,235,148,.14);border-left-color:var(--lime);border-radius:0 4px 4px 0}
+.rcites .rnode+.rloc::before{content:"— ";color:var(--muted)}
+.rcites .rloc{color:var(--ink-2)}
 .rjump{background:none;border:0;padding:0 2px;font:inherit;font-size:11.5px;font-weight:700;color:#9CC8FF;cursor:pointer;white-space:nowrap}
 .rjump:hover{color:var(--ink)}
 .refwarn{margin-top:14px;font-size:12.5px;color:var(--muted);border-left:3px solid var(--line);padding:4px 0 4px 12px}
@@ -1063,7 +1069,8 @@ const GEOSET=D.GEOSET;
 const P=D.P;
 const REFSRC=D.REFSRC||[], REFLOC=D.REFLOC||[], SOURCES=D.SOURCES||{};
 // Display label of a work: "Author, Title" (scripture handled separately in the Rujukan tab).
-const srcLabel=sid=>{ const s=SOURCES[sid]; return s?(s.author?s.author+', ':'')+s.title:''; };
+// Work label in the Rujukan tab: Pengarang, Tajuk, Penerbit/Jurnal (the card citation adds the locator).
+const srcLabel=sid=>{ const s=SOURCES[sid]; return s?[s.author,s.title,s.publisher].filter(Boolean).join(', '):''; };
 P.forEach(p=>{ p.refIds=(p.refs||[]).filter(i=>REFLIST[i]!=null); p.refs=p.refIds.map(i=>REFLIST[i]); if(p.gs!=null){ const g=GEOSET[p.gs]; p.geo=g[0]; if(g[1]!=null) p.geonote=g[1]; delete p.gs; } });
 // Kumpulan 2 (Nov 2026): sourced years for cards that had no "Tahun / tempoh" field. [text, source]
 const YRX={
@@ -1731,7 +1738,7 @@ function show(id){
     ${p.views?`<h4 class="vh">Pandangan tiga tradisi &amp; kajian</h4>${Object.entries(p.views).map(([k,v])=>`<div class="ln" style="border-color:${vcol[k]}"><h4 style="color:${vcol[k]}">${k}</h4><p>${esc(v)}</p></div>`).join('')}`:''}
     ${geoMap(p)}
     <h4 class="vh">Rujukan</h4><ul class="drefs">${p.refIds.map(i=>{ const sid=REFSRC[i], s=SOURCES[sid];
-      return `<li>${esc(REFLIST[i])}${s&&!/^Lihat /.test(REFLIST[i])?` <button type="button" class="rjump" data-sid="${sid}" data-rid="${i}" title="Lihat karya ini dalam tab Rujukan">karya ↗</button>`:''}</li>`; }).join('')}</ul>
+      return `<li>${esc(REFLIST[i])}${s&&!/^Lihat /.test(REFLIST[i])?` <button type="button" class="rjump" data-sid="${sid}" data-rid="${i}" data-card="${esc(id)}" title="Lihat karya ini dalam tab Rujukan">karya ↗</button>`:''}</li>`; }).join('')}</ul>
     <div class="ctl" style="margin-top:14px"><button class="ghost" id="gprev" ${idx<=0?'disabled':''}>◀ Sebelum</button><button id="gnext" ${idx<0||idx>=ORDER.length-1?'disabled':''}>Seterusnya ▶</button><button class="ghost gshare" type="button" data-id="${esc(id)}" data-n="${esc(p.n)}">Kongsi tokoh</button></div>
   </div>`;
   document.querySelectorAll('#gdetail .phbox').forEach(b=>phPaint(b));
@@ -2056,58 +2063,59 @@ const citer=i=>REFEXT.get(i)||{n:NODEBYID.get(i).n,reg:regOf(i),kind:'t'};
 const REFS=[]; let allRefs=0;
 function refBuild(){
   REFS.length=0; RGROUPS.forEach(g=>REFS.push({...g,items:[]}));
-  // 1. Collect every reference cited by tree nodes (placeholders skipped).
-  //    Works from the sources table are grouped into one row per work, with the cited
-  //    locators (volume, entry, page) listed inside; scripture is handled in step 3.
+  // Each item keeps a map: citing card -> the locators that card cites (volume, entry, page, verse).
+  const addCite=(m,key,loc)=>{ let x=m.get(key); if(!x){ x=new Set(); m.set(key,x); } if(loc) x.add(loc); };
+  // 1. Works from the sources table: one row per work, for tokoh, bahasa and bangsa cards alike.
+  //    Scripture is handled in step 3; citations without a work record stay as plain text.
   const raw=new Map(), works=new Map();
-  P.forEach(p=>(p.refIds||[]).forEach(i=>{ const r=REFLIST[i]; if(/^Lihat /.test(r)) return;
-    const sid=REFSRC[i], s=SOURCES[sid], t=refType(r);
+  const addRef=(key,text,sid,loc)=>{ if(!text||/^Lihat /.test(text)) return;
+    const s=SOURCES[sid], t=refType(text);
     if(s && t!=='quran' && t!=='bible'){
-      let w=works.get(sid); if(!w){ w={sid,cites:[],locs:new Set(),ids:new Set()}; works.set(sid,w); }
-      w.cites.push(r); if(REFLOC[i]) w.locs.add(REFLOC[i]); w.ids.add(p.id); return; }
-    if(!raw.has(r)) raw.set(r,new Set()); raw.get(r).add(p.id); }));
-  // 1b. References cited by language and people cards (plain citation text).
-  REFEXTRA.forEach(({key,text})=>{ if(!raw.has(text)) raw.set(text,new Set()); raw.get(text).add(key); });
-  // 2. Merge spelling variants of the same reference (refs without a work record).
+      let w=works.get(sid); if(!w){ w={sid,cites:[],by:new Map()}; works.set(sid,w); }
+      w.cites.push(text); addCite(w.by,key,loc); return; }
+    if(!raw.has(text)) raw.set(text,new Map()); addCite(raw.get(text),key,null); };
+  P.forEach(p=>(p.refIds||[]).forEach(i=>addRef(p.id,REFLIST[i],REFSRC[i],REFLOC[i])));
+  REFEXTRA.forEach(({key,text,sid,loc})=>addRef(key,text,sid,loc));
+  // 2. Merge spelling variants of the same plain-text reference.
   const merged=new Map();
-  raw.forEach((ids,r)=>{ const k=normRef(r); let e=merged.get(k);
-    if(!e){ e={text:r,ids:new Set()}; merged.set(k,e); } else if(r.length>e.text.length) e.text=r;
-    ids.forEach(i=>e.ids.add(i)); });
-  // 3. Scripture: one row per surah / book, with the cited verses listed inside.
+  raw.forEach((by,r)=>{ const k=normRef(r); let e=merged.get(k);
+    if(!e){ e={text:r,by:new Map()}; merged.set(k,e); } else if(r.length>e.text.length) e.text=r;
+    by.forEach((v,key)=>addCite(e.by,key,null)); });
+  // 3. Scripture: one row per surah / book, with the verses each card cites.
   const scr=new Map();
-  const addScr=(type,key,label,order,verse,ids)=>{ const k=type+'|'+key; let e=scr.get(k);
-    if(!e){ e={type,label,order,verses:new Set(),ids:new Set()}; scr.set(k,e); }
-    if(verse) e.verses.add(verse); ids.forEach(i=>e.ids.add(i)); };
+  const addScr=(type,key,label,order,verse,by)=>{ const k=type+'|'+key; let e=scr.get(k);
+    if(!e){ e={type,label,order,by:new Map()}; scr.set(k,e); }
+    by.forEach((v,card)=>addCite(e.by,card,verse)); };
   const items=[];
   merged.forEach(e=>{
     const type=refType(e.text);
     if(type==='quran'){
       e.text.split(/;\s*/).forEach(part=>{ part=part.replace(/^(QS|Surah)\s+/,'');
         const m=part.match(/^(.*?)\s*(\d+)(?::(.+))?$/);
-        if(!m){ addScr('quran',part,'QS '+part,999,'',e.ids); return; }
+        if(!m){ addScr('quran',part,'QS '+part,999,'',e.by); return; }
         const name=m[1].trim(), no=+m[2];
-        addScr('quran',no,(name?'QS '+name:'QS')+' ('+no+')',no,m[3]?no+':'+m[3]:'',e.ids); });
+        addScr('quran',no,(name?'QS '+name:'QS')+' ('+no+')',no,m[3]?no+':'+m[3]:'',e.by); });
       return; }
     if(type==='bible'){ let book=null;
       e.text.replace(/^Kitab /,'').split(/;\s*/).forEach(part=>{ const b=bibleBook(part.replace(/^Kitab /,'')); let v=part;
         if(b){ book=b; v=part.replace(/^Kitab /,'').replace(/^([123] )?\S+(?: Para Rasul| Agung)?\s*/,''); }
         if(!book) return;
-        addScr('bible',book,book,BIBLE_BOOKS.indexOf(book),v.trim(),e.ids); });
+        addScr('bible',book,book,BIBLE_BOOKS.indexOf(book),v.trim(),e.by); });
       return; }
-    items.push({text:e.text,sub:'',ids:e.ids,type});
+    items.push({text:e.text,by:e.by,type});
   });
   works.forEach(w=>{
     // Group type: majority vote of the classifier over the work's citations.
     const tc={}; w.cites.forEach(c=>{ const t=refType(c); tc[t]=(tc[t]||0)+1; });
     const type=Object.entries(tc).sort((a,b)=>b[1]-a[1])[0][0];
-    const locs=[...w.locs].sort((a,b)=>a.localeCompare(b,'ms',{numeric:true}));
-    items.push({text:w.locs.size?srcLabel(w.sid):w.cites[0],sub:'',locs,ids:w.ids,type,sid:w.sid});
+    items.push({text:srcLabel(w.sid)||w.cites[0],year:(SOURCES[w.sid]||{}).year||'',by:w.by,type,sid:w.sid});
   });
   const vkey=v=>{ const m=v.match(/(\d+)(?::(\d+))?/); return m?(+m[1])*10000+(+(m[2]||0)):1e9; };
-  scr.forEach(e=>items.push({text:e.label,sub:[...e.verses].sort((a,b)=>vkey(a)-vkey(b)||a.localeCompare(b)).join(' · '),ids:e.ids,type:e.type,order:e.order}));
+  scr.forEach(e=>{ e.by.forEach((v,k)=>e.by.set(k,new Set([...v].sort((a,b)=>vkey(a)-vkey(b)||a.localeCompare(b))))); items.push({text:e.label,by:e.by,type:e.type,order:e.order}); });
   // 4. Attach civilisation tags (from the tree branch of each citing node) and file into groups.
-  items.forEach(it=>{ it.regs=new Set([...it.ids].map(i=>citer(i).reg));
+  items.forEach(it=>{ it.ids=new Set(it.by.keys()); it.regs=new Set([...it.ids].map(i=>citer(i).reg));
     it.names=[...it.ids].map(i=>citer(i).n).join(' ');
+    it.locstr=[...it.by.values()].flatMap(v=>[...v]).join(' ');
     REFS.find(g=>g.k===it.type).items.push(it); });
   REFS.forEach(g=>g.items.sort((a,b)=>(a.order!=null&&b.order!=null)?a.order-b.order:a.text.localeCompare(b.text)));
   for(let k=REFS.length-1;k>=0;k--) if(!REFS[k].items.length) REFS.splice(k,1);
@@ -2115,7 +2123,7 @@ function refBuild(){
   allRefs=REFS.reduce((a,g)=>a+g.items.length,0);
   const cnt={t:0,L:0,B:0}; new Set(REFS.flatMap(g=>g.items.flatMap(it=>[...it.ids]))).forEach(i=>cnt[citer(i).kind]++);
   const who=['t','L','B'].filter(k=>cnt[k]).map(k=>`${cnt[k]} ${REFKIND[k]}`);
-  document.getElementById('refsub').textContent=`${allRefs} sumber dalam ${REFS.length} kumpulan, dipetik oleh ${who.length>1?who.slice(0,-1).join(', ')+' dan '+who[who.length-1]:who[0]}. Ayat al-Quran dan Bible disatukan ikut surah dan kitab; rujukan lain disatukan ikut karya, dengan jilid, entri atau halaman yang dipetik disenaraikan di dalamnya.`;
+  document.getElementById('refsub').textContent=`${allRefs} sumber dalam ${REFS.length} kumpulan, dipetik oleh ${who.length>1?who.slice(0,-1).join(', ')+' dan '+who[who.length-1]:who[0]}. Ayat al-Quran dan Bible disatukan ikut surah dan kitab; rujukan lain disatukan ikut karya. Setiap kad yang memetik disenaraikan bersama ayat, jilid, entri atau halaman yang dipetiknya.`;
 }
 refBuild();
 const refState={reg:'',sort:'abjad'};
@@ -2125,26 +2133,32 @@ function refChips(){
     REGIONS.map(r=>({r,c:regCount(r.k)})).filter(x=>x.c).map(({r,c})=>`<button type="button" class="rchip${refState.reg===r.k?' on':''}${r.k==='bahasa'||r.k==='bangsa'?' rsec':''}" data-reg="${r.k}">${esc(r.t)} <b>${c}</b></button>`).join(''); }
 refChips();
 const KORD={t:0,L:1,B:2};
-const nodeBtns=(it,all)=>{ const ids=[...it.ids].sort((a,b)=>KORD[citer(a).kind]-KORD[citer(b).kind]||citer(a).n.localeCompare(citer(b).n)); const show=all?ids:ids.slice(0,6);
+// Citing cards of one item. A card's own locators (verse, volume, entry, page) sit beside it.
+// refFocus marks the card a "karya ↗" jump came from, so its row is shown and highlighted.
+let refFocus=null;
+const CITE_SHOW=6;
+const nodeBtn=i=>{ const c=citer(i); return `<button type="button" class="rnode${c.kind==='t'?'':' rext'}" data-id="${esc(i)}"${c.kind==='t'?'':` title="${c.kind==='L'?'Buka kad bahasa':'Buka kad bangsa'}"`}>${esc(c.n)}</button>`; };
+const citeHtml=(it,all,q,hl)=>{ hl=hl||esc;
+  const ids=[...it.ids].sort((a,b)=>KORD[citer(a).kind]-KORD[citer(b).kind]||citer(a).n.localeCompare(citer(b).n));
   const cnt={}; ids.forEach(i=>{ const k=citer(i).kind; cnt[k]=(cnt[k]||0)+1; });
   const lab=['t','L','B'].filter(k=>cnt[k]).map(k=>`${cnt[k]} ${REFKIND[k]}`).join(', ');
-  return `Dipetik dalam ${lab}: `+show.map(i=>{ const c=citer(i); return `<button type="button" class="rnode${c.kind==='t'?'':' rext'}" data-id="${esc(i)}"${c.kind==='t'?'':` title="${c.kind==='L'?'Buka kad bahasa':'Buka kad bangsa'}"`}>${esc(c.n)}</button>`; }).join('')+
-    (!all&&ids.length>6?`<button type="button" class="rmore" data-no="${it.no}">+${ids.length-6} lagi</button>`:''); };
-// Cited locators of a work (volume, entry, page). Long lists fold behind a toggle.
-const locHtml=(it,q,hl)=>{ const L=it.locs||[]; if(!L.length) return '';
-  const lab=`${L.length} butiran dipetik`;
-  const li=L.map(x=>`<li>${hl(x)}</li>`).join('');
-  const hit=q&&L.some(x=>x.toLowerCase().includes(q));
-  return L.length<=3?`<ul class="rlocs">${li}</ul>`:`<details class="rlocd"${hit?' open':''}><summary>${lab}</summary><ul class="rlocs">${li}</ul></details>`; };
+  const focus=refFocus&&refFocus.no===it.no?refFocus.key:null;
+  const hit=i=>q&&(citer(i).n.toLowerCase().includes(q)||[...it.by.get(i)].some(x=>x.toLowerCase().includes(q)));
+  if(!all&&(focus&&ids.indexOf(focus)>=CITE_SHOW||ids.slice(CITE_SHOW).some(hit))) all=true;
+  const show=all?ids:ids.slice(0,CITE_SHOW);
+  const more=!all&&ids.length>CITE_SHOW?`<button type="button" class="rmore" data-no="${it.no}">+${ids.length-CITE_SHOW} lagi</button>`:'';
+  if(!ids.some(i=>it.by.get(i).size)) return `Dipetik dalam ${lab}: `+show.map(nodeBtn).join('')+more;
+  return `Dipetik dalam ${lab}:<ul class="rcites">`+show.map(i=>{ const L=[...it.by.get(i)];
+    return `<li${i===focus?' class="hit"':''}>${nodeBtn(i)}${L.length?`<span class="rloc">${L.map(hl).join(' · ')}</span>`:''}</li>`; }).join('')+`</ul>${more}`; };
 function renderRefs(q){
   q=(q||document.getElementById('refq').value||'').trim().toLowerCase(); let n=0;
   const hl=s=>{const e=esc(s); if(!q) return e; const i=e.toLowerCase().indexOf(esc(q)); return i<0?e:e.slice(0,i)+'<mark>'+e.slice(i,i+esc(q).length)+'</mark>'+e.slice(i+esc(q).length);};
   document.getElementById('refgroups').innerHTML=REFS.map((g,gi)=>{
-    let its=g.items.filter(it=>(!refState.reg||it.regs.has(refState.reg))&&(!q||(it.text+' '+it.sub+' '+(it.locs||[]).join(' ')+' '+it.names).toLowerCase().includes(q)));
+    let its=g.items.filter(it=>(!refState.reg||it.regs.has(refState.reg))&&(!q||(it.text+' '+it.year+' '+it.locstr+' '+it.names).toLowerCase().includes(q)));
     if(refState.sort==='banyak') its=[...its].sort((a,b)=>b.ids.size-a.ids.size||a.no-b.no);
     n+=its.length; if(!its.length) return '';
     return `<details class="rg"${q?' open':''}><summary><span class="lt">${String.fromCharCode(65+gi)}</span><span class="tt"><b>${esc(g.t)}</b><small>${esc(g.d)}</small></span><span class="ct">${its.length}</span></summary>
-      <ul class="rlist">${its.map(it=>`<li><span class="no">R${it.no}</span><div><div class="ci">${hl(it.text)}</div>${it.sub?`<div class="vs">Ayat: ${hl(it.sub)}</div>`:''}${locHtml(it,q,hl)}<div class="nt" data-no="${it.no}">${nodeBtns(it,false)}</div></div></li>`).join('')}</ul></details>`;
+      <ul class="rlist">${its.map(it=>`<li data-no="${it.no}"><span class="no">R${it.no}</span><div><div class="ci">${hl(it.text)}${it.year?` <span class="ry">(${hl(it.year)})</span>`:''}</div><div class="nt" data-no="${it.no}">${citeHtml(it,false,q,hl)}</div></div></li>`).join('')}</ul></details>`;
   }).join('')||'<div class="refwarn">Tiada sumber yang sepadan.</div>';
   document.getElementById('refcount').textContent=(q||refState.reg)?`${n} padanan`:`${allRefs} rujukan`;
 }
@@ -2155,7 +2169,7 @@ document.getElementById('refsort').addEventListener('change',e=>{ refState.sort=
 document.getElementById('refchips').addEventListener('click',e=>{ const b=e.target.closest('.rchip'); if(!b) return;
   refState.reg=b.dataset.reg; document.querySelectorAll('.rchip').forEach(x=>x.classList.toggle('on',x===b)); renderRefs(); });
 document.getElementById('refgroups').addEventListener('click',e=>{
-  const m=e.target.closest('.rmore'); if(m){ const it=REFS.flatMap(g=>g.items).find(x=>x.no===+m.dataset.no); m.parentElement.innerHTML=nodeBtns(it,true); return; }
+  const m=e.target.closest('.rmore'); if(m){ const it=REFS.flatMap(g=>g.items).find(x=>x.no===+m.dataset.no); m.parentElement.innerHTML=citeHtml(it,true); return; }
   const b=e.target.closest('.rnode'); if(!b) return; const id=b.dataset.id;
   if(id.startsWith('L:')) return ebOpen(id.slice(2));
   if(id.startsWith('B:')) return sgOpen(id.slice(2));
@@ -2163,12 +2177,14 @@ document.getElementById('refgroups').addEventListener('click',e=>{
 // Add citations from Evolusi Bahasa (Supabase) and Jadual Bangsa (SG) once the page script has finished.
 async function refExtend(){
   const ex=[], ext=new Map();
-  const add=(key,n,reg,kind,texts)=>{ ext.set(key,{n,reg,kind}); texts.forEach(t=>{ if(t&&t.trim()) ex.push({key,text:t.trim()}); }); };
+  // texts: plain strings (Jadual Bangsa) or {text,sid,loc} (Evolusi Bahasa).
+  const add=(key,n,reg,kind,texts)=>{ ext.set(key,{n,reg,kind}); texts.forEach(t=>{ const o=typeof t==='string'?{text:t}:t;
+    if(o&&o.text&&o.text.trim()) ex.push({key,text:o.text.trim(),sid:o.sid??null,loc:o.loc??null}); }); };
   try{ await sgLoad(); SG.forEach(l=>add('B:'+l.id,l.n,'bangsa','B',(l.src||[]).filter(r=>!/^Kad /.test(r)))); }catch(err){ console.error('Rujukan Jadual Bangsa tidak dapat dimuatkan:',err); }
   try{
     const get=t=>sbAll(t,'id.asc'); // paged: languages is past the API's 1000-row cap
-    const [L,R,T,C]=await Promise.all([get('languages','id,name,refs,year_refs'),get('lang_refs','id,citation'),get('lang_traditions','id,name,refs'),get('lang_contacts','from_id,refs')]);
-    const cit=[]; R.forEach(r=>{ cit[r.id]=r.citation; });
+    const [L,R,T,C]=await Promise.all([get('languages','id,name,refs,year_refs'),get('lang_refs','id,citation,source_id,locator'),get('lang_traditions','id,name,refs'),get('lang_contacts','from_id,refs')]);
+    const cit=[]; R.forEach(r=>{ cit[r.id]={text:r.citation,sid:r.source_id??null,loc:r.locator??null}; });
     const extra={}; C.forEach(c=>{ (extra[c.from_id]=extra[c.from_id]||[]).push(...(c.refs||[])); });
     L.forEach(l=>add('L:'+l.id,l.name,'bahasa','L',[...new Set([...(l.refs||[]),...(l.year_refs||[]),...(extra[l.id]||[])])].map(i=>cit[i])));
     T.forEach(t=>add('L:'+t.id,t.name,'bahasa','L',(t.refs||[]).map(i=>cit[i])));
@@ -2179,22 +2195,23 @@ async function refExtend(){
 }
 setTimeout(refExtend,0);
 // Card → Rujukan: open the work (or the surah / Bible book) that a citation belongs to.
-function refJump(rid){
-  const r=REFLIST[rid], it=REFS.flatMap(g=>g.items).find(x=>x.sid!=null?x.sid===REFSRC[rid]:false);
-  let q;
+function refJump(r,sid,card){
+  const all=REFS.flatMap(g=>g.items);
+  let it=sid!=null?all.find(x=>x.sid===sid):null, q;
   if(it) q=it.text;
   else { const t=refType(r);
     if(t==='bible') q=bibleBook(r.replace(/^Kitab /,''))||r;
     else if(t==='quran'){ const m=r.replace(/^(QS|Surah)\s+/,'').match(/^(.*?)\s*\d/); q=m&&m[1]?'QS '+m[1].trim():r; }
-    else q=r; }
+    else q=r;
+    it=all.find(x=>x.text===q||x.text.startsWith(q+' (')); }
+  refFocus=it&&card?{no:it.no,key:card}:null;
   refState.reg=''; document.querySelectorAll('.rchip').forEach(x=>x.classList.toggle('on',!x.dataset.reg));
   const inp=document.getElementById('refq'); inp.value=q; showTab('rujukan',true); renderRefs(q);
-  setTimeout(()=>{ const el=document.querySelector('#refgroups .rg[open] li'); if(!el) return;
-    const d=el.querySelector('.rlocd'); if(d) d.open=true;
-    const loc=REFLOC[rid]; if(loc) el.querySelectorAll('.rlocs li').forEach(x=>{ if(x.textContent===loc) x.classList.add('hit'); });
-    el.scrollIntoView({block:'center'}); },60);
+  setTimeout(()=>{ const el=(it&&document.querySelector(`#refgroups .rlist>li[data-no="${it.no}"]`))||document.querySelector('#refgroups .rg[open] li');
+    refFocus=null; if(!el) return;
+    const h=el.querySelector('.rcites li.hit'); (h||el).scrollIntoView({block:'center'}); },60);
 }
-document.getElementById('gdetail').addEventListener('click',e=>{ const b=e.target.closest('.rjump'); if(b) refJump(+b.dataset.rid); });
+document.getElementById('gdetail').addEventListener('click',e=>{ const b=e.target.closest('.rjump'); if(!b) return; const i=+b.dataset.rid; refJump(REFLIST[i],REFSRC[i],b.dataset.card); });
 
 // ---------- Peta Induk (master map of every card location) ----------
 const PMCOL={nabi:'#DCEB94',arab:'#6FD3A0',levant:'#9CC8FF',meso:'#F1BC62',mesir:'#F38C75',afrika:'#C8A27A',parsi:'#C9B8F5',yunani:'#5FC9D8',eropah:'#7E9CF0',asias:'#F5A9CB',timur:'#FF7A7A',amerika:'#B9D46A',nusa:'#FFE17A',pra:'#9BA7B6'};
@@ -2771,7 +2788,7 @@ function sgBuild(host){
 // ---------- Evolusi Bahasa: 3D geographic neuron forest (data from Supabase; Three.js r128 loaded on first visit) ----------
 // Every language sits at its own place (longitude, latitude) and grows upward through time; families overlap where they meet. Focus levels: forest -> family -> branch.
 // Zoom-based labels with collision culling; wireframe only on the focused/selected branch or when zoomed close.
-let EB=[], EB_REFS=[], EB_CONTACT=[], EB_TRAD=[];
+let EB=[], EB_REFS=[], EB_REFSRC=[], EB_CONTACT=[], EB_TRAD=[];
 // Contact kinds (lang_contacts.types; the first one is the main kind and sets the line colour)
 const EB_CTYPE={script:['Tulisan','#F5A9CB'],loan:['Pinjaman kata','#DCEB94'],shift:['Peralihan bahasa','#F38C75'],translation:['Terjemahan','#9CC8FF']};
 function ebCT(t){ return EB_CTYPE[t]||EB_CTYPE.loan; }
@@ -2796,7 +2813,7 @@ async function ebLoad(){
   // sbAll pages past the API's 1000-row cap (languages > 1000 rows); id.asc keeps the order stable across pages
   const get=(t,o)=>sbAll(t,o);
   const [L,R,C,T]=await Promise.all([get('languages','family.asc,ord.asc,id.asc'),get('lang_refs','id.asc'),get('lang_contacts','id.asc'),get('lang_traditions','ord.asc,id.asc')]);
-  EB_REFS=[]; R.forEach(r=>{ EB_REFS[r.id]=r.citation; });
+  EB_REFS=[]; EB_REFSRC=[]; R.forEach(r=>{ EB_REFS[r.id]=r.citation; EB_REFSRC[r.id]=r.source_id??null; });
   EB=L.map(r=>({id:r.id,p:r.parent_id||undefined,fam:r.family,n:r.name,short:r.short_name,nat:r.native,col:r.colour,y0:r.y0,y1:r.y1,yq:r.year_sourced?'s':'v',yl:r.year_label,ys:r.year_refs||[],
     trunk:r.trunk,dead:r.dead,lit:r.liturgical,disp:r.disputed,stage:r.stage,place:r.place,script:r.script,speakers:r.speakers,status:r.status,notes:r.notes||[],tok:r.tokoh,refs:r.refs||[],geo:r.geo||null,geonote:r.geonote||null}));
   EB_CONTACT=C.map(c=>[c.from_id,c.to_id,c.note,c.refs||[],c.types&&c.types.length?c.types:['loan']]);
@@ -3035,7 +3052,7 @@ function ebZoom(f,e){ eb.goal=null; eb.touched=true; const nd=Math.max(EB_ZMIN,M
 function ebZoomLbl(){ const z=document.getElementById('ebZl'); if(z&&eb.home) z.textContent=Math.round(ebHD()/eb.dist*100)+'%'; }
 // ----- card, list -----
 function ebPath(n){ const out=[]; let k=n; while(k&&k.p){ k=eb.by[k.p]; out.unshift(k.n); } return out.join(' → '); }
-function ebRefs(arr){ return `<ol class="ebrefs">${arr.filter(i=>EB_REFS[i]).map(i=>`<li value="${i+1}">${esc(EB_REFS[i])}</li>`).join('')}</ol>`; }
+function ebRefs(arr,id){ return `<ol class="ebrefs">${arr.filter(i=>EB_REFS[i]).map(i=>`<li value="${i+1}">${esc(EB_REFS[i])}${EB_REFSRC[i]!=null?` <button type="button" class="rjump" data-lrid="${i}" data-card="L:${esc(id)}" title="Lihat karya ini dalam tab Rujukan">karya ↗</button>`:''}</li>`).join('')}</ol>`; }
 function ebCard(id){ const box=document.getElementById('ebCardBody'); if(!box) return;
   if(!id){ box.innerHTML=`<div class="eyebrow">Cara membaca</div><h3 class="ebh">Hutan Neuron Bahasa</h3>
     <p>Setiap <b>keluarga bahasa</b> ialah satu neuron, dan badan selnya ialah bahasa induk keluarga itu. Setiap bahasa diletakkan pada <b>kawasannya di peta dunia</b>: kiri ke kanan ialah barat ke timur, belakang ke hadapan ialah utara ke selatan. Kumpulan bahasa yang tiada titik sendiri diletakkan di tengah-tengah cabangnya.</p>
@@ -3044,7 +3061,7 @@ function ebCard(id){ const box=document.getElementById('ebCardBody'); if(!box) r
     <p class="ebmuted">Seret untuk memutar model. Tahan Shift sambil menyeret, seret dengan butang kanan tetikus atau gerakkan dua jari untuk mengalihkan pandangan. Zum dengan roda, cubit, klik dua kali atau butang + / −. ⛶ atau kekunci F untuk skrin penuh. Lapisan tradisi (al-Quran dan Bible) boleh dibuka dengan butangnya. Butang “Keluarga” di bahagian atas membuka senarai keluarga bahasa: nyahtanda untuk menyembunyikan satu keluarga, atau tekan “Ini sahaja” untuk memaparkan satu keluarga sahaja, dan butang “Peta dunia” menyembunyikan atau memaparkan peta di lantai model.</p>`; return; }
   const t=EB_TRAD.find(x=>x.id===id);
   if(t){ box.innerHTML=`<div class="eyebrow" style="color:#F2DFB4">Lapisan tradisi · bukan dapatan linguistik</div><h3 class="ebh">${esc(t.n)}</h3><p>${esc(t.txt)}</p>
-    ${t.tok?`<div class="ebtok"><b>Dalam Pokok Induk:</b> <button type="button" class="rchip" data-tok="${esc(t.tok)}">${esc(eb.tokName(t.tok))} →</button></div>`:''}${ebRefs(t.refs)}`; return; }
+    ${t.tok?`<div class="ebtok"><b>Dalam Pokok Induk:</b> <button type="button" class="rchip" data-tok="${esc(t.tok)}">${esc(eb.tokName(t.tok))} →</button></div>`:''}${ebRefs(t.refs,t.id)}`; return; }
   const n=eb.by[id]; if(!n) return; const c=ebCol(n);
   const eyebrow=!n.p?'Keluarga bahasa':(n.top?ebShort(n.top):'')+(n.stage?' · peringkat bahasa':'');
   const row=(k,v)=>v?`<div class="ebrow"><span>${k}</span><div>${v}</div></div>`:'';
@@ -3059,7 +3076,7 @@ function ebCard(id){ const box=document.getElementById('ebCardBody'); if(!box) r
    <div id="ebGeo"></div>
    ${n.tok&&n.tok.length?`<div class="ebtok"><b>Tokoh berkaitan dalam Pokok Induk:</b> ${n.tok.map(([tid,why])=>`<button type="button" class="rchip" data-tok="${esc(tid)}">${esc(eb.tokName(tid))} · ${esc(why)} →</button>`).join(' ')}</div>`:''}
    ${n.kids.length?`<div class="ebrow"><span>Cabang</span><div>${kids}</div></div>`:''}
-   ${n.refs&&n.refs.length?`<div class="eyebrow" style="margin-top:12px">Rujukan</div>${ebRefs(n.refs)}`:''}`;
+   ${n.refs&&n.refs.length?`<div class="eyebrow" style="margin-top:12px">Rujukan</div>${ebRefs(n.refs,n.id)}`:''}`;
   ebGeo(n);
 }
 // Map of where a language was written or spoken. Groups without their own map combine their languages' places.
@@ -3118,7 +3135,8 @@ function ebInit(){ const pane=document.getElementById('tab-bahasa'); if(!pane||e
       return {id:n.id,n:n.n,sub:[f,n.depth===0?'keluarga bahasa':n.kids&&n.kids.length?'kumpulan':'',n.dead?'pupus':'',n.place].filter(Boolean).join(' · '),txt:[n.short,n.nat,n.script].join(' ')}; })
       .concat(EB_TRAD.map(t=>({id:t.id,n:t.n,sub:'Nota tradisi',txt:t.s}))),
     id=>{ if(!eb.R) return; if(EB_TRAD.some(x=>x.id===id)){ eb.sel=id; ebCard(id); } else ebSelect(id,true); document.getElementById('ebCard').classList.add('open'); });
-  pane.addEventListener('click',e=>{ const t=e.target.closest('[data-tok]'); if(t){ if(eb.full) document.getElementById('ebFull').click(); showTab('pokok',true); setTimeout(()=>mtSelect(t.dataset.tok,true),80); return; }
+  pane.addEventListener('click',e=>{ const j=e.target.closest('.rjump[data-lrid]'); if(j){ if(eb.full) document.getElementById('ebFull').click(); const i=+j.dataset.lrid; refJump(EB_REFS[i],EB_REFSRC[i],j.dataset.card); return; }
+    const t=e.target.closest('[data-tok]'); if(t){ if(eb.full) document.getElementById('ebFull').click(); showTab('pokok',true); setTimeout(()=>mtSelect(t.dataset.tok,true),80); return; }
     const fc=e.target.closest('[data-focus]'); if(fc&&eb.R){ const id=fc.dataset.focus; if(id===EB_FOREST||eb.by[id]&&!eb.by[id].p){ eb.sel=id===EB_FOREST?null:id; ebCard(eb.sel); ebFocus(id,true); } else ebSelect(id); return; }
     const b=e.target.closest('[data-eb]'); if(b&&eb.R){ const id=b.dataset.eb; if(EB_TRAD.some(x=>x.id===id)){ eb.sel=id; ebCard(id); document.getElementById('ebCard').classList.add('open'); return; } ebSelect(id); } });
   const fail=msg=>{ const l=document.getElementById('ebLoad'); if(l) l.textContent=msg; };

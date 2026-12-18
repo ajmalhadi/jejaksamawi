@@ -210,7 +210,7 @@ CONTACT_LABEL = {'script': 'tulisan', 'loan': 'kata pinjaman', 'shift': 'peralih
 
 # ---------------------------------------------------------------- page shell
 
-CSS_HREF = '/assets/halaman.css?v=20261218'
+CSS_HREF = '/assets/halaman.css?v=20261219'
 
 NAV = [
     ('/pokok-induk/', 'Pokok Induk'),
@@ -862,12 +862,72 @@ def people_pages(t, tree, write):
 
 # ---------------------------------------------------------------- sources
 
+SRC_QURAN, SRC_BIBLE = 28, 32
+CITES_SHOWN = 12  # citing cards listed per work on the static page; the app lists them all
+
+
+def source_label(s):
+    """Work label, same as the site: Pengarang, Tajuk, Penerbit/Jurnal."""
+    return ', '.join(x for x in (s.get('author'), s.get('title') or s.get('short'), s.get('publisher')) if x)
+
+
+def cite_text(s, locator):
+    """One citation: Pengarang, Tajuk, Penerbit/Jurnal, lokator (scripture in short form)."""
+    if s['id'] == SRC_QURAN and locator:
+        return f'QS {locator}'
+    if s['id'] == SRC_BIBLE and locator:
+        return locator
+    return ', '.join(x for x in (s.get('author'), s.get('title'), s.get('publisher'), locator) if x)
+
+
 def source_page(t, tree, write):
-    cited = defaultdict(int)
+    # Citing cards per work, each with the locators it cites (tokoh and bahasa cards).
+    cites = defaultdict(lambda: OrderedDict())
+
+    def add(sid, key, locator):
+        if sid is None:
+            return
+        locs = cites[sid].setdefault(key, [])
+        if locator and locator not in locs:
+            locs.append(locator)
+
+    ref_loc = {r['id']: r.get('locator') for r in t['refs']}
     for r in t['node_refs']:
-        sid = tree.ref_source.get(r['ref_id'])
-        if sid is not None:
-            cited[sid] += 1
+        if r['node_id'] in tree.by:
+            add(tree.ref_source.get(r['ref_id']), ('t', r['node_id']), ref_loc.get(r['ref_id']))
+    lref = {r['id']: r for r in t.get('lang_refs') or []}
+    lname = {l['id']: l['name'] for l in t.get('languages') or []}
+    lang_use = defaultdict(list)
+    for l in t.get('languages') or []:
+        lang_use[l['id']] += list(l.get('refs') or []) + list(l.get('year_refs') or [])
+    for c in t.get('lang_contacts') or []:
+        lang_use[c['from_id']] += list(c.get('refs') or [])
+    for lid, ids in lang_use.items():
+        for i in dict.fromkeys(ids):
+            r = lref.get(i)
+            if r and lid in lname:
+                add(r.get('source_id'), ('L', lid), r.get('locator'))
+
+    def card_link(key):
+        kind, cid = key
+        if kind == 't':
+            return tree.a(cid)
+        return f'<a href="/bahasa/{cid}/">{esc(lname[cid])}</a>'
+
+    def cited_html(sid):
+        c = cites.get(sid)
+        if not c:
+            return ''
+        n_t = sum(1 for k in c if k[0] == 't')
+        n_l = len(c) - n_t
+        lab = ', '.join(x for x in (f'{n_t} tokoh' if n_t else '', f'{n_l} bahasa' if n_l else '') if x)
+        order = sorted(c.items(), key=lambda kv: (kv[0][0] != 't', sort_key(tree.by[kv[0][1]]['n'] if kv[0][0] == 't' else lname[kv[0][1]])))
+        rows = ''.join(f'<li>{card_link(k)}' + (f' — {esc(" · ".join(v))}' if v else '') + '</li>'
+                       for k, v in order[:CITES_SHOWN])
+        if len(order) > CITES_SHOWN:
+            rows += f'<li><a href="/#rujukan">dan {len(order) - CITES_SHOWN} kad lagi dalam Rujukan interaktif</a></li>'
+        return f'<details><summary>Dipetik dalam {lab}</summary><ul class="cites">{rows}</ul></details>'
+
     groups = defaultdict(list)
     for s in t['sources']:
         groups[s.get('category') or 'lain'].append(s)
@@ -883,10 +943,9 @@ def source_page(t, tree, write):
         toc.append(f'<a href="#{cat}">{esc(label)}</a>')
         items = sorted(items, key=lambda s: (s.get('sort_key') or sort_key(s.get('short') or ''), s['id']))
         lis = ''.join(
-            f'<li>{esc(s.get("title") or s.get("short"))}'
-            + (f' <small>{esc(s["author"])}</small>' if s.get('author') else '')
+            f'<li>{esc(source_label(s))}'
             + (f' <small>({esc(s["year"])})</small>' if s.get('year') else '')
-            + (f' <small>· dipetik {cited[s["id"]]} kali</small>' if cited.get(s['id']) else '')
+            + cited_html(s['id'])
             + '</li>' for s in items)
         body += f'<h2 id="{cat}">{esc(label)} <small>({len(items)})</small></h2><ul class="srcs">{lis}</ul>'
     body = body.replace(f'<p>{len(t["sources"])} karya.</p>',
