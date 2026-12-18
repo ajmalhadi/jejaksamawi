@@ -32,6 +32,9 @@ Content Tracker → Performance sheet (Apps Script: tools/content-tracker/Perfor
 - `_account` rows in `social_daily` hold follower totals per platform.
 - `site_daily` = GoatCounter visitors per page per day; `site_refs` = visitors per
   referrer per day (use it for "site pages visited from social links").
+- The **Graf** sheet (charts) and its hidden data sheet **_GrafData** are rebuilt
+  by the same Apps Script every morning; new content appears once it has a
+  Content ID. The weekly report links to Graf. Do not edit either sheet by hand.
 - In the Performance sheet Ajmal only types the Content ID (when *Padanan* is not
   "Disahkan") and *Key Learning*. A "Cadangan" match is a guess by publish date
   and format: treat it as unconfirmed. Never type into the Dashboard sheet.

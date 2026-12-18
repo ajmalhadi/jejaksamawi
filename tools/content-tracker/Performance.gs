@@ -12,6 +12,10 @@
  *        select token from private.sheet_tokens where name = 'content_tracker';
  *   3. Run installDailyTrigger() once and allow the permissions.
  *
+ * Charts: the "Graf" sheet holds native charts built from the hidden
+ * "_GrafData" sheet. Both are rebuilt on every run, so new content appears in
+ * the charts automatically.
+ *
  * Kept on every run (typed by hand): Content ID (A), Match (G), Key Learning (T).
  * Everything else is overwritten. Missing numbers stay blank, never 0.
  */
@@ -92,6 +96,19 @@ function plannerByDate_(ss) {
     const day = ymd_(r[22]);           // W: Publish Date
     if (!id || !day) return;
     (out[day] = out[day] || []).push({ id: id, format: String(r[4] || '') });  // E: Format
+  });
+  return out;
+}
+
+/** Planner info by Content ID: { JS001: {series, format, title} } */
+function plannerById_(ss) {
+  const sh = ss.getSheetByName(PLANNER);
+  const last = sh.getLastRow();
+  if (last < FIRST_ROW) return {};
+  const out = {};
+  sh.getRange(FIRST_ROW, 1, last - FIRST_ROW + 1, 5).getValues().forEach(r => {
+    const id = String(r[0] || '').trim();
+    if (id) out[id] = { series: String(r[1] || ''), format: String(r[4] || ''), title: String(r[3] || '') };
   });
   return out;
 }
@@ -206,4 +223,123 @@ function syncPerformance() {
   sh.getRange(FIRST_ROW, COL['ER 7h'] + 1, rows.length, 1).setNumberFormat('0.0%');
   sh.getRange(FIRST_ROW, COL['Views terkini'] + 1, rows.length, 2).setNumberFormat('#,##0');
   sh.hideColumns(COL['Post key'] + 1);
+
+  buildCharts_(ss, data, rows);
+}
+
+// --- Charts ------------------------------------------------------------------
+
+const CHART_SHEET = 'Graf';
+const CHART_DATA = '_GrafData';
+const PLATFORMS = ['Instagram', 'TikTok', 'Threads'];
+const PLATFORM_COLORS = { Instagram: '#C13584', TikTok: '#111111', Threads: '#7A7A7A' };
+
+function median_(xs) {
+  const a = xs.slice().sort((x, y) => x - y);
+  const n = a.length;
+  return n ? (n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2) : '';
+}
+
+function sheetOf_(ss, name) {
+  return ss.getSheetByName(name) || ss.insertSheet(name);
+}
+
+/** Writes one table at (row 1, col) and returns its range (header + rows). */
+function table_(sh, col, header, rows, placeholder) {
+  const body = rows.length ? rows : [placeholder];
+  const all = [header].concat(body);
+  const rng = sh.getRange(1, col, all.length, header.length);
+  rng.setValues(all);
+  return rng;
+}
+
+function buildCharts_(ss, data, rows) {
+  const info = plannerById_(ss);
+  const ds = sheetOf_(ss, CHART_DATA);
+  ds.clear();
+  const C = COL;
+
+  // 1. Latest views per Content ID, split by platform
+  const byId = {};
+  rows.forEach(r => {
+    const id = r[C['Content ID']];
+    if (!id || r[C['Views terkini']] === '') return;
+    byId[id] = byId[id] || { Instagram: 0, TikTok: 0, Threads: 0 };
+    byId[id][r[C['Platform']]] = (byId[id][r[C['Platform']]] || 0) + Number(r[C['Views terkini']]);
+  });
+  const t1 = Object.keys(byId).sort().map(id => [id].concat(PLATFORMS.map(p => byId[id][p] || 0)));
+  const r1 = table_(ds, 1, ['Content ID'].concat(PLATFORMS), t1, ['(belum ada)', 0, 0, 0]);
+
+  // 2. Views 48h per post vs median of the same series, format and platform
+  const groups = {};
+  const posts48 = rows.filter(r => r[C['Content ID']] && r[C['Views 48j']] !== '').map(r => {
+    const id = r[C['Content ID']];
+    const meta = info[id] || {};
+    const g = [meta.series, meta.format, r[C['Platform']]].join('|');
+    (groups[g] = groups[g] || []).push(Number(r[C['Views 48j']]));
+    return { label: id + ' · ' + r[C['Platform']], views: Number(r[C['Views 48j']]), g: g };
+  }).sort((a, b) => a.label < b.label ? -1 : 1);
+  const t2 = posts48.map(x => [x.label, x.views, median_(groups[x.g])]);
+  const r2 = table_(ds, 6, ['Pos', 'Views 48j', 'Median siri+format+platform'], t2, ['(belum ada)', 0, 0]);
+
+  // 3. ER 7 days per post
+  const t3 = rows.filter(r => r[C['Content ID']] && r[C['ER 7h']] !== '')
+    .map(r => [r[C['Content ID']] + ' · ' + r[C['Platform']], r[C['ER 7h']]])
+    .sort((a, b) => a[0] < b[0] ? -1 : 1);
+  const r3 = table_(ds, 10, ['Pos', 'ER 7h'], t3, ['(belum ada data 7 hari)', 0]);
+
+  // 4. Followers per day per platform
+  const fd = {};
+  (data.followers_daily || []).forEach(f => {
+    fd[f.day] = fd[f.day] || {};
+    fd[f.day][PLATFORM_NAME[f.platform] || f.platform] = f.followers;
+  });
+  const t4 = Object.keys(fd).sort().map(d => [d].concat(PLATFORMS.map(p => fd[d][p] === undefined ? '' : fd[d][p])));
+  const r4 = table_(ds, 13, ['Tarikh'].concat(PLATFORMS), t4, ['(belum ada)', 0, 0, 0]);
+
+  // 5a. Site visitors per day, 5b. where they came from (7 days)
+  const t5 = (data.site || []).map(s => [s.day, Number(s.visitors)]);
+  const r5 = table_(ds, 18, ['Tarikh', 'Pelawat laman'], t5, ['(belum ada)', 0]);
+  const t6 = (data.site_sources_7d || []).map(s => [s.source, Number(s.visitors)]);
+  const r6 = table_(ds, 21, ['Sumber', 'Pelawat (7 hari)'], t6, ['(belum ada)', 0]);
+  ds.getRange(2, 11, Math.max(t3.length, 1), 1).setNumberFormat('0.0%');
+  ds.hideSheet();
+
+  // Chart sheet: remove old charts, then build fresh ones
+  const gs = sheetOf_(ss, CHART_SHEET);
+  gs.getCharts().forEach(ch => gs.removeChart(ch));
+  gs.setHiddenGridlines(true);
+  gs.getRange(1, 1).setValue('GRAF PERFORMANCE').setFontWeight('bold').setFontSize(14);
+  gs.getRange(2, 1).setValue('Dibina semula automatik setiap pagi bersama tab Performance. ' +
+    'Kandungan baharu muncul sendiri sebaik sahaja ia ada Content ID. Dikemas kini ' +
+    Utilities.formatDate(new Date(data.generated_at), TZ, 'd MMM yyyy, HH:mm') + '.');
+
+  const W = 620, H = 340;
+  const place = (b, i) => b.setPosition(4 + Math.floor(i / 2) * 18, 1 + (i % 2) * 7, 0, 0)
+    .setOption('width', W).setOption('height', H);
+  const colors = PLATFORMS.map(p => PLATFORM_COLORS[p]);
+  const charts = [
+    gs.newChart().setChartType(Charts.ChartType.COLUMN).addRange(r1).setNumHeaders(1)
+      .setOption('title', 'Views terkini setiap Content ID, ikut platform')
+      .setOption('isStacked', true).setOption('colors', colors).setOption('legend', { position: 'top' }),
+    gs.newChart().setChartType(Charts.ChartType.COMBO).addRange(r2).setNumHeaders(1)
+      .setOption('title', 'Views 48 jam berbanding median (siri + format + platform sama)')
+      .setOption('seriesType', 'bars').setOption('series', { 1: { type: 'line', color: '#C9A227' } })
+      .setOption('colors', ['#3D6B4F', '#C9A227']).setOption('legend', { position: 'top' }),
+    gs.newChart().setChartType(Charts.ChartType.BAR).addRange(r3).setNumHeaders(1)
+      .setOption('title', 'Engagement rate 7 hari setiap pos')
+      .setOption('colors', ['#3D6B4F']).setOption('legend', { position: 'none' })
+      .setOption('hAxis', { format: 'percent' }),
+    gs.newChart().setChartType(Charts.ChartType.LINE).addRange(r4).setNumHeaders(1)
+      .setOption('title', 'Pengikut harian setiap platform')
+      .setOption('colors', colors).setOption('legend', { position: 'top' })
+      .setOption('pointSize', 4).setOption('interpolateNulls', true),
+    gs.newChart().setChartType(Charts.ChartType.LINE).addRange(r5).setNumHeaders(1)
+      .setOption('title', 'Pelawat jejaksamawi.my setiap hari')
+      .setOption('colors', ['#3D6B4F']).setOption('legend', { position: 'none' }).setOption('pointSize', 4),
+    gs.newChart().setChartType(Charts.ChartType.BAR).addRange(r6).setNumHeaders(1)
+      .setOption('title', 'Dari mana pelawat laman datang (7 hari)')
+      .setOption('colors', ['#C9A227']).setOption('legend', { position: 'none' }),
+  ];
+  charts.forEach((b, i) => gs.insertChart(place(b, i).build()));
 }
