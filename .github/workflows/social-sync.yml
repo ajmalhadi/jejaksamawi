@@ -1,0 +1,35 @@
+name: Social stats sync
+
+# Every day: read Instagram and Threads stats from the official APIs and upsert
+# them into the private Supabase tables social_posts and social_daily.
+# Without the SB_SECRET_KEY secret it runs as a dry run (fetch only).
+
+on:
+  schedule:
+    - cron: '47 15 * * *'   # every day, 23:47 Malaysia time
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: social-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sync social stats
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          SB_SECRET_KEY: ${{ secrets.SB_SECRET_KEY }}
+        run: python .github/scripts/social_sync.py
