@@ -445,6 +445,44 @@ def fresh_token(platform, env_token, base, grant):
         return token
 
 
+def fresh_fb_token(token):
+    """Facebook-login token for Instagram. A Page token made from a long-lived
+    user token never expires; a long-lived user token lasts 60 days and can be
+    re-exchanged with the app id and secret (META_APP_ID, META_APP_SECRET)."""
+    row = stored_token('instagram')
+    token = (row or {}).get('access_token') or token
+    try:
+        info = http_get(FB_GRAPH, 'debug_token', {'input_token': token}, token).get('data', {})
+    except ApiError as e:
+        print(f'instagram: could not inspect token ({e}).', file=sys.stderr)
+        return token
+    exp = int(info.get('expires_at') or 0)
+    kind = info.get('type', '?')
+    if exp == 0:
+        print(f'instagram: {kind} token with no expiry; nothing to refresh.')
+        return token
+    left = datetime.fromtimestamp(exp, timezone.utc) - datetime.now(timezone.utc)
+    if left > timedelta(days=REFRESH_DAYS):
+        print(f'instagram: {kind} token valid {left.days} more days.')
+        return token
+    app_id = os.environ.get('META_APP_ID', '').strip()
+    app_secret = os.environ.get('META_APP_SECRET', '').strip()
+    if not (app_id and app_secret):
+        print(f'instagram: {kind} token expires in {left.days} days and META_APP_ID / '
+              'META_APP_SECRET are not set, so it cannot be renewed automatically.', file=sys.stderr)
+        return token
+    try:
+        data = http_get(FB_GRAPH, 'oauth/access_token', {
+            'grant_type': 'fb_exchange_token', 'client_id': app_id,
+            'client_secret': app_secret, 'fb_exchange_token': token}, token)
+        save_token('instagram', data['access_token'], data.get('expires_in') or 60 * 86400)
+        print('instagram: token renewed.')
+        return data['access_token']
+    except (ApiError, KeyError) as e:
+        print(f'instagram: token renewal failed ({e}); expires in {left.days} days.', file=sys.stderr)
+        return token
+
+
 def refresh_meta_tokens():
     global IG_TOKEN, TH_TOKEN
     if not SB_KEY:
@@ -452,7 +490,7 @@ def refresh_meta_tokens():
     if IG_TOKEN.startswith('IG') or stored_token('instagram'):
         IG_TOKEN = fresh_token('instagram', IG_TOKEN, IG_GRAPH, 'ig_refresh_token')
     elif IG_TOKEN:
-        print('instagram: token is not an Instagram Login token; automatic refresh not possible.')
+        IG_TOKEN = fresh_fb_token(IG_TOKEN)
     if TH_TOKEN or stored_token('threads'):
         TH_TOKEN = fresh_token('threads', TH_TOKEN, TH_GRAPH, 'th_refresh_token')
 
