@@ -30,6 +30,27 @@ Acceptable source types match the `sources.category` values:
 `primer`, `klasik_islam`, `sejarah_kuno`, `ensiklopedia` (scholarly ones such as
 EI², EIr, Britannica; never Wikipedia), `akademik`, `lokasi_arkeologi`, `lain`.
 
+### Reference format (set by Ajmal, 18 Dec 2026)
+
+One format for every citation on the site (Pokok Induk, Evolusi Bahasa,
+Jadual Bangsa and the Rujukan tab):
+
+**Pengarang, Tajuk, Penerbit/Jurnal, lokator**
+
+- Each field is stored separately: author, title and publisher/journal in
+  `sources`, the locator in the citation row. One citation = one source + one
+  locator. Never bundle several sources in one citation with ";".
+- **Publisher/journal only when known** (journals, encyclopaedias, online
+  editions such as OpenITI or Shamela). Leave it empty otherwise; never name an
+  edition that was not actually consulted.
+- A citation holds the source and locator only. Facts and explanations go in the
+  card's notes, not after a ":" in the citation.
+- References **stay on every card**, tokoh and bahasa. The Rujukan tab lists all
+  sources centrally, and for each source the cards that cite it, with their
+  locators.
+- The Evolusi Bahasa tab has no separate reference panel under the branch list;
+  its sources are listed in the Rujukan tab.
+
 ## 2. Every card has five basics
 
 **Nama, Bangsa, Bahasa, Peta, Tarikh.**

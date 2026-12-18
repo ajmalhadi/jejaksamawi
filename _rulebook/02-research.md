@@ -35,6 +35,8 @@ For every figure (or people, dynasty, language) in your slice, find and source:
 - Wikipedia only to find a lead. Follow it to the real source and cite that.
 - Give a **locator** for every citation: volume and page, surah and ayah, hadith
   number, tablet number or URL section.
+- Write each citation in the reference format in `00-shared-rules.md` §1
+  (author, title, publisher/journal only when known, locator).
 - Every sourced name becomes its own node. Do not summarise a chain.
 - Every spouse gets her or his own nasab.
 - Check the existing IDs given in your brief. If a person already exists, refer
