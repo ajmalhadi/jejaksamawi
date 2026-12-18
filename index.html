@@ -215,7 +215,8 @@ input[type=range]{width:100%;accent-color:#DCEB94;margin:14px 0 4px}
 .ntabs button{flex:none;background:none;border:0;color:var(--muted);font:inherit;font-weight:700;font-size:14.5px;padding:15px 12px 13px;border-bottom:2px solid transparent;cursor:pointer}
 .ntabs button:hover{color:var(--ink)}
 .ntabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--lime)}
-main.tabs{position:relative;display:block;padding-block:0 60px}
+main.tabs{position:relative;display:block;padding-block:0 60px;overflow-y:clip}
+/* hidden tabs stay laid out off-screen; clip them so the tallest one does not add empty scroll space below the footer */
 .tab{display:flex;flex-direction:column;gap:44px}
 .tab:not(.on){position:absolute;left:-10000px;top:0;width:100%;visibility:hidden;pointer-events:none}
 .tab > section:first-child{margin-top:32px}
