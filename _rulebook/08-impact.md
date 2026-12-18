@@ -41,6 +41,16 @@ Content Tracker → Performance sheet (Apps Script: tools/content-tracker/Perfor
   tokens renew themselves; the newest copy lives in `social_tokens` (the GitHub
   secret is only the first token). The sheet token lives in `private.sheet_tokens` and in the
   Apps Script's Script Properties (`PERF_TOKEN`), never in the repo.
+- **TikTok runs on the sandbox app** (client key `sbawwa4gp4xrhw6e3b`). TikTok
+  refused production approval on 18 Dec 2026 because the app is internal use
+  only, so the sandbox is the standing setup, not a temporary one. The account
+  was linked through https://jejaksamawi.my/tiktok/ (Edge Function
+  `tiktok-connect`, source in `supabase/functions/`); tokens live in
+  `social_tokens`. The sync refreshes the access token on every run, but the
+  **refresh token itself expires on 16 Jun 2027**: before then, delete the
+  `tiktok` row in `social_tokens` and reconnect at /tiktok/ with the Jejak
+  Samawi account. If the TikTok sync line in the Action log fails, check this
+  first.
 
 ## Rules for reading the numbers
 
