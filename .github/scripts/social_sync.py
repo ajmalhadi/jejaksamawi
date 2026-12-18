@@ -83,11 +83,15 @@ def http_get(base, path, params, token):
             return json.load(r)
     except urllib.error.HTTPError as e:
         try:
-            msg = json.load(e).get('error', {}).get('message', '')
+            err = json.load(e).get('error', {})
         except Exception:
-            msg = ''
-        # Never include the URL: it carries the token.
-        raise ApiError(f'HTTP {e.code} on {path}: {msg}') from None
+            err = {}
+        msg = err.get('message', '')
+        # Meta's code/subcode/fbtrace_id identify the cause and are what Meta
+        # support asks for. Never include the URL: it carries the token.
+        meta = ', '.join(f'{k}={err[k]}' for k in ('type', 'code', 'error_subcode', 'fbtrace_id')
+                         if err.get(k) not in (None, ''))
+        raise ApiError(f'HTTP {e.code} on {path}: {msg}' + (f' [{meta}]' if meta else '')) from None
 
 
 def paged(base, path, params, token):
