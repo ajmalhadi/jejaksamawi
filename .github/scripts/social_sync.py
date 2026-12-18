@@ -11,9 +11,11 @@ key. Without SB_SECRET_KEY the script runs as a dry run: it fetches and prints
 a summary but writes nothing. Tokens are never printed.
 
 Env:
-  IG_ACCESS_TOKEN       Instagram token (Meta developer app)
+  IG_ACCESS_TOKEN       Instagram token (Meta developer app). Only the first
+                        token: after that the refreshed token in social_tokens
+                        is used (see refresh_meta_tokens)
   IG_USER_ID            Instagram professional account id (default below)
-  THREADS_ACCESS_TOKEN  Threads token
+  THREADS_ACCESS_TOKEN  Threads token (same rule as Instagram)
   TIKTOK_CLIENT_SECRET  TikTok app client secret (tokens live in social_tokens,
                         written by the tiktok-connect Edge Function)
   SB_URL                Supabase URL (default: project jejaksamawi)
@@ -386,6 +388,115 @@ def sync_goatcounter():
     print(f'GoatCounter: {len(pages)} page-days, {len(refs)} referrer-days.')
     return pages, refs
 
+
+# --- Instagram / Threads token refresh ---------------------------------------
+# Long-lived Instagram (Instagram Login) and Threads tokens last 60 days. Each
+# run uses the newest token stored in social_tokens (falling back to the GitHub
+# secret) and refreshes it when fewer than REFRESH_DAYS remain, or when its
+# expiry is unknown. A refreshed token is saved back to social_tokens, so the
+# GitHub secret is only needed once.
+
+REFRESH_DAYS = 20
+
+
+def stored_token(platform):
+    req = urllib.request.Request(
+        f'{SB_URL}/rest/v1/social_tokens?platform=eq.{platform}'
+        '&select=access_token,access_expires_at', headers=sb_headers())
+    with urllib.request.urlopen(req, timeout=60) as r:
+        rows = json.load(r)
+    return rows[0] if rows else None
+
+
+def save_token(platform, token, expires_in):
+    now = datetime.now(timezone.utc)
+    upsert('social_tokens', [{
+        'platform': platform, 'account_id': 'me', 'access_token': token,
+        'refresh_token': '',  # Meta long-lived tokens refresh themselves
+        'access_expires_at': (now + timedelta(seconds=int(expires_in or 0))).isoformat(),
+        'updated_at': now.isoformat(),
+    }], 'platform')
+
+
+def fresh_token(platform, env_token, base, grant):
+    row = stored_token(platform)
+    token = (row or {}).get('access_token') or env_token
+    if not token:
+        return ''
+    exp = (row or {}).get('access_expires_at')
+    left = None
+    if exp:
+        left = datetime.fromisoformat(exp.replace('Z', '+00:00')) - datetime.now(timezone.utc)
+    if left is not None and left > timedelta(days=REFRESH_DAYS):
+        return token
+    try:
+        data = http_get(base, 'refresh_access_token', {'grant_type': grant}, token)
+        save_token(platform, data['access_token'], data.get('expires_in'))
+        days = int(data.get('expires_in', 0)) // 86400
+        print(f'{platform}: token refreshed, valid {days} more days.')
+        return data['access_token']
+    except (ApiError, KeyError) as e:
+        msg = f'{platform}: token refresh failed ({e}).'
+        if left is not None:
+            msg += f' Current token expires in {left.days} days.'
+            if left < timedelta(days=10):
+                msg += ' Make a new token and update the GitHub secret soon.'
+        print(msg, file=sys.stderr)
+        return token
+
+
+def fresh_fb_token(token):
+    """Facebook-login token for Instagram. A Page token made from a long-lived
+    user token never expires; a long-lived user token lasts 60 days and can be
+    re-exchanged with the app id and secret (META_APP_ID, META_APP_SECRET)."""
+    row = stored_token('instagram')
+    token = (row or {}).get('access_token') or token
+    app_id = os.environ.get('META_APP_ID', '').strip()
+    app_secret = os.environ.get('META_APP_SECRET', '').strip()
+    # debug_token needs an app token (app_id|app_secret) unless the token's own
+    # user is an admin or developer of the app.
+    inspector = f'{app_id}|{app_secret}' if app_id and app_secret else token
+    try:
+        info = http_get(FB_GRAPH, 'debug_token', {'input_token': token}, inspector).get('data', {})
+    except ApiError as e:
+        print(f'instagram: could not inspect token ({e}).', file=sys.stderr)
+        return token
+    exp = int(info.get('expires_at') or 0)
+    kind = info.get('type', '?')
+    if exp == 0:
+        print(f'instagram: {kind} token with no expiry; nothing to refresh.')
+        return token
+    left = datetime.fromtimestamp(exp, timezone.utc) - datetime.now(timezone.utc)
+    if left > timedelta(days=REFRESH_DAYS):
+        print(f'instagram: {kind} token valid {left.days} more days.')
+        return token
+    if not (app_id and app_secret):
+        print(f'instagram: {kind} token expires in {left.days} days and META_APP_ID / '
+              'META_APP_SECRET are not set, so it cannot be renewed automatically.', file=sys.stderr)
+        return token
+    try:
+        data = http_get(FB_GRAPH, 'oauth/access_token', {
+            'grant_type': 'fb_exchange_token', 'client_id': app_id,
+            'client_secret': app_secret, 'fb_exchange_token': token}, token)
+        save_token('instagram', data['access_token'], data.get('expires_in') or 60 * 86400)
+        print('instagram: token renewed.')
+        return data['access_token']
+    except (ApiError, KeyError) as e:
+        print(f'instagram: token renewal failed ({e}); expires in {left.days} days.', file=sys.stderr)
+        return token
+
+
+def refresh_meta_tokens():
+    global IG_TOKEN, TH_TOKEN
+    if not SB_KEY:
+        return
+    if IG_TOKEN.startswith('IG') or stored_token('instagram'):
+        IG_TOKEN = fresh_token('instagram', IG_TOKEN, IG_GRAPH, 'ig_refresh_token')
+    elif IG_TOKEN:
+        IG_TOKEN = fresh_fb_token(IG_TOKEN)
+    if TH_TOKEN or stored_token('threads'):
+        TH_TOKEN = fresh_token('threads', TH_TOKEN, TH_GRAPH, 'th_refresh_token')
+
 # --- Supabase ---------------------------------------------------------------
 
 def upsert(table, rows, conflict):
@@ -413,6 +524,10 @@ def upsert(table, rows, conflict):
 
 def main():
     posts, daily, failed = [], [], []
+    try:
+        refresh_meta_tokens()
+    except urllib.error.URLError as e:
+        print(f'Token store not reachable, using GitHub secrets: {e}', file=sys.stderr)
     for name, fn in (('Instagram', sync_instagram), ('Threads', sync_threads),
                      ('TikTok', sync_tiktok)):
         try:
