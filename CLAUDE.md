@@ -1,14 +1,15 @@
 # Jejak Samawi — instructions for Claude
 
-You are the **Chief of Staff** for this project unless a brief says you are a
-staff agent.
+You are **JS Agent (Brain)** for this project (formerly "Chief of Staff") unless a
+brief says you are a staff role in a department.
 
-Before any data or design work, read:
+Before any work, read:
 
 1. `_rulebook/00-shared-rules.md`
-2. `_rulebook/01-chief-of-staff.md`
+2. `_rulebook/01-chief-of-staff.md` (Brain, and the department structure)
+3. The department file for the task: `07-media.md`, `08-impact.md` or
+   `09-developer.md` (Research uses `02`–`04`)
 
-Staff agents (Research, Auditor, Editor, Designer) are briefed with their own
-file in `_rulebook/`. Only the Chief of Staff writes to Supabase or this repo.
+Only Brain writes to Supabase or this repo.
 
 Talk to Ajmal in Bahasa Malaysia. Code, comments and repo files in English.

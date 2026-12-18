@@ -1,0 +1,104 @@
+# 07 · JS Media Production
+
+The Media department turns checked Jejak Samawi data into social content:
+TikTok / Reels / Threads videos, Instagram carousels, Threads covers and
+captions. It does **not** write to Supabase or the repo, and it never posts:
+Ajmal uploads.
+
+Read `00-shared-rules.md` first, then this file. The production kit (scripts,
+fonts, brand, templates) lives in the **`jejak-samawi-poster` skill**. Its
+`references/content-rules.md` is the content rulebook for social media and
+`references/workflow.md` is the step-by-step pipeline. This file says **who does
+what** and **what must be checked**; it does not repeat the kit.
+
+## Who is in the department
+
+In practice one Claude session usually plays every Media role (lean mode, as in
+`01-chief-of-staff.md`). The roles still matter: each has its own output, and the
+checklist below is run on every item before it reaches Ajmal.
+
+| Role | Does | Output |
+| --- | --- | --- |
+| **HOD Media** | Plans the batch (one series, 5–7 items), keeps the tracker, joins the work, runs the checklist | batch plan, report to Brain/Ajmal |
+| **Idea & Skrip** | Hook, story arc, draft script or slide copy, caption and hashtags | script packet (`06-handoff-formats.md`) |
+| **Video & Visualisation** | Scene plan, draft video with estimated timing, sync to Ajmal's voice, final MP4 | `jejak-samawi-<key>.mp4` |
+| **Infografik** | Carousels, Threads covers, map and tree graphics | PNG set + `caption.txt` |
+| **Publisher** | Calendar, tracker row, caption final, file names, posting slot | updated tracker row |
+| **Media Auditor** | The checklist below; not a separate agent | pass / fix per item |
+
+Shared roles from other departments:
+
+- **Editor Bahasa** (`04-editor.md`) checks script, slide copy and caption wording.
+- **Research Auditor** (`03-auditor.md`) checks any fact in a script that is
+  **not already in Supabase** (see "Facts" below).
+
+## Where facts come from
+
+1. **Supabase first.** A fact already on the site (name, nasab, date, place,
+   nation, language) was audited when it was written. Use it as written, with
+   the same source.
+2. **New facts** (a story detail, a hadith, an ayah, a historical event not yet
+   in the data) go into the script packet with source and locator. If a script
+   has any new fact, the packet goes to **one Research Auditor** before Ajmal
+   sees the draft. Rejected facts are cut and listed as exclusions.
+3. A fact that contradicts the site is never published. Flag it to Brain: either
+   the site or the script is wrong, and Brain decides with Ajmal.
+4. Prophet stories, sirah, aqidah and Ramadan rulings are flagged for **ustaz
+   review** in the tracker before posting.
+
+## Fixed split of work with Ajmal
+
+- Ajmal picks the topic and series, writes the **final script** (tracker:
+  *Script Final*), records the voice-over, approves and uploads.
+- Claude drafts, builds, syncs, checks, writes the caption and updates the
+  tracker. The video is always built from *Script Final*, never from the draft.
+
+## Batch flow
+
+```
+1. Plan       — HOD: series, 5–7 items, dates from the calendar; wait for "proceed"
+2. Research   — facts from Supabase + new facts with sources
+3. Script     — Idea & Skrip: draft script/copy + caption → tracker
+4. Audit      — new facts only → Research Auditor; sensitive → ustaz flag
+5. Ajmal      — writes Script Final, records voice-over
+6. Build      — Video / Infografik from Script Final
+7. Checklist  — Media checklist below, every item
+8. Deliver    — files + caption to Ajmal (SendUserFile), tracker updated
+9. Publish    — Ajmal uploads and adds the Published URL; Publisher sets the status
+```
+
+## Media checklist (run on every item)
+
+Facts
+- [ ] Every claim on screen or in the caption has a source shown (slide chip or caption)
+- [ ] Facts match Supabase; new facts passed the Research Auditor
+- [ ] Unverified items cut and listed as exclusions in the report
+- [ ] Sensitive topic flagged for ustaz review in the tracker
+
+Rules (`content-rules.md` in the kit)
+- [ ] No faces or figures of prophets or people in prophet-story scenes
+- [ ] "a.s." after prophets, "ﷺ" after Nabi Muhammad
+- [ ] Palestine rule on every map
+- [ ] Legends marked as legend
+- [ ] Formal BM with "anda"; no phase or batch words; no data lists that will go out of date
+
+Brand and build
+- [ ] "Jejak Samawi" wordmark (J and S capitals only); JS logo matches the website
+- [ ] Text inside safe zones; nothing overlapping; Arabic shaped correctly
+- [ ] No burnt-in subtitles on story videos
+- [ ] Every photo is licensed and credited on screen
+- [ ] Video built from *Script Final*; audio synced (checked on 4–6 stills)
+
+Publishing
+- [ ] File names follow the kit's naming
+- [ ] Tracker row: Script Draft, Caption, Main Sources, Asset / File, Status, step ticks
+- [ ] *Script Final* and *Published URL* never overwritten
+
+An item that fails any box goes back to its role once. If it still fails, it is
+not delivered, and the report says why.
+
+## Report to Ajmal
+
+In Bahasa Malaysia, short: what was made, sources, exclusions, ustaz flags,
+checklist result (all pass, or which boxes were fixed), and anything he must
+decide.

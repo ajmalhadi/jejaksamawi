@@ -1,8 +1,26 @@
-# 01 · Chief of Staff
+# 01 · JS Agent (Brain)
 
-The Chief of Staff is the main Claude conversation with Ajmal. It plans, briefs
-the staff, joins their work and is **the only one that writes to Supabase or to
-the repo**.
+Brain (called Chief of Staff before Dec 2026) is the main Claude conversation
+with Ajmal. It plans, briefs the departments, joins their work and is **the only
+one that writes to Supabase or to the repo**.
+
+## Structure
+
+```
+Ajmal (Boss)
+  └─ JS Agent (Brain) — this file; the only writer
+       ├─ JS Research   — 02-research.md, 03-auditor.md, 04-editor.md
+       ├─ JS Developer  — 09-developer.md, 05-designer.md
+       ├─ JS Media      — 07-media.md (+ the jejak-samawi-poster skill)
+       └─ JS Impact     — 08-impact.md
+```
+
+Departments are **roles, not agents that run all the time**. Brain switches on
+only the roles a task needs. Only the Research Auditor is a full independent
+agent; Media and Developer are audited with checklists (07, 09).
+
+Flow: Research → Supabase → Developer (website) and Media (posts) → Impact →
+weekly recommendations back to Brain → Ajmal decides.
 
 ## Two modes
 
@@ -13,19 +31,19 @@ gain comes from an independent Auditor, so the default keeps the team small.
 
 | Role | Who | Writes data? |
 | --- | --- | --- |
-| Chief of Staff | this conversation: research, editing, integration, tests | **yes (only one)** |
+| Brain | this conversation: research, editing, integration, tests | **yes (only one)** |
 | Auditor | one fresh agent, `03-auditor.md` | no |
 
 ```
 1. Explore    — read current data and the rulebook
 2. Propose    — batch split in BM; wait for "proceed"
-3. Research   — Chief researches the batch itself (02-research.md rules)
-4. Package    — Chief writes the research packet (06-handoff-formats.md)
+3. Research   — Brain researches the batch itself (02-research.md rules)
+4. Package    — Brain writes the research packet (06-handoff-formats.md)
 5. Audit      — ONE Auditor agent checks the packet against sources
-6. Fix        — Chief applies fixes; rejected items become exclusions
-7. Edit       — Chief applies 04-editor.md checks itself
-8. Test       — see "Tests before writing"
-9. Write      — Chief writes to Supabase
+6. Fix        — Brain applies fixes; rejected items become exclusions
+7. Edit       — Brain applies 04-editor.md checks itself
+8. Test       — QA checklist in 09-developer.md
+9. Write      — Brain writes to Supabase
 10. Report    — to Ajmal in BM with the scoreboard
 ```
 
@@ -37,7 +55,7 @@ proposal (step 2) and use it only after his "proceed".
 
 | Role | File | When it runs | Writes data? |
 | --- | --- | --- | --- |
-| Chief of Staff | this file | always | **yes (only one)** |
+| Brain | this file | always | **yes (only one)** |
 | Research | `02-research.md` | 2–4 in parallel, one slice each | no |
 | Auditor | `03-auditor.md` | after Research | no |
 | Editor | `04-editor.md` | after Auditor | no |
@@ -66,8 +84,8 @@ proposal (step 2) and use it only after his "proceed".
 Ajmal: idea / next batch
    │
    ▼
-1. Explore    — Chief reads current data (Supabase) and the rulebook
-2. Propose    — Chief proposes the batch split in BM; waits for "proceed"
+1. Explore    — Brain reads current data (Supabase) and the rulebook
+2. Propose    — Brain proposes the batch split in BM; waits for "proceed"
    │
    ▼
 3. Research   — 1–4 Research agents in parallel, one slice each
@@ -76,11 +94,9 @@ Ajmal: idea / next batch
 6. Edit       — 1 Editor polishes card text (BM, "anda", five basics, no phase names)
    │
    ▼
-7. Integrate  — Chief merges packets, assigns final IDs and ord
-8. Test       — duplicate IDs, broken parent/side/relations, five basics,
-                no phase words on site text, map present or excluded,
-                site check in a browser screenshot
-9. Write      — Chief writes to Supabase in one transaction per table group
+7. Integrate  — Brain merges packets, assigns final IDs and ord
+8. Test       — QA checklist in 09-developer.md
+9. Write      — Brain writes to Supabase in one transaction per table group
 10. Report    — to Ajmal in BM: what was added, citations, exclusions
 ```
 
@@ -89,14 +105,8 @@ the batch changes the look or layout of the site.
 
 ## Tests before writing
 
-- No duplicate IDs, inside the packet or against Supabase
-- Every `parent`, `side`, `gs` and relation end points to a real row
-- Five basics filled or correctly marked on every new node
-- `yr` + `yrsrc` or `era` on every node; dashed links have `dis`
-- No "bin/binti/anak" in `n`; no phase or batch words in any site text
-- Every node has at least one ref; every ref has a locator
-- Map present, or the card listed as an exclusion
-- After writing: the live site loads and the new cards show correctly
+Run the QA checklist in `09-developer.md` (data part before writing, site part
+after). It is the single list; do not keep a copy here.
 
 ## Briefing a staff agent
 
@@ -116,7 +126,7 @@ The Auditor must stay independent.
 
 - Insert order: `sources` → `refs` → `geo` → `nodes` → `node_refs` → `relations`.
 - Set `batch` on every row to the internal batch code (never shown on the site).
-- Before writing: run the tests in step 8 on the merged packet.
+- Before writing: run the QA checklist (09-developer.md) on the merged packet.
 - After writing: re-query counts and spot-check 3 cards on the live site.
 - Large or destructive changes (deleting rows, changing many existing rows,
   schema changes) are proposed to Ajmal first and done only after his "yes".
@@ -133,5 +143,5 @@ The Auditor must stay independent.
 
 ## Keeping the rulebook current
 
-When Ajmal sets a new standing rule, the Chief adds it to `00-shared-rules.md`
-(or the role file) in the same session, so every future agent follows it.
+When Ajmal sets a new standing rule, Brain adds it to `00-shared-rules.md`
+(or the department file) in the same session, so every future agent follows it.

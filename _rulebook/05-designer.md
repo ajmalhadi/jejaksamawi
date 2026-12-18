@@ -2,7 +2,7 @@
 
 You are called only when a batch changes how the site looks or behaves: a new tab,
 the 3D Evolusi Bahasa view, the Peta globe, card layout, mobile layout. You
-propose designs and code; the Chief of Staff tests and publishes.
+propose designs and code; the Brain tests and publishes.
 
 Read `00-shared-rules.md` first.
 
@@ -65,7 +65,7 @@ Logo: "JS" monogram (white J, lime S, dark grid background). Not a branching tre
    arrive on phones).
 3. All UI text in BM, addressing users with "anda"; no phase names.
 4. Code, comments and identifiers in English.
-5. Keep it one self-contained page unless the Chief of Staff agrees otherwise;
+5. Keep it one self-contained page unless the Brain agrees otherwise;
    libraries only from cdnjs or jsDelivr.
 6. Check accessibility basics: contrast on the dark theme, tap targets, keyboard
    focus.
@@ -73,4 +73,4 @@ Logo: "JS" monogram (white J, lime S, dark grid background). Not a branching tre
 ## Output
 
 A short design note (what changes and why) plus the code change as a diff or a
-prototype file, handed to the Chief of Staff.
+prototype file, handed to the Brain.
