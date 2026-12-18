@@ -1,0 +1,68 @@
+name: Monthly SQL dump
+
+# Once a month: a full pg_dump of the public schema (structure + data) into
+# backup/sql/, so the whole database can be restored on any PostgreSQL host.
+# Private tables (photos, owners) are dumped as structure only, never data.
+#
+# Needs the repository secret SUPABASE_DB_URL: the Session pooler connection
+# string from Supabase (Connect → Session pooler, port 5432), with the password.
+# Without the secret the job stops with a notice and changes nothing.
+on:
+  schedule:
+    - cron: '41 20 1 * *'   # 04:41 Malaysia time on the 2nd of each month
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: supabase-backup
+  cancel-in-progress: false
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check secret
+        id: secret
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$DB_URL" ]; then
+            echo "::notice::SUPABASE_DB_URL is not set; skipping the dump."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Dump (pg_dump 17, matches the server)
+        if: steps.secret.outputs.ok == 'true'
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          mkdir -p backup/sql
+          out="backup/sql/jejaksamawi-$(date -u +%Y-%m).sql"
+          docker run --rm -e DB_URL postgres:17 sh -c \
+            'pg_dump "$DB_URL" --schema=public --no-owner --no-privileges \
+               --exclude-table-data=public.photos --exclude-table-data=public.owners' \
+            > "$out"
+          gzip -f "$out"
+          # Keep the 12 most recent dumps (file names sort by month).
+          ls -1 backup/sql/*.sql.gz | sort -r | tail -n +13 | xargs -r git rm -q --
+          ls -lh backup/sql
+
+      - name: Commit
+        if: steps.secret.outputs.ok == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add backup/sql
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Monthly SQL dump ($(date -u +%Y-%m))"
+            git push
+          fi

@@ -1,0 +1,56 @@
+# Posters and carousels (PNG)
+
+Engine: `scripts/poster/jslib.py` (SVG strings → PNG with cairosvg). Fonts and logo come from
+`assets/`. Run `bash scripts/setup.sh` once per session first.
+
+## Make a new carousel
+1. `cp scripts/poster/template_carousel.py work/build_<slug>.py` and edit SLUG, N and the slides.
+2. `python3 work/build_<slug>.py out/` → `out/carousel-<slug>/<slug>-1..N.png`
+3. Look at every PNG (Read tool), fix overlaps, re-run. Write `caption.txt` next to the PNGs.
+4. Send all PNGs + caption with SendUserFile.
+
+## Reproduce / adapt the approved baseline
+| Script | Makes |
+|---|---|
+| `build_intro_carousel.py <out>` | 5-slide introduction |
+| `build_feature_carousels.py <base>` | Pokok Induk (6), Peta Induk, Sungai Bangsa, Evolusi Bahasa (5 each) |
+| `build_not_only_prophets.py <base>` | "Bukan kisah nabi sahaja" (6) |
+| `build_threads_cover.py <out>` / `build_threads_banner.py <out>` | Threads 4:5 cover / 3000×1000 banner |
+These reproduce the Duet PNGs pixel-for-pixel; copy a block from them when a new piece needs the same layout.
+
+## jslib API (all return SVG strings)
+| Function | Use |
+|---|---|
+| `setup(out_dir, total, size)` | output folder, slide count, canvas size (default 1080×1350) |
+| `page(n, body, deco)` | full slide: background, grid, deco, logo + `n/TOTAL` pill, body |
+| `render(slug, n, svg)` / `save_png(svg, path)` | write PNG |
+| `cover(slug, eyebrow, l1, l2, sub, deco)` | standard cover slide (renders itself as slide 1) |
+| `cta_slide(slug, l1, l2, deco)` | standard final slide (renders itself as slide TOTAL) |
+| `headline(y, l1, l2, size=136)` → `(svg, y_bottom, size)` | two-line headline, line 2 lime, auto-fit |
+| `para(x, y, text, size, color, maxw)` → `(svg, y_last)` | wrapped paragraph |
+| `text(...)`, `rich(x, y, [(s, color, weight)], size)` | single line / mixed styling |
+| `pill(x, y, label, size, outline, fill, tcolor)` → `(svg, w, h)` | pills, buttons ("Leret →", site button) |
+| `panel(x, y, w, h)` | dark rounded card |
+| `num_rows(top, [(title, desc)])` → `(svg, y_bottom)` | numbered steps in one panel |
+| `source_pill(x, y, kind)` | quran / hadis / riwayat / legenda / nabi pill in legend colours |
+| `arabic(x, y, text, size, anchor="end")` → `(svg, w, h)` | correctly shaped Arabic (Amiri via PIL+raqm) |
+| `globe`, `network`, `tree_deco`, `river_deco`, `neuron_deco`, `grid` | decorations |
+
+Notes
+- Never put Arabic through `text()`: cairosvg cannot join Arabic letters. Use `arabic()`.
+  The single sign ﷺ is fine in `text()` (handled automatically).
+- Inner-slide headline baseline at y ≈ 400; cover headline is placed by `cover()`.
+- Keep body ≥ 34 px and footnotes ≥ 26 px so text stays readable on a phone.
+- Use one lime accent per slide (headline line 2 or the CTA button); don't add more lime.
+- Decorations sit at low opacity and never under body text.
+
+## Slide patterns that worked (Dec 2026)
+- **Feature tour** (6): cover → what is it (+ "5,000+" stat panel) → how one item looks (mock card) →
+  legend → how to use (numbered rows) → CTA.
+- **Myth-buster** (6): "Salah faham biasa" eyebrow → the real centre → chips of what else is inside →
+  how legends are marked → legend panel → CTA.
+- **Intro** (5): name → what → 4 feature tiles → sources + legend → CTA.
+
+## Caption format (see `examples/captions/`)
+Line 1 = hook (the slide-1 headline as a sentence). 2–3 short paragraphs. Fixed stat line if useful.
+CTA "Terokai … di jejaksamawi.my. Pautan di bio." Hashtags last: `#JejakSamawi` + 3–5.

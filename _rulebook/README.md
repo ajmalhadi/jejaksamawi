@@ -25,11 +25,11 @@ Ajmal (Boss)
 | `07-media.md` | JS Media: roles, fact rules, batch flow, Media checklist |
 | `08-impact.md` | JS Impact: data sources, reading rules, weekly report |
 | `09-developer.md` | JS Developer: Data Engineer, QA checklist |
+| `10-without-ai.md` | exit plan: where everything lives, doing the work by hand, restoring data |
 
 Departments are roles, not agents that run all the time: Brain switches on only
-what a task needs. The production kit for social content lives in the
-`jejak-samawi-poster` skill; its rules for social content are referenced from
-`07-media.md`.
+what a task needs. The production kit for social content lives in
+`_media-kit/` (canonical); the Claude skills only point to this repo.
 
 The folder name starts with `_` so GitHub Pages does not publish it on the site.
 The repository itself is public, so nothing secret goes in here (no keys other

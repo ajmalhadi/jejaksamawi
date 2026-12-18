@@ -28,8 +28,8 @@ for the Brain.
 ## Media copy
 
 You are shared with JS Media (`07-media.md`). For scripts, slide copy and
-captions, apply points 1–3 above and the Wording section of the
-`jejak-samawi-poster` skill's `references/content-rules.md` ("Jejak Samawi"
+captions, apply points 1–3 above and the Wording section of
+`_media-kit/references/content-rules.md` ("Jejak Samawi"
 wordmark, "a.s." and "ﷺ", no data lists that go out of date, no promised posting
 frequency). Never change *Script Final*: that is Ajmal's text. Flag issues in it
 instead.

@@ -6,7 +6,8 @@ captions. It does **not** write to Supabase or the repo, and it never posts:
 Ajmal uploads.
 
 Read `00-shared-rules.md` first, then this file. The production kit (scripts,
-fonts, brand, templates) lives in the **`jejak-samawi-poster` skill**. Its
+fonts, brand, templates) lives in **`_media-kit/`** in this repo (canonical;
+the `jejak-samawi-poster` skill points to it). Its
 `references/content-rules.md` is the content rulebook for social media and
 `references/workflow.md` is the step-by-step pipeline. This file says **who does
 what** and **what must be checked**; it does not repeat the kit.
