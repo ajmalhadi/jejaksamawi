@@ -37,7 +37,9 @@ Content Tracker → Performance sheet (Apps Script: tools/content-tracker/Perfor
   and format: treat it as unconfirmed. Never type into the Dashboard sheet.
 - Secrets the Action needs (GitHub repo settings): `IG_ACCESS_TOKEN`,
   `THREADS_ACCESS_TOKEN`, `TIKTOK_CLIENT_SECRET`, `SB_SECRET_KEY`,
-  `GOATCOUNTER_TOKEN`. The sheet token lives in `private.sheet_tokens` and in the
+  `GOATCOUNTER_TOKEN`, `META_APP_ID`, `META_APP_SECRET`. Instagram and Threads
+  tokens renew themselves; the newest copy lives in `social_tokens` (the GitHub
+  secret is only the first token). The sheet token lives in `private.sheet_tokens` and in the
   Apps Script's Script Properties (`PERF_TOKEN`), never in the repo.
 
 ## Rules for reading the numbers
