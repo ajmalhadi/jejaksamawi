@@ -68,11 +68,12 @@ added to Supabase, so the cards on jejaksamawi.my stay in step with the content.
 
 ## Fixed split of work with Ajmal
 
-- Ajmal picks the topic and series, writes the **final script** (tracker:
-  *Script Final*), records the voice-over, approves and uploads.
+- Ajmal picks the topic and series, approves and uploads. **Rusydan** reviews
+  and edits the script **directly in its Doc** (one Doc per script, no separate
+  draft/final), then records the voice-over from that Doc.
 - Claude drafts, builds, syncs, checks, writes the caption, saves script and
   caption as Docs in the Drive database and links them in the tracker. The
-  tracker is the dashboard; Drive holds the files. The video is always built from *Script Final*, never from the draft.
+  tracker is the dashboard; Drive holds the files. The video is always built from the script Doc **as Rusydan left it** at voice-over time.
 
 ## Batch flow
 
@@ -82,8 +83,8 @@ added to Supabase, so the cards on jejaksamawi.my stay in step with the content.
 3. Script     — Idea & Skrip: draft script/copy + caption → Docs in the Drive
                 database (series folder), linked in the tracker
 4. Audit      — new facts only → Research Auditor; sensitive → ustaz flag
-5. Ajmal      — writes Script Final, records voice-over
-6. Build      — Video / Infografik from Script Final
+5. Rusydan    — edits the script Doc, records voice-over
+6. Build      — Video / Infografik from the edited script Doc
 7. Checklist  — Media checklist below, every item
 7b. Site      — Brain writes audited new facts to Supabase (see above)
 8. Deliver    — files + caption to Ajmal (SendUserFile), tracker updated
@@ -110,13 +111,13 @@ Brand and build
 - [ ] Text inside safe zones; nothing overlapping; Arabic shaped correctly
 - [ ] No burnt-in subtitles on story videos
 - [ ] Every photo is licensed and credited on screen
-- [ ] Video built from *Script Final*; audio synced (checked on 4–6 stills)
+- [ ] Video built from the script Doc as edited by Rusydan; audio synced (checked on 4–6 stills)
 
 Publishing
 - [ ] File names follow the kit's naming
 - [ ] Script and caption are Docs in the right Drive series folder (`_media-kit/references/drive-database.md`)
-- [ ] Tracker row: Script Draft and Caption links, Poster/Video links once uploaded, Main Sources, Status, step ticks
-- [ ] *Script Final* and *Published URL* never overwritten
+- [ ] Tracker row: Script and Caption links, Poster/Video links once uploaded, Main Sources, Status, step ticks
+- [ ] Once Rusydan has edited a script Doc (Status Voiceover or later), Claude does not change it unless asked; *Published URL* never overwritten
 
 An item that fails any box goes back to its role once. If it still fails, it is
 not delivered, and the report says why.
