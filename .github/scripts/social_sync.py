@@ -23,7 +23,12 @@ Env:
   GOATCOUNTER_TOKEN     GoatCounter API key (read stats); fills site_daily and
                         site_refs (visitors per page and per referrer per day)
   GOATCOUNTER_URL       GoatCounter site (default below)
+
+Video covers: the newest TikTok and Instagram covers are saved as small JPEGs
+in assets/thumbs/<platform>-<post_id>.jpg (the API image links expire within
+hours, so the site cannot use them directly). The workflow commits that folder.
 """
+import io
 import json
 import os
 import sys
@@ -31,6 +36,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 MYT = timezone(timedelta(hours=8))
 TODAY = datetime.now(MYT).date().isoformat()
@@ -45,7 +51,7 @@ TT_CLIENT_KEY = os.environ.get('TIKTOK_CLIENT_KEY', 'sbawwa4gp4xrhw6e3b').strip(
 TT_SECRET = os.environ.get('TIKTOK_CLIENT_SECRET', '').strip()
 TT_API = 'https://open.tiktokapis.com/v2'
 TT_USER_FIELDS = 'open_id,display_name,follower_count,following_count,likes_count,video_count'
-TT_VIDEO_FIELDS = ('id,create_time,title,video_description,share_url,duration,'
+TT_VIDEO_FIELDS = ('id,create_time,title,video_description,share_url,duration,cover_image_url,'
                    'view_count,like_count,comment_count,share_count')
 
 FB_GRAPH = 'https://graph.facebook.com/v24.0'
@@ -58,6 +64,11 @@ GC_DAYS = 8  # re-read the last 8 days every run, so late counts are corrected
 
 MAX_POSTS = 300
 CAPTION_MAX = 500
+
+THUMB_DIR = Path(__file__).resolve().parents[2] / 'assets' / 'thumbs'
+THUMB_WIDTH = 360      # shown at 150 CSS px wide, so 2x for sharp phones
+THUMB_KEEP = 24        # newest covers kept per platform
+THUMBS = []            # (platform, post_id, posted_at, image url), filled by the syncs
 
 
 class ApiError(Exception):
@@ -135,7 +146,7 @@ def sync_instagram():
     uid = acct.get('id', uid)
     media = paged(base, f'{uid}/media', {
         'fields': 'id,caption,media_type,media_product_type,permalink,timestamp,'
-                  'like_count,comments_count',
+                  'like_count,comments_count,thumbnail_url,media_url',
         'limit': 50,
     }, IG_TOKEN)
 
@@ -147,6 +158,9 @@ def sync_instagram():
             'posted_at': m.get('timestamp'), 'media_type': kind,
             'permalink': m.get('permalink'), 'caption': clip(m.get('caption')),
         })
+        cover = m.get('thumbnail_url') or (m.get('media_url') if m.get('media_type') == 'IMAGE' else None)
+        if cover:
+            THUMBS.append(('instagram', m['id'], m.get('timestamp') or '', cover))
         ins = insights(base, m['id'], ['views', 'reach', 'likes', 'comments', 'shares',
                                        'saved', 'total_interactions', 'ig_reels_avg_watch_time',
                                        'profile_visits', 'follows'], IG_TOKEN)
@@ -320,6 +334,8 @@ def sync_tiktok():
             'media_type': 'VIDEO', 'permalink': v.get('share_url'),
             'caption': clip(v.get('video_description') or v.get('title')),
         })
+        if v.get('cover_image_url'):
+            THUMBS.append(('tiktok', v['id'], posts[-1]['posted_at'] or '', v['cover_image_url']))
         daily.append({
             'platform': 'tiktok', 'post_id': v['id'], 'captured_on': TODAY,
             'views': v.get('view_count'), 'likes': v.get('like_count'),
@@ -522,6 +538,51 @@ def upsert(table, rows, conflict):
             raise SystemExit(f'Supabase {table}: HTTP {e.code} {e.read()[:300]!r}')
 
 
+def save_thumbs():
+    """Download the newest covers that are not saved yet; drop covers of older posts."""
+    try:
+        from PIL import Image
+    except ImportError:
+        Image = None
+        print('Covers: Pillow not installed, saving original size.', file=sys.stderr)
+    THUMB_DIR.mkdir(parents=True, exist_ok=True)
+    keep, added, failed = set(), 0, 0
+    for platform in ('tiktok', 'instagram'):
+        items = sorted((t for t in THUMBS if t[0] == platform), key=lambda t: t[2], reverse=True)
+        for _, post_id, _, url in items[:THUMB_KEEP]:
+            name = f'{platform}-{post_id}.jpg'
+            keep.add(name)
+            path = THUMB_DIR / name
+            if path.exists():
+                continue
+            try:
+                req = urllib.request.Request(url, headers={'User-Agent': 'jejaksamawi-sync'})
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    data = r.read()
+                if Image:
+                    img = Image.open(io.BytesIO(data)).convert('RGB')
+                    if img.width > THUMB_WIDTH:
+                        img = img.resize((THUMB_WIDTH, round(img.height * THUMB_WIDTH / img.width)),
+                                         Image.LANCZOS)
+                    img.save(path, 'JPEG', quality=80, progressive=True)
+                else:
+                    path.write_bytes(data)
+                added += 1
+            except Exception as e:  # one bad cover must not stop the sync
+                failed += 1
+                print(f'  cover skipped for {platform} {post_id}: {type(e).__name__}', file=sys.stderr)
+    # Only prune when this run saw covers for both platforms, so a failed API
+    # call never wipes the folder.
+    removed = 0
+    if {t[0] for t in THUMBS} >= {'tiktok', 'instagram'}:
+        for f in THUMB_DIR.glob('*.jpg'):
+            if f.name not in keep:
+                f.unlink()
+                removed += 1
+    print(f'Covers: {added} new, {removed} removed, {failed} failed, '
+          f'{len(list(THUMB_DIR.glob("*.jpg")))} in assets/thumbs.')
+
+
 def main():
     posts, daily, failed = [], [], []
     try:
@@ -537,6 +598,8 @@ def main():
         except ApiError as e:
             failed.append(name)
             print(f'{name} FAILED: {e}', file=sys.stderr)
+
+    save_thumbs()
 
     site_pages, site_refs = [], []
     try:

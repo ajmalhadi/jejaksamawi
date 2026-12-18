@@ -817,8 +817,11 @@ body.noscroll{overflow:hidden}
 .hm-vids{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
 .hm-vid{flex:none;width:150px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
 .hm-thumb{position:relative;aspect-ratio:9/16;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;display:flex;align-items:flex-end;padding:12px;color:var(--ink);text-decoration:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
-.hm-thumb span{font-weight:800;font-size:14px;line-height:1.25}
-.hm-thumb .play{position:absolute;top:10px;left:10px;width:30px;height:30px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center}
+.hm-thumb span{position:relative;font-weight:800;font-size:14px;line-height:1.25}
+.hm-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hm-thumb.has-img::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(10,14,20,.88))}
+.hm-thumb.has-img>span:not(.play){z-index:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.hm-thumb .play{position:absolute;z-index:1;top:10px;left:10px;width:30px;height:30px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center}
 .hm-vrow{display:flex;gap:6px}
 .hm-vrow a{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;min-height:44px;min-width:44px;padding:0 10px}
 .hm-vrow .tt{background:var(--lime);color:var(--lime-ink);flex:1}
@@ -3342,15 +3345,24 @@ document.addEventListener('click',async e=>{
 
   // Latest videos: TikTok link first, Instagram copy of the same post (posted within 30 minutes) second.
   const logo=t=>{ const s=document.querySelector(`.foot-social a[title="${t}"] svg`); return s?s.outerHTML:t; };
-  fetch(`${SB_URL}/rest/v1/social_posts?select=platform,posted_at,media_type,permalink,caption&platform=in.(tiktok,instagram)&order=posted_at.desc&limit=40`,{headers:{apikey:SB_KEY}})
+  fetch(`${SB_URL}/rest/v1/social_posts?select=platform,post_id,posted_at,media_type,permalink,caption&platform=in.(tiktok,instagram)&order=posted_at.desc&limit=40`,{headers:{apikey:SB_KEY}})
     .then(r=>r.ok?r.json():[]).then(rows=>{
       const tt=rows.filter(r=>r.platform==='tiktok'&&r.permalink), ig=rows.filter(r=>r.platform==='instagram'&&r.permalink);
       const clean=u=>{ try{ const x=new URL(u); x.search=''; return x.href; }catch(e){ return u; } };
       const V=tt.slice(0,6).map(r=>{ const t=Date.parse(r.posted_at), m=ig.find(i=>Math.abs(Date.parse(i.posted_at)-t)<18e5);
         const title=String(r.caption||'').split(/[.\n?!]/)[0].trim()||'Tonton video';
-        return {title, tt:clean(r.permalink), ig:m?m.permalink:null}; });
+        return {title, tt:clean(r.permalink), ig:m?m.permalink:null,
+          thumbs:[`/assets/thumbs/tiktok-${r.post_id}.jpg`].concat(m?[`/assets/thumbs/instagram-${m.post_id}.jpg`]:[])}; });
       if(!V.length) return;
-      $('hmVids').innerHTML=V.map(v=>`<div class="hm-vid"><a class="hm-thumb" href="${esc(v.tt)}" target="_blank" rel="noopener" aria-label="Tonton di TikTok: ${esc(v.title)}"><span class="play"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span><span>${esc(v.title)}</span></a><div class="hm-vrow"><a class="tt" href="${esc(v.tt)}" target="_blank" rel="noopener" aria-label="Tonton di TikTok" title="TikTok">${logo('TikTok')}</a>${v.ig?`<a class="ig" href="${esc(v.ig)}" target="_blank" rel="noopener" aria-label="Tonton di Instagram" title="Instagram">${logo('Instagram')}</a>`:''}</div></div>`).join('');
+      $('hmVids').innerHTML=V.map(v=>`<div class="hm-vid"><a class="hm-thumb" href="${esc(v.tt)}" target="_blank" rel="noopener" aria-label="Tonton di TikTok: ${esc(v.title)}" data-thumbs="${esc(v.thumbs.join(' '))}"><span class="play"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span><span>${esc(v.title)}</span></a><div class="hm-vrow"><a class="tt" href="${esc(v.tt)}" target="_blank" rel="noopener" aria-label="Tonton di TikTok" title="TikTok">${logo('TikTok')}</a>${v.ig?`<a class="ig" href="${esc(v.ig)}" target="_blank" rel="noopener" aria-label="Tonton di Instagram" title="Instagram">${logo('Instagram')}</a>`:''}</div></div>`).join('');
+      // Covers are saved daily by the social-sync workflow; try TikTok, then Instagram, else keep the plain card.
+      $('hmVids').querySelectorAll('.hm-thumb[data-thumbs]').forEach(a=>{
+        const L=a.dataset.thumbs.split(' ').filter(Boolean); if(!L.length) return;
+        const img=new Image(); img.alt=''; img.loading='lazy'; img.decoding='async';
+        img.onload=()=>a.classList.add('has-img');
+        img.onerror=()=>{ L.shift(); if(L.length) img.src=L[0]; else img.remove(); };
+        img.src=L[0]; a.prepend(img);
+      });
       $('hmVidPanel').hidden=false; $('hmTwo').classList.remove('novid');
     }).catch(()=>{});
 

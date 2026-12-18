@@ -3,6 +3,8 @@ name: Social stats sync
 # Every day: read Instagram, Threads, TikTok and GoatCounter (website) stats from the official APIs and upsert
 # them into the private Supabase tables social_posts and social_daily.
 # Without the SB_SECRET_KEY secret it runs as a dry run (fetch only).
+# It also saves the newest TikTok/Instagram video covers into assets/thumbs/
+# (shown on the home page) and commits them.
 
 on:
   schedule:
@@ -10,7 +12,7 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: social-sync
@@ -27,6 +29,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install Pillow
+        run: pip install --quiet pillow
+
       - name: Sync social stats
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -37,3 +42,22 @@ jobs:
           META_APP_ID: ${{ secrets.META_APP_ID }}
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
         run: python .github/scripts/social_sync.py
+
+      - name: Commit video covers
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -d assets/thumbs ] || { echo "No covers folder."; exit 0; }
+          git add -A assets/thumbs
+          if git diff --cached --quiet; then
+            echo "No cover changes."
+            exit 0
+          fi
+          git commit -q -m "Update video covers ($(date -u +%Y-%m-%d))"
+          # Other workflows may have pushed meanwhile; only this one writes assets/thumbs.
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
