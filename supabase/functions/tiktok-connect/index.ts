@@ -193,6 +193,7 @@ Deno.serve(async (req) => {
       stored: { videos: videos.length, date: today },
     }, 200, origin);
   } catch (e) {
+    console.error('tiktok-connect failed:', String((e as Error).message ?? e));
     return reply({ error: 'failed', detail: String((e as Error).message ?? e) }, 502, origin);
   }
 });
