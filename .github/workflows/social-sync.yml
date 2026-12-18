@@ -1,6 +1,6 @@
 name: Social stats sync
 
-# Every day: read Instagram and Threads stats from the official APIs and upsert
+# Every day: read Instagram, Threads and TikTok stats from the official APIs and upsert
 # them into the private Supabase tables social_posts and social_daily.
 # Without the SB_SECRET_KEY secret it runs as a dry run (fetch only).
 
@@ -31,5 +31,6 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           SB_SECRET_KEY: ${{ secrets.SB_SECRET_KEY }}
         run: python .github/scripts/social_sync.py

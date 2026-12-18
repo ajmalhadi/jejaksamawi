@@ -1,6 +1,6 @@
 """Daily sync of Jejak Samawi social stats into Supabase.
 
-Reads every post from the official APIs (Instagram, Threads; TikTok later),
+Reads every post from the official APIs (Instagram, Threads, TikTok),
 then upserts:
   - public.social_posts  one row per post (metadata)
   - public.social_daily  one row per post per day (running totals that day),
@@ -14,6 +14,8 @@ Env:
   IG_ACCESS_TOKEN       Instagram token (Meta developer app)
   IG_USER_ID            Instagram professional account id (default below)
   THREADS_ACCESS_TOKEN  Threads token
+  TIKTOK_CLIENT_SECRET  TikTok app client secret (tokens live in social_tokens,
+                        written by the tiktok-connect Edge Function)
   SB_URL                Supabase URL (default: project jejaksamawi)
   SB_SECRET_KEY         Supabase secret / service_role key (write access)
 """
@@ -34,6 +36,12 @@ SB_KEY = os.environ.get('SB_SECRET_KEY', '').strip()
 IG_TOKEN = os.environ.get('IG_ACCESS_TOKEN', '').strip()
 IG_USER_ID = os.environ.get('IG_USER_ID', '17841480791341149').strip()
 TH_TOKEN = os.environ.get('THREADS_ACCESS_TOKEN', '').strip()
+TT_CLIENT_KEY = os.environ.get('TIKTOK_CLIENT_KEY', 'sbawwa4gp4xrhw6e3b').strip()
+TT_SECRET = os.environ.get('TIKTOK_CLIENT_SECRET', '').strip()
+TT_API = 'https://open.tiktokapis.com/v2'
+TT_USER_FIELDS = 'open_id,display_name,follower_count,following_count,likes_count,video_count'
+TT_VIDEO_FIELDS = ('id,create_time,title,video_description,share_url,duration,'
+                   'view_count,like_count,comment_count,share_count')
 
 FB_GRAPH = 'https://graph.facebook.com/v24.0'
 IG_GRAPH = 'https://graph.instagram.com/v24.0'
@@ -210,6 +218,114 @@ def sync_threads():
     return posts, daily
 
 
+# --- TikTok -----------------------------------------------------------------
+
+def sb_headers():
+    h = {'apikey': SB_KEY, 'Content-Type': 'application/json'}
+    if not SB_KEY.startswith('sb_'):  # legacy service_role JWT
+        h['Authorization'] = f'Bearer {SB_KEY}'
+    return h
+
+
+def tt_request(path, token=None, body=None, form=None):
+    headers = {}
+    data = None
+    if form is not None:
+        data = urllib.parse.urlencode(form).encode()
+        headers['Content-Type'] = 'application/x-www-form-urlencoded'
+    elif body is not None:
+        data = json.dumps(body).encode()
+        headers['Content-Type'] = 'application/json'
+    if token:
+        headers['Authorization'] = f'Bearer {token}'
+    req = urllib.request.Request(f'{TT_API}/{path}', data=data, headers=headers,
+                                 method='POST' if data is not None else 'GET')
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            out = json.load(r)
+    except urllib.error.HTTPError as e:
+        try:
+            out = json.load(e)
+        except Exception:
+            out = {}
+        err = out.get('error')
+        msg = err.get('message') if isinstance(err, dict) else out.get('error_description', '')
+        raise ApiError(f'HTTP {e.code} on TikTok {path.split("?")[0]}: {msg}') from None
+    err = out.get('error')
+    if isinstance(err, dict) and err.get('code') not in (None, 'ok'):
+        raise ApiError(f'TikTok {path.split("?")[0]}: {err.get("code")} {err.get("message", "")}')
+    return out
+
+
+def sync_tiktok():
+    if not (SB_KEY and TT_SECRET):
+        print('TikTok: needs SB_SECRET_KEY and TIKTOK_CLIENT_SECRET, skipped.')
+        return [], []
+    req = urllib.request.Request(
+        f'{SB_URL}/rest/v1/social_tokens?platform=eq.tiktok&select=refresh_token',
+        headers=sb_headers())
+    with urllib.request.urlopen(req, timeout=60) as r:
+        rows = json.load(r)
+    if not rows:
+        print('TikTok: account not connected yet (jejaksamawi.my/tiktok/), skipped.')
+        return [], []
+
+    # Access tokens last 24 hours, so refresh on every run. The refresh token
+    # rotates, so save the new pair before doing anything else.
+    tok = tt_request('oauth/token/', form={
+        'client_key': TT_CLIENT_KEY, 'client_secret': TT_SECRET,
+        'grant_type': 'refresh_token', 'refresh_token': rows[0]['refresh_token'],
+    })
+    if not tok.get('access_token'):
+        raise ApiError(f'TikTok refresh failed: {tok.get("error_description") or tok.get("error")}')
+    now = datetime.now(timezone.utc)
+    patch = {
+        'access_token': tok['access_token'], 'refresh_token': tok['refresh_token'],
+        'access_expires_at': (now + timedelta(seconds=tok.get('expires_in', 0))).isoformat(),
+        'refresh_expires_at': (now + timedelta(seconds=tok.get('refresh_expires_in', 0))).isoformat(),
+        'scope': tok.get('scope'), 'updated_at': now.isoformat(),
+    }
+    req = urllib.request.Request(
+        f'{SB_URL}/rest/v1/social_tokens?platform=eq.tiktok', method='PATCH',
+        data=json.dumps(patch).encode(), headers=dict(sb_headers(), Prefer='return=minimal'))
+    urllib.request.urlopen(req, timeout=60).read()
+    token = tok['access_token']
+
+    user = tt_request(f'user/info/?fields={TT_USER_FIELDS}', token).get('data', {}).get('user', {})
+    videos, cursor = [], None
+    while True:
+        page = tt_request(f'video/list/?fields={TT_VIDEO_FIELDS}', token,
+                          body={'max_count': 20, **({'cursor': cursor} if cursor else {})}
+                          ).get('data', {})
+        videos += page.get('videos', [])
+        if not page.get('has_more') or len(videos) >= MAX_POSTS:
+            break
+        cursor = page.get('cursor')
+
+    posts, daily = [], []
+    for v in videos:
+        posted = v.get('create_time')
+        posts.append({
+            'platform': 'tiktok', 'post_id': v['id'],
+            'posted_at': datetime.fromtimestamp(posted, timezone.utc).isoformat() if posted else None,
+            'media_type': 'VIDEO', 'permalink': v.get('share_url'),
+            'caption': clip(v.get('video_description') or v.get('title')),
+        })
+        daily.append({
+            'platform': 'tiktok', 'post_id': v['id'], 'captured_on': TODAY,
+            'views': v.get('view_count'), 'likes': v.get('like_count'),
+            'comments': v.get('comment_count'), 'shares': v.get('share_count'),
+            'extra': {'duration': v.get('duration')} if v.get('duration') is not None else None,
+        })
+    daily.append({
+        'platform': 'tiktok', 'post_id': '_account', 'captured_on': TODAY,
+        'followers': user.get('follower_count'), 'likes': user.get('likes_count'),
+        'extra': {'following': user.get('following_count'), 'video_count': user.get('video_count')},
+    })
+    print(f'TikTok: {len(posts)} videos, followers {user.get("follower_count")}.')
+    return posts, daily
+
+
 # --- Supabase ---------------------------------------------------------------
 
 def upsert(table, rows, conflict):
@@ -237,7 +353,8 @@ def upsert(table, rows, conflict):
 
 def main():
     posts, daily, failed = [], [], []
-    for name, fn in (('Instagram', sync_instagram), ('Threads', sync_threads)):
+    for name, fn in (('Instagram', sync_instagram), ('Threads', sync_threads),
+                     ('TikTok', sync_tiktok)):
         try:
             p, d = fn()
             posts += p
