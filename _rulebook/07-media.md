@@ -46,6 +46,25 @@ Shared roles from other departments:
 4. Prophet stories, sirah, aqidah and Ramadan rulings are flagged for **ustaz
    review** in the tracker before posting.
 
+## New facts go back into the site (standing rule, 18 Dec 2026)
+
+Every new fact that passes the Research Auditor for a video or carousel is also
+added to Supabase, so the cards on jejaksamawi.my stay in step with the content.
+
+| The new fact is … | It goes in as … |
+| --- | --- |
+| a new figure, place or people | a new node with all five basics and nasab rules (`00-shared-rules.md`), in a research packet |
+| an extra fact about an existing node | a note on that node's card, with its ref |
+| a story detail only (dialogue, lesson, mood) | nothing; it stays in the content |
+
+- A fact that **contradicts** an existing card is never written directly. Brain
+  brings it to Ajmal, and he decides which is right.
+- A new node that cannot meet the five basics is not written; it is listed as an
+  exclusion for the site (it may still be used in the content if audited).
+- Order: Research Auditor → Editor → QA checklist (`09-developer.md`) → Brain
+  writes → **before the content is posted**, so the link in bio already shows it.
+- The content report says what was added: rows per table, before → after.
+
 ## Fixed split of work with Ajmal
 
 - Ajmal picks the topic and series, writes the **final script** (tracker:
@@ -63,6 +82,7 @@ Shared roles from other departments:
 5. Ajmal      — writes Script Final, records voice-over
 6. Build      — Video / Infografik from Script Final
 7. Checklist  — Media checklist below, every item
+7b. Site      — Brain writes audited new facts to Supabase (see above)
 8. Deliver    — files + caption to Ajmal (SendUserFile), tracker updated
 9. Publish    — Ajmal uploads and adds the Published URL; Publisher sets the status
 ```
@@ -100,5 +120,6 @@ not delivered, and the report says why.
 ## Report to Ajmal
 
 In Bahasa Malaysia, short: what was made, sources, exclusions, ustaz flags,
+rows added to Supabase (before → after),
 checklist result (all pass, or which boxes were fixed), and anything he must
 decide.
