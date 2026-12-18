@@ -66,7 +66,7 @@ OPTIONAL = {'people_regions', 'people_groups', 'peoples', 'people_phases', 'peop
 OWNED_DIRS = ['tokoh', 'bahasa', 'bangsa', 'pokok-induk', 'peta-induk', 'evolusi-bahasa',
               'sungai-bangsa', 'rujukan']
 # Static pages of the main site that stay in the sitemap.
-EXTRA_URLS = ['/']
+EXTRA_URLS = ['/', '/privasi/', '/terma/']
 
 
 # ---------------------------------------------------------------- data loading
@@ -277,7 +277,7 @@ def page(path, title, description, body, crumbs, app_link, app_label, section=No
 {body}
 <p class="cta"><a class="btn" href="{app_link}">{esc(app_label)}</a></p>
 </main>
-<footer class="foot"><div class="in">© 2026 Hak Cipta Terpelihara <a href="https://www.instagram.com/jejaksamawi/" rel="noopener">@jejaksamawi</a> · Dibangunkan oleh <a href="https://www.instagram.com/ajmalowski/" rel="noopener">@ajmalowski</a> dan <a href="https://www.instagram.com/_rusydan/" rel="noopener">@_rusydan</a></div></footer>
+<footer class="foot"><div class="in">© 2026 Hak Cipta Terpelihara <a href="https://www.instagram.com/jejaksamawi/" rel="noopener">@jejaksamawi</a> · Dibangunkan oleh <a href="https://www.instagram.com/ajmalowski/" rel="noopener">@ajmalowski</a> dan <a href="https://www.instagram.com/_rusydan/" rel="noopener">@_rusydan</a> · <a href="/privasi/">Dasar Privasi</a> · <a href="/terma/">Terma Perkhidmatan</a></div></footer>
 </body>
 </html>
 '''
