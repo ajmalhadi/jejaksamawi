@@ -31,7 +31,7 @@ You are shared with JS Media (`07-media.md`). For scripts, slide copy and
 captions, apply points 1–3 above and the Wording section of
 `_media-kit/references/content-rules.md` ("Jejak Samawi"
 wordmark, "a.s." and "ﷺ", no data lists that go out of date, no promised posting
-frequency). Never change *Script Final*: that is Ajmal's text. Flag issues in it
+frequency). Never change a script Doc after Rusydan has edited it (Status Voiceover or later): that is the recorded text. Flag issues in it
 instead.
 
 ## Output

@@ -21,7 +21,7 @@ files. A tracker cell never holds a long script or caption: it holds a short lin
 
 | Folder | Perkenalan | Generasi Nabi | Siri Ramadan |
 | --- | --- | --- | --- |
-| 01 Draf Skrip `1TfyN2VxOi-O_gCFv8XY0dj6xr0YqYvYw` | `1AD5Hwl81H10wbe2tkqhWlnKL730iiaxd` | `19nH6k58ux1-w69PJZg4DaxO9AiyhkPJg` | `1XtY4Cz5RJ50zWhiTkdfA3GOb9-rMpAM8` |
+| 01 Skrip `1TfyN2VxOi-O_gCFv8XY0dj6xr0YqYvYw` | `1AD5Hwl81H10wbe2tkqhWlnKL730iiaxd` | `19nH6k58ux1-w69PJZg4DaxO9AiyhkPJg` | `1XtY4Cz5RJ50zWhiTkdfA3GOb9-rMpAM8` |
 | 02 Kapsyen `1bFoN02B86qbT9Ai6IeQVChFNmAsK37sJ` | `1LUtisgERIVgvKe3Y8N_VPV4A63AQaHdk` | `16g5ZL6R0Ay3w-VbKcI88NciWJRn7bEeX` | `1vIV0euWA0RXHy5tNz6i4O03Rmo8Y0wPj` |
 | 03 Poster `1NVZExrTNGSbqPuJbbKgNCDF1bVauIhy9` | `15OTjvHj63ZEOjqrrxVmp7FmYBaYe-ZR7` | `12pDqt1O0Cy9gts27YeOSi_awKIF-ZbE9` | `1XJhqEXcNnfF8FcCWes0PpWFMzSfMG1mC` |
 | 04 Video › 1 Draf (sebelum voiceover) `1bE23kl4v7M6vDvaVAoRQrpy6b-bdQ06B` | `1vCzQCmdzYyA6U7kjJbeRFAWbtm7J0isZ` | `18k6M3g1Z_dxyN0yCbfZaPPovQczdiXX5` | `1kUueTqB793b33Uf5n_l3kfPcGjU-EF_M` |
@@ -34,7 +34,7 @@ as the tracker's *Series* column), and a new row in this table.
 
 ## File names
 
-- Script: `JS0XX Skrip Draf - <Working Title>` (Google Doc)
+- Script: `JS0XX Skrip - <Working Title>` (Google Doc; one per script, Rusydan edits it in place)
 - Caption: `JS0XX Kapsyen - <Working Title>` (Google Doc)
 - Poster/carousel: `JS0XX_poster_<n>.png`
 - Video: `JS0XX_video_draf.mp4`, `JS0XX_video_voiceover.mp4`, `JS0XX_video_final.mp4`
@@ -45,8 +45,7 @@ In titles, write `1/2` as `bhg 1-2` and drop `:`, `'` and other punctuation.
 
 | Column | Holds |
 | --- | --- |
-| Script Draft (Claude) | `=HYPERLINK("https://docs.google.com/document/d/<id>/edit","📄 Skrip")` |
-| Script Final (Ajmal / Rusydan) | link to their own Doc, if they keep one (never overwrite) |
+| Script (Doc) | `=HYPERLINK("https://docs.google.com/document/d/<id>/edit","📄 Skrip")` — the one script Doc; there is no separate final column |
 | Caption (Claude) | `=HYPERLINK("…/document/d/<id>/edit","💬 Kapsyen")` |
 | Poster | link to the PNG (or to the carousel's set) — label `🖼 Poster` |
 | Video Draf / Video Voiceover / Video Final | link to the MP4 — label `▶ Tonton` |
@@ -64,7 +63,9 @@ Read the header row (row 4) before writing: columns may move.
 3. Write the `HYPERLINK` formula into the row with the Sheets connector
    (`update_formulas`), not plain text.
 4. A changed script goes into the **same Doc** (Docs connector), so its version
-   history keeps the old draft. Do not make a second Doc for a new version.
+   history keeps the old text. Do not make a second Doc for a new version. Once
+   Rusydan has edited it (Status Voiceover or later), Claude only reads it unless
+   asked; before building a video, re-read it and build from what it says now.
 5. Videos and posters: Claude delivers the file to Ajmal (SendUserFile); Ajmal
    uploads it from the jejaksamawi account to the right folder; Claude then adds
    the link to the tracker.

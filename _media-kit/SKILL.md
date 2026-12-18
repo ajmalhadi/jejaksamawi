@@ -16,15 +16,16 @@ for fresh formats, hooks and design upgrades. The baseline is a floor, not a cei
 ## Who does what (fixed)
 - **Claude**: research and fact-check (sources first), **drafts the script** (or slide copy), builds visuals,
   syncs the video to Ajmal's voice, **writes the caption + hashtags**, runs QA, and **saves both as Google Docs in the Drive database, linked from the tracker**.
-- **Ajmal**: picks the topic, **reviews the draft and writes his own final script**, records the voice-over
-  himself, approves, uploads. His final script (not Claude's draft) is what goes into the video and subtitles.
+- **Rusydan**: reviews and **edits the script directly in its Google Doc** (one Doc per script, no separate
+  draft/final), then records the voice-over. The Doc as he left it is what goes into the video and subtitles.
+- **Ajmal**: picks the topic, approves, uploads.
 - Never post anything; Ajmal uploads.
 
 ## Content tracker (Google Sheets, single source of truth)
 "Jejak Samawi Content Tracker", id `1oLUmo_H5GPbFHnUEral-2g6L7eEbwqUXfnwDOZeWDC4` (Google Sheets connector).
 Sheets: Dashboard (formulas only, never type there), Content Planner (one row per item), Editorial Calendar
 and Performance (linked), Workflow, Lists. Read the header row 4 of Content Planner before writing: the
-columns used here are Hook, **Script Draft (Claude)**, **Script Final (Ajmal)**, **Caption (Claude)**,
+columns used here are Hook, **Script (Doc)**, **Caption (Claude)**,
 Main Sources, Ustaz Review, Status, the Y/N step ticks (Script, Fact Check, Visual, Voice-over, Final),
 Poster, Video Draf, Video Voiceover, Video Final, Asset / File, Claude Review, Suggestion.
 
@@ -35,8 +36,8 @@ tracker cells. Each one is a Google Doc in the "Jejak Samawi Database" Drive fol
 `04 Video › 1 Draf / 2 Voiceover / 3 Final`, also by series, with links in their columns. Folder IDs, file
 names and the exact steps are in **`references/drive-database.md`**: read it before writing anything.
 Short fields (Hook, Main Sources, Status, ticks, Claude Review) stay as text in the row.
-Never overwrite Script Final or Published URL. When Ajmal's final script differs from the draft, build the
-video from Script Final.
+Once Rusydan has edited a script Doc (Status Voiceover or later), do not change it unless asked; never
+overwrite Published URL. Always re-read the Doc before building the video and build from what it says now.
 
 ## Start every job
 0. Attach the repo `ajmalhadi/jejaksamawi` (`add_repo`, access `push`) and read `_rulebook/07-media.md`: Media roles, the Media checklist, and the standing rule that every new fact passing the Research Auditor is added to Supabase by Brain **before posting** (new figure → node with five basics; extra fact → note on the existing card; story detail → not added; contradiction → ask Ajmal). Report rows added (before → after).
@@ -63,9 +64,9 @@ ayah cards with shaped Arabic + BM translation + source chip, kinetic type for h
 Generasi Nabi episode and build from `scenes_story.py`.
 
 ## Video with Ajmal's voice (core loop)
-1. Claude writes the **draft script** as numbered lines (one line ≈ one scene; feature videos 8–13 lines / 45–85 s, story videos per the template), saves it as a Doc in the
-   Drive database and links it in the tracker (Script Draft), with the caption Doc likewise, and sends it to Ajmal (format: `examples/video-voiceover-scripts.md`).
-2. Ajmal reviews and writes his **final script** (tracker: Script Final). Put those final lines in `scripts.py`.
+1. Claude writes the **script** as numbered lines (one line ≈ one scene; feature videos 8–13 lines / 45–85 s, story videos per the template), saves it as a Doc in the
+   Drive database and links it in the tracker (Script), with the caption Doc likewise, and sends it to Ajmal (format: `examples/video-voiceover-scripts.md`).
+2. Rusydan edits the script **in the same Doc** and records. Re-read the Doc and put its lines in `scripts.py`.
 3. Render a **draft** with estimated timing so he can see it while recording (optional).
 4. When his recording arrives: `python3 voice_timing.py voice.m4a <key> timing.json` →
    `python3 render.py <key> --timing timing.json` → `python3 mix.py <key> voice.m4a`.
@@ -76,7 +77,7 @@ Generasi Nabi episode and build from `scenes_story.py`.
   headline line 2 lime, text inside safe zones, Arabic shaped correctly, source pills correct.
 - Re-read every fact against its source; list anything unverified as an exclusion in the report.
 - Send files with SendUserFile (carousel PNGs + caption.txt, or MP4 + caption). Report in Bahasa Malaysia.
-- Update the tracker row: links to the Script Draft and Caption Docs (and Poster / Video once Ajmal has uploaded
+- Update the tracker row: links to the Script and Caption Docs (and Poster / Video once Ajmal has uploaded
   them to Drive), Main Sources, Status and step ticks.
 
 ## Files
