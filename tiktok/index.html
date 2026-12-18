@@ -47,7 +47,9 @@ document.getElementById('go').addEventListener('click', function () {
     scope: 'user.info.basic,user.info.stats,video.list',
     response_type: 'code',
     redirect_uri: 'https://jejaksamawi.my/tiktok/callback/',
-    state: state
+    state: state,
+    // Always show the authorization page, even for an account that already approved.
+    disable_auto_auth: '1'
   });
   location.href = 'https://www.tiktok.com/v2/auth/authorize/?' + p.toString();
 });
