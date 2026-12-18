@@ -210,7 +210,7 @@ CONTACT_LABEL = {'script': 'tulisan', 'loan': 'kata pinjaman', 'shift': 'peralih
 
 # ---------------------------------------------------------------- page shell
 
-CSS_HREF = '/assets/halaman.css'
+CSS_HREF = '/assets/halaman.css?v=20261218'
 
 NAV = [
     ('/pokok-induk/', 'Pokok Induk'),
