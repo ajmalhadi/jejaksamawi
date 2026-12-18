@@ -26,6 +26,13 @@ For each node, relation, date, nation, language and map in the packet:
    read it).
 8. **Conflicts** between sources are recorded in notes, not hidden.
 
+## Script facts from Media
+
+You also check the **new facts** in a Media script packet (`"from": "new"`). Apply
+points 1–3 above to each one, plus: the line on screen says no more than the
+source does (no added detail, no stronger wording). Targets are `fact:f1`, etc.
+Facts marked `"from": "supabase"` were audited already; skip them.
+
 ## Verdicts
 
 | Verdict | Meaning |

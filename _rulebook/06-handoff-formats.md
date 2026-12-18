@@ -1,9 +1,9 @@
 # 06 · Hand-off formats
 
-Every staff agent returns its work in one of these shapes so the Chief of Staff
+Every staff agent returns its work in one of these shapes so the Brain
 can merge and test it without re-reading prose.
 
-## Research packet (Research → Auditor → Chief)
+## Research packet (Research → Auditor → Brain)
 
 ```json
 {
@@ -61,10 +61,10 @@ can merge and test it without re-reading prose.
 ```
 
 The example values only show the shape; each real value needs its own check.
-`r1`, `r2` are local keys; the Chief of Staff maps them to real `refs.id` and
+`r1`, `r2` are local keys; the Brain maps them to real `refs.id` and
 `sources.id` (reusing an existing source when it is the same work).
 
-## Audit report (Auditor → Chief)
+## Audit report (Auditor → Brain)
 
 ```json
 {
@@ -80,7 +80,7 @@ The example values only show the shape; each real value needs its own check.
 List only items that are `fix` or `reject` in `items`; everything not listed is
 `pass`.
 
-## Edit report (Editor → Chief)
+## Edit report (Editor → Brain)
 
 ```json
 {
@@ -102,3 +102,67 @@ Same idea as the research packet, using the columns of `languages`
 `place`, `script`, `speakers`, `status`, `notes`, `geo`, `geonote`) and
 `lang_contacts` (`from_id`, `to_id`, `types`, `note`), with refs and exclusions
 as above.
+
+## Topic brief (Trend & Topik Researcher → Brain)
+
+```json
+{
+  "window": "2027-01-04 to 2027-01-10",
+  "topics": [
+    { "topic": "Short topic name", "why_now": "season, question from comments, search interest",
+      "evidence": "where the signal came from (aggregate, no personal names)",
+      "data_ready": "yes | partly | no — is the matching data already in Supabase?",
+      "suggested_format": "video | carousel | both" }
+  ]
+}
+```
+
+At most 5 topics. `data_ready: no` means Research must complete the data before
+Media can use the topic.
+
+## Script packet (Idea & Skrip → Research Auditor / Editor → Ajmal)
+
+```json
+{
+  "content_id": "JS021",
+  "series": "Generasi Nabi",
+  "format": "video | carousel",
+  "hook": "First line",
+  "lines": [
+    { "n": 1, "text": "Script line or slide copy", "facts": ["f1"] }
+  ],
+  "facts": {
+    "f1": { "claim": "Exact claim in the line", "from": "supabase | new",
+            "node_id": "existing_id or null",
+            "source": "Work", "locator": "surah:ayah / volume:page / hadith no." }
+  },
+  "caption": "Caption text",
+  "hashtags": ["#JejakSamawi"],
+  "ustaz_review": true,
+  "exclusions": [ { "item": "Fact", "reason": "Why it was cut" } ]
+}
+```
+
+Only facts with `"from": "new"` go to the Research Auditor, who returns an audit
+report in the usual format with targets like `fact:f1`.
+
+## Weekly impact report (Impact → Brain)
+
+```json
+{
+  "window": "7 days to 2027-01-10, read 2027-01-11",
+  "headline": {
+    "site_visitors": { "value": 0, "change": "+0%" },
+    "video_views":   { "value": 0, "change": "+0%" },
+    "follows":       { "value": 0, "change": "+0%" }
+  },
+  "best":    { "content_id": "JS0xx", "reason": "One line" },
+  "weakest": { "content_id": "JS0xx", "reason": "One line" },
+  "site_pages_from_social": ["/tokoh/<id>/"],
+  "recommendations": [
+    { "type": "topic | format | time", "change": "What to do", "expected": "What it should improve" }
+  ],
+  "watch": ["Signal with too little data so far"],
+  "missing": ["Numbers that were not available"]
+}
+```
