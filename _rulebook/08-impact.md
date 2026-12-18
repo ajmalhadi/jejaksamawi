@@ -14,9 +14,31 @@ Read `00-shared-rules.md` first, then this file.
 | **Website analyst** | visitors, top pages and cards, where visitors came from, devices | GoatCounter (`jejaksamawi.goatcounter.com`) |
 | **Social analyst** | views, watch time / completion, likes, shares, saves, comments, follows, profile → site clicks | *Performance* sheet of the Content Tracker (TikTok, Instagram, Threads) |
 
-The Performance sheet is filled from the platforms (official APIs through GitHub
-Actions once that is set up; until then, Ajmal's 48-hour and 7-day numbers). Read
-the header row before using it; never type into the Dashboard sheet.
+### How the numbers arrive (automatic since 18 Dec 2026)
+
+```
+Platforms (IG, Threads, TikTok) + GoatCounter
+   │  GitHub Action "Social stats sync", daily 23:47 MYT (.github/scripts/social_sync.py)
+   ▼
+Supabase (private): social_posts, social_daily, site_daily, site_refs
+   │  read-only function public.perf_export(token), daily 07:00 MYT
+   ▼
+Content Tracker → Performance sheet (Apps Script: tools/content-tracker/Performance.gs)
+```
+
+- `social_daily` is a running total per post per day; the 48h and 7d columns are
+  the first snapshot taken 48 h / 7 days after posting (within a short window).
+  If there was no snapshot then, the cell is blank: report it as missing.
+- `_account` rows in `social_daily` hold follower totals per platform.
+- `site_daily` = GoatCounter visitors per page per day; `site_refs` = visitors per
+  referrer per day (use it for "site pages visited from social links").
+- In the Performance sheet Ajmal only types the Content ID (when *Padanan* is not
+  "Disahkan") and *Key Learning*. A "Cadangan" match is a guess by publish date
+  and format: treat it as unconfirmed. Never type into the Dashboard sheet.
+- Secrets the Action needs (GitHub repo settings): `IG_ACCESS_TOKEN`,
+  `THREADS_ACCESS_TOKEN`, `TIKTOK_CLIENT_SECRET`, `SB_SECRET_KEY`,
+  `GOATCOUNTER_TOKEN`. The sheet token lives in `private.sheet_tokens` and in the
+  Apps Script's Script Properties (`PERF_TOKEN`), never in the repo.
 
 ## Rules for reading the numbers
 
@@ -34,7 +56,8 @@ the header row before using it; never type into the Dashboard sheet.
 
 ## The weekly report
 
-Once a week, before the week's first posting day. In Bahasa Malaysia, one
+Every Sunday evening (scheduled task, before Monday's posting), covering the 7 days
+to Sunday. In Bahasa Malaysia, one
 screen, in the format in `06-handoff-formats.md` ("Weekly impact report"):
 
 - the 3 headline numbers (site visitors, total video views, follows) with change
@@ -47,7 +70,11 @@ screen, in the format in `06-handoff-formats.md` ("Weekly impact report"):
 
 ## Where the report goes
 
-Impact sends the report to **Brain**. Brain passes the recommendations to Ajmal
-with its own view. Ajmal decides; accepted changes go to Media (topics, format)
+1. One row in the **Laporan** sheet of the Content Tracker (columns match the
+   format in `06-handoff-formats.md`).
+2. The same one-screen summary by e-mail to **jejaksamawi@gmail.com**.
+
+The recommendations are for Ajmal to decide (Brain adds its own view when he
+brings the report into a session). Accepted changes go to Media (topics, format)
 or to Research (which part of the data to complete first). Impact never changes
 the plan itself.

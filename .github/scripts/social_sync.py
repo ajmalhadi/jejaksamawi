@@ -18,6 +18,9 @@ Env:
                         written by the tiktok-connect Edge Function)
   SB_URL                Supabase URL (default: project jejaksamawi)
   SB_SECRET_KEY         Supabase secret / service_role key (write access)
+  GOATCOUNTER_TOKEN     GoatCounter API key (read stats); fills site_daily and
+                        site_refs (visitors per page and per referrer per day)
+  GOATCOUNTER_URL       GoatCounter site (default below)
 """
 import json
 import os
@@ -46,6 +49,10 @@ TT_VIDEO_FIELDS = ('id,create_time,title,video_description,share_url,duration,'
 FB_GRAPH = 'https://graph.facebook.com/v24.0'
 IG_GRAPH = 'https://graph.instagram.com/v24.0'
 TH_GRAPH = 'https://graph.threads.net/v1.0'
+
+GC_URL = os.environ.get('GOATCOUNTER_URL', 'https://jejaksamawi.goatcounter.com').rstrip('/')
+GC_TOKEN = os.environ.get('GOATCOUNTER_TOKEN', '').strip()
+GC_DAYS = 8  # re-read the last 8 days every run, so late counts are corrected
 
 MAX_POSTS = 300
 CAPTION_MAX = 500
@@ -326,6 +333,55 @@ def sync_tiktok():
     return posts, daily
 
 
+
+# --- GoatCounter (website) --------------------------------------------------
+
+def gc_get(path, params):
+    url = f'{GC_URL}/api/v0/{path}?{urllib.parse.urlencode(params)}'
+    req = urllib.request.Request(url, headers={
+        'Authorization': f'Bearer {GC_TOKEN}', 'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise ApiError(f'HTTP {e.code} on GoatCounter {path}') from None
+
+
+def sync_goatcounter():
+    """Visitors per page per day, and per referrer per day (days in GoatCounter's timezone)."""
+    if not GC_TOKEN:
+        print('GoatCounter: no GOATCOUNTER_TOKEN, skipped.')
+        return [], []
+    today = datetime.now(timezone.utc).date()
+    start = (today - timedelta(days=GC_DAYS - 1)).isoformat() + 'T00:00:00Z'
+    end = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+    data = gc_get('stats/hits', {'start': start, 'end': end, 'limit': 100})
+    pages = []
+    for h in data.get('hits', []):
+        if h.get('event'):
+            continue
+        for st in h.get('stats', []):
+            if st.get('daily'):
+                pages.append({'day': st['day'], 'path': h.get('path'),
+                              'title': clip(h.get('title')), 'visitors': st['daily']})
+    if data.get('more'):
+        print('GoatCounter: more than 100 paths this week; only the top 100 were read.')
+
+    refs = []
+    for i in range(GC_DAYS):
+        day = today - timedelta(days=i)
+        d_end = min(datetime.combine(day + timedelta(days=1), datetime.min.time(), timezone.utc),
+                    datetime.now(timezone.utc))
+        r = gc_get('stats/toprefs', {'start': f'{day.isoformat()}T00:00:00Z',
+                                     'end': d_end.strftime('%Y-%m-%dT%H:%M:%SZ'), 'limit': 50})
+        for st in r.get('stats', []):
+            if st.get('count'):
+                refs.append({'day': day.isoformat(), 'ref': st.get('name') or '(langsung)',
+                             'ref_scheme': st.get('ref_scheme'), 'visitors': st['count']})
+    print(f'GoatCounter: {len(pages)} page-days, {len(refs)} referrer-days.')
+    return pages, refs
+
 # --- Supabase ---------------------------------------------------------------
 
 def upsert(table, rows, conflict):
@@ -363,6 +419,13 @@ def main():
             failed.append(name)
             print(f'{name} FAILED: {e}', file=sys.stderr)
 
+    site_pages, site_refs = [], []
+    try:
+        site_pages, site_refs = sync_goatcounter()
+    except ApiError as e:
+        failed.append('GoatCounter')
+        print(f'GoatCounter FAILED: {e}', file=sys.stderr)
+
     now = datetime.now(timezone.utc).isoformat()
     for p in posts:
         p['updated_at'] = now
@@ -375,7 +438,10 @@ def main():
     else:
         upsert('social_posts', posts, 'platform,post_id')
         upsert('social_daily', daily, 'platform,post_id,captured_on')
-        print(f'Written: {len(posts)} posts, {len(daily)} daily rows for {TODAY}.')
+        upsert('site_daily', site_pages, 'day,path')
+        upsert('site_refs', site_refs, 'day,ref')
+        print(f'Written: {len(posts)} posts, {len(daily)} daily rows for {TODAY}; '
+              f'{len(site_pages)} site page-days, {len(site_refs)} referrer-days.')
 
     if failed:
         sys.exit(f'Failed: {", ".join(failed)}')
