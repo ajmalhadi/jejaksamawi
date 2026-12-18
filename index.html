@@ -3110,8 +3110,7 @@ function ebInit(){ const pane=document.getElementById('tab-bahasa'); if(!pane||e
   <div class="ebleg"><span id="ebLegItems" class="ebleg-items"></span><span class="ebct" id="ebCt" role="group" aria-label="Jenis sentuhan">${Object.entries(EB_CTYPE).map(([k,[n,c]])=>`<button type="button" data-ct="${k}" aria-pressed="true" title="Tunjuk atau sembunyikan jenis sentuhan ini"><i class="dash" style="border-color:${c}"></i>${n}</button>`).join('')}</span><span><i class="dash" style="border-color:#F2DFB4"></i>Tradisi</span><span class="ebmuted">Pudar = pupus · kelabu = dahan lain</span></div>
  </div>
  <details class="card ebdet"><summary>Senarai cabang (versi teks)</summary><div id="ebList"></div></details>
- <details class="card ebdet"><summary>Rujukan Evolusi Bahasa</summary><div id="ebRefsAll"></div>
-  <p class="ebmuted">Tarikh hanya dipaparkan bila ada sumber. Cabang tanpa tarikh bersumber diletakkan mengikut susunan sahaja, dan kadnya menyatakan perkara itu.</p></details>
+ <p class="ebmuted">Tarikh hanya dipaparkan bila ada sumber. Cabang tanpa tarikh bersumber diletakkan mengikut susunan sahaja, dan kadnya menyatakan perkara itu. Semua sumber Evolusi Bahasa disenaraikan dalam tab Rujukan.</p>
 </section>`;
   ebCard(null);
   xSearch(document.getElementById('ebSearch'),'Cari bahasa atau kumpulan…',
@@ -3170,7 +3169,7 @@ function ebInit(){ const pane=document.getElementById('tab-bahasa'); if(!pane||e
   };
   const three=()=>new Promise((ok,no)=>{ if(window.THREE) return ok(); const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
   Promise.all([ebLoad(),three().catch(()=>'nothree')]).then(([,t])=>{
-    ebTree(); document.getElementById('ebList').innerHTML=ebList(); ebListWire(document.getElementById('ebList')); document.getElementById('ebRefsAll').innerHTML=ebRefs(EB_REFS.map((_,i)=>i));
+    ebTree(); document.getElementById('ebList').innerHTML=ebList(); ebListWire(document.getElementById('ebList'));
     document.getElementById('ebCount').textContent=`${eb.roots.length} keluarga · ${EB.length} bahasa & kumpulan · ${EB_CONTACT.length} sentuhan · ${EB_TRAD.length} nota tradisi`;
     if(t==='nothree'){ fail('Model 3D gagal dimuatkan. Senarai teks di bawah masih boleh digunakan.'); return; }
     go(); }).catch(err=>{ console.error(err); fail('Data bahasa tidak dapat dimuatkan. Semak sambungan internet dan cuba muat semula halaman.'); eb.built=false; });
