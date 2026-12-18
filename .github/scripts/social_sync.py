@@ -451,8 +451,13 @@ def fresh_fb_token(token):
     re-exchanged with the app id and secret (META_APP_ID, META_APP_SECRET)."""
     row = stored_token('instagram')
     token = (row or {}).get('access_token') or token
+    app_id = os.environ.get('META_APP_ID', '').strip()
+    app_secret = os.environ.get('META_APP_SECRET', '').strip()
+    # debug_token needs an app token (app_id|app_secret) unless the token's own
+    # user is an admin or developer of the app.
+    inspector = f'{app_id}|{app_secret}' if app_id and app_secret else token
     try:
-        info = http_get(FB_GRAPH, 'debug_token', {'input_token': token}, token).get('data', {})
+        info = http_get(FB_GRAPH, 'debug_token', {'input_token': token}, inspector).get('data', {})
     except ApiError as e:
         print(f'instagram: could not inspect token ({e}).', file=sys.stderr)
         return token
@@ -465,8 +470,6 @@ def fresh_fb_token(token):
     if left > timedelta(days=REFRESH_DAYS):
         print(f'instagram: {kind} token valid {left.days} more days.')
         return token
-    app_id = os.environ.get('META_APP_ID', '').strip()
-    app_secret = os.environ.get('META_APP_SECRET', '').strip()
     if not (app_id and app_secret):
         print(f'instagram: {kind} token expires in {left.days} days and META_APP_ID / '
               'META_APP_SECRET are not set, so it cannot be renewed automatically.', file=sys.stderr)
