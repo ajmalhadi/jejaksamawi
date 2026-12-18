@@ -344,7 +344,11 @@ def gc_get(path, params):
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
-        raise ApiError(f'HTTP {e.code} on GoatCounter {path}') from None
+        try:
+            body = e.read()[:300].decode('utf-8', 'replace')
+        except Exception:
+            body = ''
+        raise ApiError(f'HTTP {e.code} on GoatCounter {path}: {body}') from None
 
 
 def sync_goatcounter():

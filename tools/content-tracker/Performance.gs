@@ -99,7 +99,8 @@ function plannerByDate_(ss) {
 function formatOf_(p) {
   if (p.platform === 'tiktok') return 'Video';
   const t = p.media_type || '';
-  if (t === 'CAROUSEL_ALBUM' || t === 'CAROUSEL') return 'Carousel';
+  // Instagram reports carousels and single images as product type FEED.
+  if (t === 'CAROUSEL_ALBUM' || t === 'CAROUSEL' || t === 'FEED') return 'Carousel';
   if (t === 'VIDEO' || t === 'REELS') return 'Video';
   if (t === 'IMAGE') return 'Gambar';
   if (t === 'TEXT_POST') return 'Teks';
@@ -117,6 +118,12 @@ function suggest_(p, planner) {
   if (pick.length === 1) return [pick[0].id, 'Cadangan'];
   if (pick.length > 1) return ['', 'Pilih: ' + pick.map(c => c.id).join(' / ')];
   return ['', 'Tiada padanan'];
+}
+
+/** Publish date as a sheet date in Malaysia time (the spreadsheet's own timezone may differ). */
+function dateFormula_(iso) {
+  const p = ymd_(iso).split('-');
+  return p.length === 3 ? '=DATE(' + Number(p[0]) + ',' + Number(p[1]) + ',' + Number(p[2]) + ')' : '';
 }
 
 function num_(v) { return v === null || v === undefined ? '' : v; }
@@ -164,7 +171,7 @@ function syncPerformance() {
     const h = p.h48, d = p.d7, l = p.latest;
     return [
       id, '', PLATFORM_NAME[p.platform] || p.platform,
-      new Date(p.posted_at), formatOf_(p), p.permalink || '', match,
+      dateFormula_(p.posted_at), formatOf_(p), p.permalink || '', match,
       num_(h && h.views), num_(h && h.eng),
       num_(d && d.views), num_(d && d.reach), num_(d && d.likes), num_(d && d.comments),
       num_(d && d.shares), num_(d && d.saves), num_(d && d.eng), rate_(d),
