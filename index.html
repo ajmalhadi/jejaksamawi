@@ -1071,7 +1071,7 @@ const REFSRC=D.REFSRC||[], REFLOC=D.REFLOC||[], SOURCES=D.SOURCES||{};
 // Display label of a work: "Author, Title" (scripture handled separately in the Rujukan tab).
 // Work label in the Rujukan tab: Pengarang, Tajuk, Penerbit/Jurnal (the card citation adds the locator).
 const srcLabel=sid=>{ const s=SOURCES[sid]; return s?[s.author,s.title,s.publisher].filter(Boolean).join(', '):''; };
-P.forEach(p=>{ p.refIds=(p.refs||[]).filter(i=>REFLIST[i]!=null); p.refs=p.refIds.map(i=>REFLIST[i]); if(p.gs!=null){ const g=GEOSET[p.gs]; p.geo=g[0]; if(g[1]!=null) p.geonote=g[1]; delete p.gs; } });
+P.forEach(p=>{ p.refIds=(p.refs||[]).filter(i=>REFLIST[i]!=null); p.refs=p.refIds.map(i=>REFLIST[i]); if(p.gs!=null){ const g=GEOSET[p.gs]; if(g){ p.geo=g[0]; if(g[1]!=null) p.geonote=g[1]; } delete p.gs; } });
 // Kumpulan 2 (Nov 2026): sourced years for cards that had no "Tahun / tempoh" field. [text, source]
 const YRX={
  cerdic:['Memerintah 519–534 M (menurut Kronik Anglo-Saxon)','Encyclopaedia Britannica, "Cerdic" dan "Cynric"'],
@@ -3510,7 +3510,9 @@ function rebuildData(t) {
   t.refs.forEach(r => { REFLIST[r.id] = r.citation; REFSRC[r.id] = r.source_id ?? null; REFLOC[r.id] = r.locator ?? null; });
   const SOURCES = {};
   (t.sources || []).forEach(s => { SOURCES[s.id] = s; });
-  const GEOSET = t.geo.slice().sort((a, b) => a.id - b.id).map(g => [g.pins, g.note]);
+  // Keyed by geo id (nodes.gs holds the id; ids may have gaps).
+  const GEOSET = {};
+  t.geo.forEach(g => { GEOSET[g.id] = [g.pins, g.note]; });
 
   const refsOf = {};
   t.node_refs.slice().sort((a, b) => (a.pos ?? 0) - (b.pos ?? 0))
