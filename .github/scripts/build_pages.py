@@ -311,6 +311,7 @@ class Tree:
             refs_of[r['node_id']].append(r['ref_id'])
         self.nodes = []
         self.by = {}
+        self.events = {}
         for r in sorted(t['nodes'], key=lambda r: (r.get('ord') is None, r.get('ord') or 0, r['id'])):
             p = {k: v for k, v in r.items() if k not in ('extra',)}
             extra = r.get('extra') or {}
@@ -318,8 +319,17 @@ class Tree:
                 p.setdefault(k, v)
             p['refs'] = refs_of.get(r['id'], [])
             p['notes'] = p.get('notes') or []
+            if p.get('event'):
+                # Event cards stay in the data but are not tree cards: they get no page
+                # and are listed on the pages of the figures they are linked to.
+                self.events[p['id']] = p
+                continue
             self.nodes.append(p)
             self.by[p['id']] = p
+        self.events_of = defaultdict(list)
+        for eid, e in self.events.items():
+            for fig in (e.get('parent'), e.get('side')):
+                self.add_event(fig, eid)
         self.kids = defaultdict(list)
         for p in self.nodes:
             up = p.get('parent') or p.get('side')
@@ -331,6 +341,13 @@ class Tree:
         self.succeed = {}
         for r in sorted(t['relations'], key=lambda r: r['id']):
             f, to, ty = r['from_id'], r['to_id'], r['type']
+            if f in self.events or to in self.events:
+                if ty == 'blink':
+                    if f in self.events:
+                        self.add_event(to, f)
+                    if to in self.events:
+                        self.add_event(f, to)
+                continue
             if ty == 'spouse':
                 self.spouse[f] = to
             elif ty == 'mother':
@@ -363,6 +380,10 @@ class Tree:
         for k, v in self.succeed.items():
             if v[0]:
                 self.next_ruler[v[0]].append(k)
+
+    def add_event(self, fig, eid):
+        if fig and fig not in self.events and eid not in self.events_of[fig]:
+            self.events_of[fig].append(eid)
 
     def url(self, nid):
         return f'/tokoh/{nid}/'
@@ -497,6 +518,10 @@ def figure_page(tree, p):
             rows.append((label, tree.links(ids)))
     if tree.blink.get(nid):
         rows.append(('Pautan bangsa / kisah', tree.links(tree.blink[nid])))
+    if tree.events_of.get(nid):
+        evs = [tree.events[e] for e in tree.events_of[nid]]
+        rows.append(('Peristiwa berkaitan', '<br>'.join(
+            esc(e['n']) + (f' ({esc(tree.year(e))})' if tree.year(e) else '') for e in evs)))
     if p.get('qref'):
         rows.append(('Dalam al-Quran', esc(p['qref'])))
     if p.get('age'):

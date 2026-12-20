@@ -1749,7 +1749,7 @@ function show(id){
     <div class="dtop"><div class="yr" style="font-size:44px">${esc(p.n)}</div><div class="dar">${esc(p.ar)}</div></div>
     <p class="pd" style="margin-top:6px">Juga dikenali: ${esc(p.alt)}</p>${p.yr?`<p class="pd" style="margin-top:4px"><b>Tahun / tempoh:</b> ${esc(p.yr.replace(/\(SKL\)/,"menurut Senarai Raja Sumeria"))}${p.yrsrc?` <span style="opacity:.7">(${esc(p.yrsrc)})</span>`:""}</p>`:""}${nlLines(p)}<div class="phbox" data-ph="${esc(id)}" data-full="1"></div>
     <div class="legend-tags" style="margin-top:10px">${brTag(id)}${p.src==='l'?'<span class="tag" style="color:#F1BC62">Legenda / hikayat</span>':''}${p.src==='p'?'<span class="tag" style="color:#C8A27A">Prasejarah / arkeologi · tiada nama individu</span>':''}${p.era?`<span class="tag" style="color:#C8A27A;border-style:dashed">${esc(p.era)}</span>`:''}${p.src==='b'?'<span class="tag" style="color:#9CC8FF">Bangsa (bukan nasab)</span>':''}${p.bangsa&&p.src!=='b'?'<span class="tag" style="color:#9CC8FF">Pautan bangsa</span>':''}${p.src==='q'?'<span class="tag" style="color:#DCEB94">Disebut dalam al-Quran</span>':p.src==='h'?((p.ph>=3||p.hist)?'<span class="tag" style="color:#A5DDAF">Rekod sejarah / nasab keluarga</span>':'<span class="tag" style="color:#A5DDAF">Hadis / sirah / rekod sejarah</span>'):p.src==='t'?'<span class="tag" style="color:#C9B8F5">Riwayat / kitab nasab / Bible</span>':''}${p.qref?'<span class="tag" style="color:#DCEB94;border-style:dashed">Dirujuk dalam al-Quran tanpa nama</span>':''}${pro[p.prophet]?`<span class="tag" style="color:${PROCOL[p.prophet]||'#A5DDAF'}">${pro[p.prophet]}</span>`:''}${p.dashed?'<span class="tag" style="color:#F38C75">Sambungan tidak pasti</span>':''}</div>
-    <dl class="ddl">${parent?`<dt>${p.src==='p'?(by[parent]&&by[parent].src==='p'?'Kumpulan':'Diletakkan di bawah'):p.side?'Dikaitkan dengan':p.under?'Diletakkan di bawah':p.seq&&by[parent]&&by[parent].grp?'Raja sebelumnya (senarai raja, bukan bapa)':p.grp&&p.succ&&by[parent]&&by[parent].grp?'Dinasti sebelumnya (bukan keturunan)':(by[parent]&&by[parent].grp)?'Kumpulan':p.bangsa?'Bangsa / asal':p.gap?'Dinasti sebelumnya di kota ini (selepas jeda)':p.succ?'Pemerintah sebelumnya (bukan bapa)':p.seq?'Raja sebelumnya (senarai raja, bukan bapa)':p.far?'Leluhur (jauh)':p.mum?'Ibu':'Bapa'}</dt><dd>${link(parent)}</dd>`:''}${FATHER[id]&&by[FATHER[id]]?`<dt>Bapa</dt><dd>${link(FATHER[id])}</dd>`:''}${succLines(id,link)}${Object.keys(FATHER).filter(k=>FATHER[k]===id&&by[k]).length?`<dt>Anak (dalam cabang ibu)</dt><dd>${Object.keys(FATHER).filter(k=>FATHER[k]===id&&by[k]).map(k=>link(k)).join(', ')}</dd>`:''}${p.mum&&parent&&!p.nodad?Object.keys(SPOUSE).filter(k=>SPOUSE[k]===parent&&by[k]).map(k=>`<dt>Bapa</dt><dd>${link(k)}</dd>`).join(''):''}${MYTHPARENT[id]&&by[MYTHPARENT[id]]?`<dt>${MYTHLABEL[id]?MYTHLABEL[id][0]:'Leluhur menurut mitos / tradisi'}</dt><dd>${link(MYTHPARENT[id])}</dd>`:''}${Object.keys(MYTHPARENT).filter(k=>MYTHPARENT[k]===id&&by[k]).length?`<dt>${Object.keys(MYTHPARENT).some(k=>MYTHPARENT[k]===id&&MYTHLABEL[k])?MYTHLABEL[Object.keys(MYTHPARENT).find(k=>MYTHPARENT[k]===id&&MYTHLABEL[k])][1]:'Keturunan menurut mitos / tradisi'}</dt><dd>${Object.keys(MYTHPARENT).filter(k=>MYTHPARENT[k]===id&&by[k]).map(k=>link(k)).join(', ')}</dd>`:''}${MOTHER[id]&&by[MOTHER[id]]?`<dt>Ibu</dt><dd>${link(MOTHER[id])}</dd>`:''}${MARRY.filter(m=>m.includes(id)).map(m=>`<dt>Perkahwinan (antara cabang)</dt><dd>${link(m[0]===id?m[1]:m[0])}</dd>`).join('')}${BLINK.filter(m=>m.includes(id)).map(m=>`<dt>Pautan bangsa / kisah</dt><dd>${link(m[0]===id?m[1]:m[0])}</dd>`).join('')}${ch.filter(c=>SPOUSE[c.id]===id).length?`<dt>Pasangan</dt><dd>${ch.filter(c=>SPOUSE[c.id]===id).map(c=>link(c.id)).join(', ')}</dd>`:''}${ch.filter(c=>SPOUSE[c.id]!==id&&!c.seq&&!c.gap&&!c.succ).length?`<dt>Anak / berkaitan</dt><dd>${ch.filter(c=>SPOUSE[c.id]!==id&&!c.seq&&!c.gap&&!c.succ).map(c=>link(c.id)).join(', ')}</dd>`:''}${ch.filter(c=>c.gap).length?`<dt>Dinasti seterusnya di kota ini (selepas jeda)</dt><dd>${ch.filter(c=>c.gap).map(c=>link(c.id)).join(', ')}</dd>`:''}${ch.filter(c=>c.succ).length?`<dt>Pemerintah berikutnya (bukan anak)</dt><dd>${ch.filter(c=>c.succ).map(c=>link(c.id)).join(', ')}</dd>`:''}${ch.filter(c=>c.seq).length?`<dt>Raja berikutnya (senarai raja)</dt><dd>${ch.filter(c=>c.seq).map(c=>link(c.id)).join(', ')}</dd>`:''}${p.qref?`<dt>Dalam al-Quran</dt><dd>${esc(p.qref)}</dd>`:''}${p.age?`<dt>Umur</dt><dd>${esc(p.age)}</dd>`:''}${p.places?`<dt>Tempat</dt><dd>${p.places.map(esc).join('<br>')}</dd>`:''}</dl>
+    <dl class="ddl">${parent?`<dt>${p.src==='p'?(by[parent]&&by[parent].src==='p'?'Kumpulan':'Diletakkan di bawah'):p.side?'Dikaitkan dengan':p.under?'Diletakkan di bawah':p.seq&&by[parent]&&by[parent].grp?'Raja sebelumnya (senarai raja, bukan bapa)':p.grp&&p.succ&&by[parent]&&by[parent].grp?'Dinasti sebelumnya (bukan keturunan)':(by[parent]&&by[parent].grp)?'Kumpulan':p.bangsa?'Bangsa / asal':p.gap?'Dinasti sebelumnya di kota ini (selepas jeda)':p.succ?'Pemerintah sebelumnya (bukan bapa)':p.seq?'Raja sebelumnya (senarai raja, bukan bapa)':p.far?'Leluhur (jauh)':p.mum?'Ibu':'Bapa'}</dt><dd>${link(parent)}</dd>`:''}${FATHER[id]&&by[FATHER[id]]?`<dt>Bapa</dt><dd>${link(FATHER[id])}</dd>`:''}${succLines(id,link)}${Object.keys(FATHER).filter(k=>FATHER[k]===id&&by[k]).length?`<dt>Anak (dalam cabang ibu)</dt><dd>${Object.keys(FATHER).filter(k=>FATHER[k]===id&&by[k]).map(k=>link(k)).join(', ')}</dd>`:''}${p.mum&&parent&&!p.nodad?Object.keys(SPOUSE).filter(k=>SPOUSE[k]===parent&&by[k]).map(k=>`<dt>Bapa</dt><dd>${link(k)}</dd>`).join(''):''}${MYTHPARENT[id]&&by[MYTHPARENT[id]]?`<dt>${MYTHLABEL[id]?MYTHLABEL[id][0]:'Leluhur menurut mitos / tradisi'}</dt><dd>${link(MYTHPARENT[id])}</dd>`:''}${Object.keys(MYTHPARENT).filter(k=>MYTHPARENT[k]===id&&by[k]).length?`<dt>${Object.keys(MYTHPARENT).some(k=>MYTHPARENT[k]===id&&MYTHLABEL[k])?MYTHLABEL[Object.keys(MYTHPARENT).find(k=>MYTHPARENT[k]===id&&MYTHLABEL[k])][1]:'Keturunan menurut mitos / tradisi'}</dt><dd>${Object.keys(MYTHPARENT).filter(k=>MYTHPARENT[k]===id&&by[k]).map(k=>link(k)).join(', ')}</dd>`:''}${MOTHER[id]&&by[MOTHER[id]]?`<dt>Ibu</dt><dd>${link(MOTHER[id])}</dd>`:''}${MARRY.filter(m=>m.includes(id)).map(m=>`<dt>Perkahwinan (antara cabang)</dt><dd>${link(m[0]===id?m[1]:m[0])}</dd>`).join('')}${BLINK.filter(m=>m.includes(id)).map(m=>`<dt>Pautan bangsa / kisah</dt><dd>${link(m[0]===id?m[1]:m[0])}</dd>`).join('')}${(EVENTS_OF[id]||[]).length?`<dt>Peristiwa berkaitan</dt><dd>${EVENTS_OF[id].map(e=>esc(e.n)+(e.yr?` (${esc(e.yr)})`:'')).join('<br>')}</dd>`:''}${ch.filter(c=>SPOUSE[c.id]===id).length?`<dt>Pasangan</dt><dd>${ch.filter(c=>SPOUSE[c.id]===id).map(c=>link(c.id)).join(', ')}</dd>`:''}${ch.filter(c=>SPOUSE[c.id]!==id&&!c.seq&&!c.gap&&!c.succ).length?`<dt>Anak / berkaitan</dt><dd>${ch.filter(c=>SPOUSE[c.id]!==id&&!c.seq&&!c.gap&&!c.succ).map(c=>link(c.id)).join(', ')}</dd>`:''}${ch.filter(c=>c.gap).length?`<dt>Dinasti seterusnya di kota ini (selepas jeda)</dt><dd>${ch.filter(c=>c.gap).map(c=>link(c.id)).join(', ')}</dd>`:''}${ch.filter(c=>c.succ).length?`<dt>Pemerintah berikutnya (bukan anak)</dt><dd>${ch.filter(c=>c.succ).map(c=>link(c.id)).join(', ')}</dd>`:''}${ch.filter(c=>c.seq).length?`<dt>Raja berikutnya (senarai raja)</dt><dd>${ch.filter(c=>c.seq).map(c=>link(c.id)).join(', ')}</dd>`:''}${p.qref?`<dt>Dalam al-Quran</dt><dd>${esc(p.qref)}</dd>`:''}${p.age?`<dt>Umur</dt><dd>${esc(p.age)}</dd>`:''}${p.places?`<dt>Tempat</dt><dd>${p.places.map(esc).join('<br>')}</dd>`:''}</dl>
     ${p.notes.map(t=>`<p class="pd" style="margin-bottom:10px">${esc(t)}</p>`).join('')}
     ${p.dis?`<div class="mev" style="border-color:#F38C75"><b style="color:#F38C75">Perbezaan pandangan.</b> ${esc(p.dis)}</div>`:''}
     ${p.views?`<h4 class="vh">Pandangan tiga tradisi &amp; kajian</h4>${Object.entries(p.views).map(([k,v])=>`<div class="ln" style="border-color:${vcol[k]}"><h4 style="color:${vcol[k]}">${k}</h4><p>${esc(v)}</p></div>`).join('')}`:''}
@@ -1786,6 +1786,7 @@ const MYTHLABEL=D.MYTHLABEL;
 const MYTHPARENT=D.MYTHPARENT;
 const SUCCEED=D.SUCCEED;
 const FATHER=D.FATHER;
+const EVENTS_OF=D.EVENTS_OF||{};
 const EXTRA={nurcahya:2,manu:9,iapetus:7,nakhum:2,qahtan:2,yekunoamlak:2,sahleselassie:2,ex_huna:2,bustanai:2,danielhisdai:2,qaisabdurrashid:2,kohanimmoden:2,kish:2,rajasuran:2,yaqaz:1,prk_ahmaddin:2,bru_omar3:2,aidrusaceh:2,trg_ahmad2:2,p_husain:2,p_alwi:2,adnan:2,yasin:2,ilyasa:2,yunus:2,zakaria:2};
 const SPINE=new Set(['adam','syith','anusy','qinan','mahlail','yarid','idris','mattusyalakh','lamik','nuh']);
 const SIDEGAP={prasejarah:520,piramidlegenda:520};
@@ -3516,10 +3517,21 @@ function rebuildData(t) {
     return p;
   });
 
+  // Event cards (extra.event) are kept in the data but not drawn in the tree:
+  // they are listed on the cards of the figures they are linked to (parent, side, blink).
+  const EVENTS = {}, EVENTS_OF = {};
+  for (let i = P.length - 1; i >= 0; i--) if (P[i].event) { EVENTS[P[i].id] = P[i]; P.splice(i, 1); }
+  const addEv = (fig, ev) => { if (!fig || EVENTS[fig]) return; const l = EVENTS_OF[fig] || (EVENTS_OF[fig] = []); if (!l.includes(ev)) l.push(ev); };
+  for (const id in EVENTS) { addEv(EVENTS[id].parent, id); addEv(EVENTS[id].side, id); }
+
   const BLINK = [], MARRY = [], SPOUSE = {}, MOTHER = {}, FATHER = {};
   const MYTHPARENT = {}, MYTHLABEL = {}, ROW = {};
   t.relations.slice().sort((a, b) => a.id - b.id).forEach(r => {
     const f = r.from_id, to = r.to_id;
+    if (EVENTS[f] || EVENTS[to]) {
+      if (r.type === 'blink') { if (EVENTS[f]) addEv(to, f); if (EVENTS[to]) addEv(f, to); }
+      return;
+    }
     switch (r.type) {
       case 'blink': BLINK.push([f, to]); break;
       case 'marry': MARRY.push([f, to]); break;
@@ -3538,8 +3550,11 @@ function rebuildData(t) {
   const ROWORDER = {};
   for (const k in ROW) ROWORDER[k] = ROW[k].sort((a, b) => a[0] - b[0]).map(x => x[1]);
 
+  for (const k in EVENTS_OF) EVENTS_OF[k] = EVENTS_OF[k].map(id => {
+    const e = EVENTS[id]; return { id, n: e.n, yr: e.yr || e.era || '' };
+  });
   return { REFLIST, REFSRC, REFLOC, SOURCES, GEOSET, P, BLINK, MARRY, SPOUSE, MOTHER, ROWORDER,
-           MYTHLABEL, MYTHPARENT, SUCCEED, FATHER };
+           MYTHLABEL, MYTHPARENT, SUCCEED, FATHER, EVENTS_OF };
 }
 
 if (typeof module !== 'undefined') module.exports = { rebuildData };
