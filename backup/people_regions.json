@@ -1,6 +1,7 @@
 [
 {"id": "afrika", "name": "Afrika", "ord": 20, "updated_at": "2026-12-15T07:11:06.959273+00:00"},
 {"id": "asiabarat", "name": "Asia Barat", "ord": 10, "updated_at": "2026-12-15T07:11:06.959273+00:00"},
+{"id": "asiaselatan", "name": "Asia Selatan", "ord": 50, "updated_at": "2026-12-20T09:16:02.10118+00:00"},
 {"id": "asiatengah", "name": "Asia Tengah", "ord": 15, "updated_at": "2026-12-15T07:52:04.370071+00:00"},
 {"id": "asiatenggara", "name": "Asia Tenggara", "ord": 70, "updated_at": "2026-12-15T07:11:06.959273+00:00"},
 {"id": "asiatimur", "name": "Asia Timur", "ord": 60, "updated_at": "2026-12-15T11:08:01.448827+00:00"},
