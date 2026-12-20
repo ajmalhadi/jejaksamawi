@@ -2711,14 +2711,14 @@ function sgLoad(){
   if(sgP) return sgP;
   const get=(t,o)=>sbAll(t,o); // paged past the API's 1000-row cap
   sgP=Promise.all([get('people_regions','ord.asc'),get('people_groups','ord.asc'),get('peoples','ord.asc'),get('people_phases','people_id.asc,pos.asc'),get('people_links','id.asc'),get('people_refs','people_id.asc,pos.asc').catch(()=>[])]).then(([R,G,P,H,L,F])=>{
-    // people_refs (source + locator) replaces the old free-text peoples.sources once a people has rows there.
+    // Citations come from people_refs (one source + locator per row).
     const pr={}; F.forEach(r=>{ (pr[r.people_id]=pr[r.people_id]||[]).push({text:r.citation,sid:r.source_id??null,loc:r.locator??null}); });
     SG_REG=R.map(r=>[r.id,r.name]); const rOrd=Object.fromEntries(R.map((r,i)=>[r.id,i]));
     G.sort((a,b)=>rOrd[a.region_id]-rOrd[b.region_id]||a.ord-b.ord); SG_GRP=G.map(g=>[g.id,g.name,g.region_id]);
     const gOrd=Object.fromEntries(G.map((g,i)=>[g.id,i])), ph={};
     H.forEach(h=>{ const x={a:h.y0,b:h.y1,n:h.name}; if(h.lang) x.l=h.lang; if(h.fuzzy) x.fz=h.fuzzy; (ph[h.people_id]=ph[h.people_id]||[]).push(x); });
     SG=P.filter(p=>ph[p.id]&&gOrd[p.group_id]!=null).sort((a,b)=>gOrd[a.group_id]-gOrd[b.group_id]||a.ord-b.ord)
-      .map(p=>({id:p.id,g:p.group_id,n:p.name,fam:SG_FAM[p.family]?p.family:'isolat',tok:p.tokoh||[],ph:ph[p.id],kini:p.today||undefined,end:p.ending||undefined,note:p.note||'',src:pr[p.id]?pr[p.id].map(r=>r.text):(p.sources||[]),srcR:pr[p.id]||(p.sources||[]).map(t=>({text:t}))}));
+      .map(p=>({id:p.id,g:p.group_id,n:p.name,fam:SG_FAM[p.family]?p.family:'isolat',tok:p.tokoh||[],ph:ph[p.id],kini:p.today||undefined,end:p.ending||undefined,note:p.note||'',src:(pr[p.id]||[]).map(r=>r.text),srcR:pr[p.id]||[]}));
     sgBy=Object.fromEntries(SG.map(l=>[l.id,l]));
     SGL=L.filter(k=>sgBy[k.from_id]&&sgBy[k.to_id]&&SG_LT[k.type]).map(k=>[k.from_id,k.to_id,k.year,k.type,k.note]);
   }).catch(err=>{ sgP=null; throw err; });

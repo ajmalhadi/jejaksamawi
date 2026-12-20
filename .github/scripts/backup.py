@@ -32,6 +32,7 @@ TABLES = {
     'peoples': 'id.asc',
     'people_phases': 'people_id.asc,pos.asc',
     'people_links': 'id.asc',
+    'people_refs': 'people_id.asc,pos.asc',
 }
 
 

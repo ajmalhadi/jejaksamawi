@@ -821,7 +821,7 @@ def people_pages(t, tree, write):
     def a(pid):
         return f'<a href="{url(pid)}">{esc(by[pid]["name"])}</a>' if pid in by else ''
 
-    # people_refs (source + locator) replaces the old free-text peoples.sources once a people has rows there.
+    # Citations come from people_refs (one source + locator per row).
     prefs = defaultdict(list)
     for r in sorted(t.get('people_refs') or [], key=lambda x: (x['people_id'], x.get('pos') or 0)):
         if r.get('citation'):
@@ -853,7 +853,7 @@ def people_pages(t, tree, write):
         for key, label in (('note', 'Catatan'), ('ending', 'Bagaimana ia berakhir'), ('today', 'Hari ini')):
             if p.get(key):
                 body.append(f'<h2>{label}</h2><p>{esc(p[key])}</p>')
-        cits = prefs.get(pid) or p.get('sources') or []
+        cits = prefs.get(pid) or []
         if cits:
             body.append('<h2>Rujukan</h2><ol class="refs">' + ''.join(f'<li>{esc(s)}</li>' for s in cits) + '</ol>')
         desc = clip(f'Bangsa {p["name"]} ({span_text(y0, y1)}), {g.get("name") or r.get("name") or ""}. ' + (p.get('note') or ''))
