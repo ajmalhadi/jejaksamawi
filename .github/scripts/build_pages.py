@@ -57,9 +57,10 @@ TABLES = {
     'peoples': 'id.asc',
     'people_phases': 'people_id.asc,pos.asc',
     'people_links': 'id.asc',
+    'people_refs': 'people_id.asc,pos.asc',
 }
 # Tables the pages can be built without (sections are skipped when missing).
-OPTIONAL = {'people_regions', 'people_groups', 'peoples', 'people_phases', 'people_links',
+OPTIONAL = {'people_regions', 'people_groups', 'peoples', 'people_phases', 'people_links', 'people_refs',
             'languages', 'lang_refs', 'lang_contacts'}
 
 # Folders this script owns. They are deleted and rewritten on every run.
@@ -820,6 +821,11 @@ def people_pages(t, tree, write):
     def a(pid):
         return f'<a href="{url(pid)}">{esc(by[pid]["name"])}</a>' if pid in by else ''
 
+    # people_refs (source + locator) replaces the old free-text peoples.sources once a people has rows there.
+    prefs = defaultdict(list)
+    for r in sorted(t.get('people_refs') or [], key=lambda x: (x['people_id'], x.get('pos') or 0)):
+        if r.get('citation'):
+            prefs[r['people_id']].append(r['citation'])
     for p in peoples:
         pid = p['id']
         g = groups.get(p.get('group_id')) or {}
@@ -847,8 +853,9 @@ def people_pages(t, tree, write):
         for key, label in (('note', 'Catatan'), ('ending', 'Bagaimana ia berakhir'), ('today', 'Hari ini')):
             if p.get(key):
                 body.append(f'<h2>{label}</h2><p>{esc(p[key])}</p>')
-        if p.get('sources'):
-            body.append('<h2>Rujukan</h2><ol class="refs">' + ''.join(f'<li>{esc(s)}</li>' for s in p['sources']) + '</ol>')
+        cits = prefs.get(pid) or p.get('sources') or []
+        if cits:
+            body.append('<h2>Rujukan</h2><ol class="refs">' + ''.join(f'<li>{esc(s)}</li>' for s in cits) + '</ol>')
         desc = clip(f'Bangsa {p["name"]} ({span_text(y0, y1)}), {g.get("name") or r.get("name") or ""}. ' + (p.get('note') or ''))
         write(url(pid), page(url(pid), f'Bangsa {p["name"]} · Sungai Bangsa · Jejak Samawi', desc,
                              '\n'.join(b for b in body if b),
@@ -906,7 +913,7 @@ def cite_text(s, locator):
 
 
 def source_page(t, tree, write):
-    # Citing cards per work, each with the locators it cites (tokoh and bahasa cards).
+    # Citing cards per work, each with the locators it cites (tokoh, bahasa and bangsa cards).
     cites = defaultdict(lambda: OrderedDict())
 
     def add(sid, key, locator):
@@ -933,10 +940,21 @@ def source_page(t, tree, write):
             if r and lid in lname:
                 add(r.get('source_id'), ('L', lid), r.get('locator'))
 
+    pname = {p['id']: p['name'] for p in t.get('peoples') or []}
+    for r in t.get('people_refs') or []:
+        if r['people_id'] in pname:
+            add(r.get('source_id'), ('B', r['people_id']), r.get('locator'))
+
+    def card_name(key):
+        kind, cid = key
+        return tree.by[cid]['n'] if kind == 't' else lname[cid] if kind == 'L' else pname[cid]
+
     def card_link(key):
         kind, cid = key
         if kind == 't':
             return tree.a(cid)
+        if kind == 'B':
+            return f'<a href="/bangsa/{cid}/">{esc(pname[cid])}</a>'
         return f'<a href="/bahasa/{cid}/">{esc(lname[cid])}</a>'
 
     def cited_html(sid):
@@ -944,9 +962,12 @@ def source_page(t, tree, write):
         if not c:
             return ''
         n_t = sum(1 for k in c if k[0] == 't')
-        n_l = len(c) - n_t
-        lab = ', '.join(x for x in (f'{n_t} tokoh' if n_t else '', f'{n_l} bahasa' if n_l else '') if x)
-        order = sorted(c.items(), key=lambda kv: (kv[0][0] != 't', sort_key(tree.by[kv[0][1]]['n'] if kv[0][0] == 't' else lname[kv[0][1]])))
+        n_b = sum(1 for k in c if k[0] == 'B')
+        n_l = len(c) - n_t - n_b
+        lab = ', '.join(x for x in (f'{n_t} tokoh' if n_t else '', f'{n_l} bahasa' if n_l else '',
+                                    f'{n_b} bangsa' if n_b else '') if x)
+        rank = {'t': 0, 'L': 1, 'B': 2}
+        order = sorted(c.items(), key=lambda kv: (rank[kv[0][0]], sort_key(card_name(kv[0]))))
         rows = ''.join(f'<li>{card_link(k)}' + (f' — {esc(" · ".join(v))}' if v else '') + '</li>'
                        for k, v in order[:CITES_SHOWN])
         if len(order) > CITES_SHOWN:
