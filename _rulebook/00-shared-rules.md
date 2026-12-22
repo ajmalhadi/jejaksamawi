@@ -44,6 +44,11 @@ Jadual Bangsa and the Rujukan tab):
 - **Publisher/journal only when known** (journals, encyclopaedias, online
   editions such as OpenITI or Shamela). Leave it empty otherwise; never name an
   edition that was not actually consulted.
+- **Web pages and entries without page numbers have no locator** (set by Ajmal,
+  22 Dec 2026): a web page, museum page, online encyclopaedia entry or similar
+  source whose own title already names the place is complete with the locator left
+  empty. Journal articles and book chapters take their page range; books take
+  volume and page, or the entry heading. Never invent a locator to fill the field.
 - A citation holds the source and locator only. Facts and explanations go in the
   card's notes, not after a ":" in the citation.
 - References **stay on every card**, tokoh and bahasa. The Rujukan tab lists all
