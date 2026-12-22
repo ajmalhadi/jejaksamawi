@@ -15,13 +15,12 @@ for fresh formats, hooks and design upgrades. The baseline is a floor, not a cei
 
 ## Who does what (fixed)
 **Carousels/posters are Ajmal + Claude only** (since 22 Dec 2026): draft PNGs + caption in the chat → Ajmal says
-"proceed" → Claude saves both to Drive and links the tracker. No script Doc, no Rusydan. The split below is for videos,
-which **Rusydan runs with his own agent** since 22 Dec 2026 (`_rulebook/11-video-rusydan.md`);
-see "Carousel pipeline" in `references/workflow.md`.
-- **Claude**: research and fact-check (sources first), **drafts the script** (or slide copy), builds visuals,
-  syncs the video to the recorded voice and adds subtitles, **writes the caption + hashtags**, runs QA, and **saves both as Google Docs in the Drive database, linked from the tracker**.
-- **Rusydan**: reviews and **edits the script directly in its Google Doc** (one Doc per script, no separate
-  draft/final), then records the voice-over. The Doc as he left it is what goes into the video and subtitles.
+"proceed" → Claude saves both to Drive and links the tracker. No script Doc, no Rusydan. See "Carousel pipeline" in
+`references/workflow.md`. **Videos** are split since 22 Dec 2026 (`_rulebook/07-media.md`, "Video flow"):
+- **Ajmal's Claude (Brain)**: research and fact-check (sources first), **drafts the script**, **writes the caption, hashtags
+  and Threads text**, and **saves them as Google Docs in the Drive database, linked from the tracker**.
+- **Rusydan + his agent (JS Agent (Video))**: **edits the script directly in its Google Doc if needed** (one Doc per script, no
+  separate draft/final), records the voice-over, builds visuals, syncs the video, adds subtitles and runs QA. The Doc as he left it is what goes into the video and subtitles.
 - **Rusydan** also approves the final video. **Ajmal** sets the series and dates, approves carousels, and posts everything.
 - Agents never post anything; a person uploads.
 
@@ -45,7 +44,7 @@ Once Rusydan has edited a script Doc (Status Voiceover or later), do not change 
 overwrite Published URL. Always re-read the Doc before building the video and build from what it says now.
 
 ## Start every job
-0. Attach the repo `ajmalhadi/jejaksamawi` (`add_repo`, access `push`) and read `_rulebook/07-media.md`: Media roles, the Media checklist, and the standing rule that every new fact passing the Research Auditor is added to Supabase **before posting**, by Brain for carousels or JS Agent (Video) for videos (new figure → node with five basics; extra fact → note on the existing card; story detail → not added; contradiction → ask Ajmal). Report rows added (before → after).
+0. Attach the repo `ajmalhadi/jejaksamawi` (`add_repo`, access `push`) and read `_rulebook/07-media.md`: Media roles, the Media checklist, and the standing rule that every new fact passing the Research Auditor is added to Supabase **before posting**, by Brain (a new fact from Rusydan's script edit: by JS Agent (Video)) (new figure → node with five basics; extra fact → note on the existing card; story detail → not added; contradiction → ask Ajmal). Report rows added (before → after).
 1. Read `references/content-rules.md` (non-negotiable rules), `references/brand.md` and `references/drive-database.md`.
 2. Run setup once per session: `bash scripts/setup.sh` (installs deps, registers bundled fonts).
 3. Look at the matching gallery sheet in `assets/gallery/` so the output matches the approved look.
@@ -70,14 +69,14 @@ ayah cards with shaped Arabic + BM translation + source chip, kinetic type for h
 Generasi Nabi episode and build from `scenes_story.py`.
 
 ## Video with Rusydan's voice (core loop)
-1. Claude writes the **script** as numbered lines (one line ≈ one scene; feature videos 8–13 lines / 45–85 s, story videos per the template), saves it as a Doc in the
-   Drive database and links it in the tracker (Script), with the caption Doc likewise, and shows it to Rusydan (format: `examples/video-voiceover-scripts.md`).
-2. Rusydan edits the script **in the same Doc** and records. Re-read the Doc and put its lines in `scripts.py`.
+1. Brain writes the **script** as numbered lines (one line ≈ one scene; feature videos 8–13 lines / 45–85 s, story videos per the template), saves it as a Doc in the
+   Drive database and links it in the tracker (Script), with the caption and Threads Docs likewise (format: `examples/video-voiceover-scripts.md`).
+2. Rusydan edits the script **in the same Doc** if needed and records. From here the work is his agent's. Re-read the Doc and put its lines in `scripts.py`.
 3. Render a **draft** with estimated timing so he can see it while recording (optional).
 4. When his recording arrives: `python3 voice_timing.py voice.m4a <key> timing.json` →
    `python3 render.py <key> --timing timing.json` → `python3 mix.py <key> voice.m4a`.
    The final has subtitles (`"subs": True`, `"stage_dy": 0`) that match what was actually said.
-5. QA stills (subtitles cover nothing), then send the MP4 + caption.
+5. QA stills (subtitles cover nothing), then send the MP4.
 
 ## Always before delivering
 - Open every PNG / 4–6 video stills with Read and check: logo top-left, counter pill, nothing overlapping,

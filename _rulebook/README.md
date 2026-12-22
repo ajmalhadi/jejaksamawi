@@ -13,7 +13,7 @@ Ajmal (Boss)
        └─ JS Impact     — Website analyst, Social analyst, weekly report
 
 Rusydan (video)
-  └─ JS Agent (Video) — all video work; may add audited facts to Supabase (11)
+  └─ JS Agent (Video) — script edits if needed, and video production (11, 12)
 ```
 
 | File | For |
@@ -29,8 +29,8 @@ Rusydan (video)
 | `08-impact.md` | JS Impact: data sources, reading rules, weekly report |
 | `09-developer.md` | JS Developer: Data Engineer, QA checklist |
 | `10-without-ai.md` | exit plan: where everything lives, doing the work by hand, restoring data |
-| `11-video-rusydan.md` | **JS Agent (Video)**, Rusydan's agent: video work, what it may add to Supabase, what needs Ajmal |
-| `12-video-flow.md` | the video flow, step by step; **owned by Rusydan**, who may change it himself |
+| `11-video-rusydan.md` | **JS Agent (Video)**, Rusydan's agent: its job, what it may add to Supabase, what needs Ajmal |
+| `12-video-flow.md` | the video production flow, step by step; **owned by Rusydan**, who may change it himself |
 
 Departments are roles, not agents that run all the time: Brain switches on only
 what a task needs. The production kit for social content lives in

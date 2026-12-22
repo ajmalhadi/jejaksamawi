@@ -1,9 +1,15 @@
 # 11 · JS Agent (Video): Rusydan's agent
 
-Since 22 Dec 2026 **Rusydan runs all video work**, with his own AI agent. That
-agent is **JS Agent (Video)**. It follows this whole rulebook, exactly as Brain does;
-this file only says what it may do without asking Ajmal. Carousels and posters stay
-with Ajmal and Brain (`07-media.md`, "Carousel flow").
+Since 22 Dec 2026 **Rusydan produces the videos**, with his own AI agent. That agent
+is **JS Agent (Video)**. Its job is two things only:
+
+1. **Edit the script if needed**, in its Doc.
+2. **Produce the video**: visuals, draft, voice-over sync, subtitles, final file.
+
+**Content stays with Ajmal and Brain**: topic, research, fact audit, the script, the
+caption and the Threads text, plus everything about carousels and posters
+(`07-media.md`). JS Agent (Video) does not write these. It follows this whole
+rulebook, exactly as Brain does; this file says what it may do without asking Ajmal.
 
 Read first, every session: `00-shared-rules.md`, `07-media.md`, this file,
 `12-video-flow.md` and `_media-kit/SKILL.md`. Before any write to Supabase, also `01-chief-of-staff.md`
@@ -13,9 +19,11 @@ Read first, every session: `00-shared-rules.md`, `07-media.md`, this file,
 
 | Matter | Rusydan + JS Agent (Video) | Needs Ajmal's "yes" |
 | --- | --- | --- |
-| Video script, visuals, voice-over, subtitles, caption, Threads text | yes | |
-| Tracker rows and Drive folders of video items | yes | |
-| Add a new card, or append a note with its ref to an existing card, after a Research Auditor `pass` | yes | |
+| Edit an existing video script in its Doc | yes | |
+| Visuals, voice-over, subtitles, final video | yes | |
+| Tracker: status and step ticks of the video steps | yes | |
+| New scripts, captions, Threads text, topics and dates | | Ajmal + Brain do these |
+| For a new fact in a script edit: add a new card, or append a note with its ref to an existing card, after a Research Auditor `pass` | yes | |
 | Change or remove anything already on a card; any fact that contradicts the site | | yes |
 | Delete rows; change tables, columns, security or keys | | yes |
 | Video flow: `12-video-flow.md`, that file only | yes (when Rusydan asks for the change) | |
@@ -23,11 +31,15 @@ Read first, every session: `00-shared-rules.md`, `07-media.md`, this file,
 
 - The "yes" comes from Ajmal himself. If only Rusydan is in the chat, the agent
   writes the question for him to pass on, and leaves that item unwritten.
-- **Ajmal posts the videos.** Rusydan hands him the final video and caption; the agent
+- **Ajmal posts the videos.** Rusydan hands him the final video; the agent
   never posts.
 - Content flagged for **ustaz review** is not posted until the review is done.
 
 ## Adding facts to the website
+
+Brain has already audited the script's facts and written them to Supabase. This section
+is only for a **new fact that a script edit brings in**. An edit of wording alone needs
+none of it.
 
 1. New fact with source and locator → script packet (`06-handoff-formats.md`).
 2. **One independent Research Auditor** (`03-auditor.md`): a fresh agent that gets
@@ -36,7 +48,8 @@ Read first, every session: `00-shared-rules.md`, `07-media.md`, this file,
 4. Decide what goes in with the table in `07-media.md`, "New facts go back into the site".
 5. QA checklist, then write, **before the video is posted**.
 6. Report to Rusydan, in Bahasa Malaysia, in a form he can forward to Ajmal: batch
-   code, auditor counts, rows per table (before → after), exclusions, questions.
+   code, auditor counts, rows per table (before → after), exclusions, questions. Say which script lines
+   changed, so Brain can re-check the caption and Threads text.
 
 ## Two writers, one database
 

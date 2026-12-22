@@ -5,9 +5,9 @@ TikTok / Reels / Threads videos, Instagram carousels, Threads covers and
 captions. Its roles do **not** write to Supabase or the repo (Brain or JS Agent
 (Video) does), and agents never post: a person uploads.
 
-**Videos are run by Rusydan with JS Agent (Video)** since 22 Dec 2026
-(`11-video-rusydan.md`); **carousels and posters by Ajmal with Brain**. Below, "the
-lead agent" is JS Agent (Video) for videos and Brain for carousels.
+**Content is prepared by Ajmal with Brain, for every item**: topic, research, audit,
+script or slide copy, caption and Threads text. **Videos are then produced by Rusydan
+with JS Agent (Video)**, who edits the script only if needed (`11-video-rusydan.md`).
 
 Read `00-shared-rules.md` first, then this file. The production kit (scripts,
 fonts, brand, templates) lives in **`_media-kit/`** in this repo (canonical;
@@ -24,9 +24,9 @@ checklist below is run on every item before it reaches Ajmal.
 
 | Role | Does | Output |
 | --- | --- | --- |
-| **HOD Media** | Plans the batch (one series, 5–7 items), keeps the tracker, joins the work, runs the checklist | batch plan, report to Ajmal (carousels) or Rusydan (videos) |
+| **HOD Media** | Plans the batch (one series, 5–7 items), keeps the tracker, joins the work, runs the checklist | batch plan, report to Ajmal |
 | **Idea & Skrip** | Hook, story arc, draft script or slide copy, caption and hashtags | script packet (`06-handoff-formats.md`) |
-| **Video & Visualisation** | Scene plan, draft video with estimated timing, sync to Rusydan's voice, final MP4 | `jejak-samawi-<key>.mp4` |
+| **Video & Visualisation** (Rusydan + JS Agent (Video)) | Scene plan, draft video with estimated timing, sync to Rusydan's voice, final MP4 | `jejak-samawi-<key>.mp4` |
 | **Infografik** | Carousels, Threads covers, map and tree graphics | PNG set + `caption.txt` |
 | **Publisher** | Calendar, tracker row, caption final, file names, posting slot | updated tracker row |
 | **Media Auditor** | The checklist below; not a separate agent | pass / fix per item |
@@ -54,7 +54,7 @@ Shared roles from other departments:
 ## New facts go back into the site (standing rule, 18 Dec 2026)
 
 Every new fact that passes the Research Auditor for a video or carousel is also
-added to Supabase by the lead agent, so the cards on jejaksamawi.my stay in step with the content.
+added to Supabase by Brain, so the cards on jejaksamawi.my stay in step with the content.
 
 | The new fact is … | It goes in as … |
 | --- | --- |
@@ -66,25 +66,40 @@ added to Supabase by the lead agent, so the cards on jejaksamawi.my stay in step
   brought to Ajmal, and he decides which is right.
 - A new node that cannot meet the five basics is not written; it is listed as an
   exclusion for the site (it may still be used in the content if audited).
-- Order: Research Auditor → Editor → QA checklist (`09-developer.md`) → the
-  lead agent writes → **before the content is posted**, so the link in bio already shows it.
+- Order: Research Auditor → Editor → QA checklist (`09-developer.md`) → Brain
+  writes → **before the content is posted**, so the link in bio already shows it.
+- A new fact that comes in later through **Rusydan's script edit** is audited and added by
+  JS Agent (Video) instead (`11-video-rusydan.md`).
 - The content report says what was added: rows per table, before → after.
 
 ## Fixed split of work
 
-- **Videos:** Rusydan runs them from script to final file, following the series and dates
-  in the tracker, which Ajmal sets. He edits the script **directly in its Doc** (one Doc
-  per script, no separate draft/final) and records the voice-over from that Doc.
-  Ajmal posts the final video.
-- The lead agent drafts, builds, syncs, adds subtitles, checks, writes the caption, saves script and
-  caption as Docs in the Drive database and links them in the tracker. The
-  tracker is the dashboard; Drive holds the files. The video is always built from the script Doc **as Rusydan left it** at voice-over time.
+- **Ajmal** picks the topic and series, sets the dates, approves and posts.
+- **Brain** researches, drafts the script, caption and Threads text, saves them as Docs in
+  the Drive database and links them in the tracker. The tracker is the dashboard; Drive
+  holds the files.
+- **Rusydan** edits the script **directly in its Doc** if needed (one Doc per script, no
+  separate draft/final), records the voice-over from that Doc, and produces the video with
+  JS Agent (Video): visuals, sync, subtitles. The video is always built from the script Doc **as Rusydan left it** at voice-over time.
 - **Carousels and posters** involve only Ajmal and Claude (see "Carousel flow").
 
 ## Video flow
 
-The steps are in `12-video-flow.md`, which Rusydan owns. Whatever the steps are, every
-video still passes the fact rules above and the Media checklist below, and Ajmal posts it.
+```
+1. Plan       — Ajmal + Brain: series, 5–7 items, dates; wait for "proceed"
+2. Research   — Brain: facts from Supabase + new facts with sources → Research Auditor;
+                sensitive → ustaz flag
+3. Content    — Brain: script, caption and Threads Docs in the item's Drive folder,
+                linked in the tracker
+4. Site       — Brain writes audited new facts to Supabase
+5. Production — Rusydan + JS Agent (Video): edit the script if needed, make the video
+                (steps in `12-video-flow.md`, which Rusydan owns)
+6. Re-check   — Brain: caption and Threads text against the final script Doc
+7. Publish    — Ajmal uploads the video to Drive, posts it, adds the Published URL
+```
+
+Whatever the production steps are, every video still passes the fact rules above and the
+Media checklist below.
 
 ## Carousel flow (Ajmal + Claude only, since 22 Dec 2026)
 
@@ -160,7 +175,7 @@ Publishing
 An item that fails any box goes back to its role once. If it still fails, it is
 not delivered, and the report says why.
 
-## Report to Ajmal (carousels) or Rusydan (videos)
+## Report to Ajmal
 
 In Bahasa Malaysia, short: what was made, sources, exclusions, ustaz flags,
 rows added to Supabase (before → after),
