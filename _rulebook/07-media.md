@@ -131,6 +131,7 @@ Brand and build
 - [ ] "Jejak Samawi" wordmark (J and S capitals only); JS logo matches the website
 - [ ] Text inside safe zones; nothing overlapping; Arabic shaped correctly
 - [ ] Videos: draft has no subtitles; the final has subtitles that match the recorded voice and cover nothing
+- [ ] Carousels: standard photo look (`_media-kit/references/poster-guide.md`): photo cover, photo cards where they fit
 - [ ] Every photo is licensed and credited on screen
 - [ ] Videos: built from the script Doc as edited by Rusydan; audio synced (checked on 4–6 stills)
 

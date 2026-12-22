@@ -8,6 +8,7 @@ Download one and add it to assets/photos/photos.json under a short key:
 
 Then LOOK at the image (Read the jpg) before using it: no faces or figures in prophet scenes,
 no modern Israel framing (Palestine rule), nothing misleading about where a story happened.
+Follows redirects: The Met serves images from images2.metmuseum.org since Dec 2026.
 Uses the v1.1 search endpoint (the v1 search was retired on 1 Oct 2026). Network via curl.
 """
 import sys, os, json, subprocess, urllib.parse
@@ -18,7 +19,7 @@ PHOTO_DIR = os.environ.get("JS_PHOTOS", os.path.join(os.environ.get("JS_ASSETS",
 API = "https://collectionapi.metmuseum.org/public/collection"
 
 def get(u):
-    r = subprocess.run(["curl", "-s", "-m", "30", u], capture_output=True, text=True).stdout
+    r = subprocess.run(["curl", "-sL", "-m", "30", u], capture_output=True, text=True).stdout
     try: return json.loads(r)
     except Exception: return {}
 
@@ -42,7 +43,7 @@ def add(key, oid, credit_bm):
     os.makedirs(PHOTO_DIR, exist_ok=True)
     slug = "".join(ch if ch.isalnum() else "-" for ch in o["title"].lower())[:40].strip("-")
     fn = f"met-{oid}-{slug}.jpg"; tmp = os.path.join(PHOTO_DIR, "_dl.jpg")
-    subprocess.run(["curl", "-s", "-m", "120", "-o", tmp, o["primaryImage"]], check=True)
+    subprocess.run(["curl", "-sfL", "-m", "120", "-o", tmp, o["primaryImage"]], check=True)
     im = Image.open(tmp).convert("RGB"); im.thumbnail((1600, 1600)); im.save(os.path.join(PHOTO_DIR, fn), quality=86)
     os.remove(tmp)
     reg_p = os.path.join(PHOTO_DIR, "photos.json")

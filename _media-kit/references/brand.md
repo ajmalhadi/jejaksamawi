@@ -41,6 +41,8 @@ Extra palette used sparingly for data illustrations (lanes, families):
   (96, 90); counter pill `n/TOTAL` top-right.
 - Headline: two lines, line 1 TXT, line 2 LIME, bold. Body cover 190 px; inner slides about 124–136 px;
   baseline of line 1 at y ≈ 400 on inner slides (keeps clear of the logo). Auto-shrinks to fit.
+- **New carousels use the photo look** (22 Dec 2026): semi-transparent photo cover and photo cards; see
+  `poster-guide.md`, "Standard carousel look". The cover line below is the older, photo-free version.
 - Cover: eyebrow pill (outline lime) → big headline → one-sentence sub (42 px TXT2) → lime "Leret →" button bottom-left.
 - Final slide (`cta_slide`): headline + lime "jejaksamawi.my" button + "Pautan di bio" +
   "Ikuti @jejaksamawi di Instagram & TikTok." + muted footer line.
