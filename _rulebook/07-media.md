@@ -68,14 +68,15 @@ added to Supabase, so the cards on jejaksamawi.my stay in step with the content.
 
 ## Fixed split of work with Ajmal
 
-- Ajmal picks the topic and series, approves and uploads. **Rusydan** reviews
+- Ajmal picks the topic and series, approves and uploads. For **videos**, **Rusydan** reviews
   and edits the script **directly in its Doc** (one Doc per script, no separate
   draft/final), then records the voice-over from that Doc.
-- Claude drafts, builds, syncs, checks, writes the caption, saves script and
+- Claude drafts, builds, syncs, adds subtitles, checks, writes the caption, saves script and
   caption as Docs in the Drive database and links them in the tracker. The
   tracker is the dashboard; Drive holds the files. The video is always built from the script Doc **as Rusydan left it** at voice-over time.
+- **Carousels and posters** involve only Ajmal and Claude (see "Carousel flow").
 
-## Batch flow
+## Video batch flow
 
 ```
 1. Plan       — HOD: series, 5–7 items, dates from the calendar; wait for "proceed"
@@ -84,12 +85,32 @@ added to Supabase, so the cards on jejaksamawi.my stay in step with the content.
                 database (series folder), linked in the tracker
 4. Audit      — new facts only → Research Auditor; sensitive → ustaz flag
 5. Rusydan    — edits the script Doc, records voice-over
-6. Build      — Video / Infografik from the edited script Doc
+6. Build      — draft video from the edited script Doc (no subtitles); after the
+                voice-over, sync it and add subtitles
 7. Checklist  — Media checklist below, every item
 7b. Site      — Brain writes audited new facts to Supabase (see above)
 8. Deliver    — files + caption to Ajmal (SendUserFile), tracker updated
 9. Publish    — Ajmal uploads and adds the Published URL; Publisher sets the status
 ```
+
+## Carousel flow (Ajmal + Claude only, since 22 Dec 2026)
+
+Carousels and posters do **not** go through Rusydan, and there is no script Doc.
+
+```
+1. Ask      — Ajmal names the item (e.g. "buat carousel Tahun Baru")
+2. Research — facts from Supabase + new facts with sources → Research Auditor
+3. Draft    — Claude writes slide copy + caption, builds the PNGs, runs the checklist
+4. Review   — PNGs, caption, sources, exclusions and any ustaz flag shown in the chat
+5. Ajmal    — asks for changes, or says "proceed"
+6. Save     — on "proceed", Claude saves the PNGs and the caption Doc to Drive,
+              links both in the tracker and updates the status
+7. Site     — Brain writes audited new facts to Supabase (before posting)
+8. Publish  — Ajmal posts and adds the Published URL
+```
+
+Nothing goes to Drive, the tracker or Supabase before "proceed". Steps for saving
+are in `_media-kit/references/drive-database.md`.
 
 ## Media checklist (run on every item)
 
@@ -109,14 +130,15 @@ Rules (`content-rules.md` in the kit)
 Brand and build
 - [ ] "Jejak Samawi" wordmark (J and S capitals only); JS logo matches the website
 - [ ] Text inside safe zones; nothing overlapping; Arabic shaped correctly
-- [ ] No burnt-in subtitles on story videos
+- [ ] Videos: draft has no subtitles; the final has subtitles that match the recorded voice and cover nothing
 - [ ] Every photo is licensed and credited on screen
-- [ ] Video built from the script Doc as edited by Rusydan; audio synced (checked on 4–6 stills)
+- [ ] Videos: built from the script Doc as edited by Rusydan; audio synced (checked on 4–6 stills)
 
 Publishing
 - [ ] File names follow the kit's naming
-- [ ] Script and caption are Docs in the right Drive series folder (`_media-kit/references/drive-database.md`)
-- [ ] Tracker row: Script and Caption links, Poster/Video links once uploaded, Main Sources, Status, step ticks
+- [ ] Script (videos only) and caption are Docs in the right Drive series folder (`_media-kit/references/drive-database.md`)
+- [ ] Carousels: nothing saved to Drive before Ajmal said "proceed"
+- [ ] Tracker row: Script (videos only) and Caption links, Poster/Video links once uploaded, Main Sources, Status, step ticks
 - [ ] Once Rusydan has edited a script Doc (Status Voiceover or later), Claude does not change it unless asked; *Published URL* never overwritten
 
 An item that fails any box goes back to its role once. If it still fails, it is

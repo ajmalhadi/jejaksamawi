@@ -14,8 +14,11 @@ baseline. Match its look, then make each new piece *better*: use `references/ide
 for fresh formats, hooks and design upgrades. The baseline is a floor, not a ceiling.
 
 ## Who does what (fixed)
+**Carousels/posters are Ajmal + Claude only** (since 22 Dec 2026): draft PNGs + caption in the chat → Ajmal says
+"proceed" → Claude saves both to Drive and links the tracker. No script Doc, no Rusydan. The split below is for videos;
+see "Carousel pipeline" in `references/workflow.md`.
 - **Claude**: research and fact-check (sources first), **drafts the script** (or slide copy), builds visuals,
-  syncs the video to Ajmal's voice, **writes the caption + hashtags**, runs QA, and **saves both as Google Docs in the Drive database, linked from the tracker**.
+  syncs the video to the recorded voice and adds subtitles, **writes the caption + hashtags**, runs QA, and **saves both as Google Docs in the Drive database, linked from the tracker**.
 - **Rusydan**: reviews and **edits the script directly in its Google Doc** (one Doc per script, no separate
   draft/final), then records the voice-over. The Doc as he left it is what goes into the video and subtitles.
 - **Ajmal**: picks the topic, approves, uploads.
@@ -31,7 +34,7 @@ Poster, Video, Asset / File, Claude Review, Suggestion.
 
 **Tracker = dashboard, Drive = files (since 18 Dec 2026).** Scripts and captions are never typed into
 tracker cells. Each one is a Google Doc in the "Jejak Samawi Database" Drive folder, in its stage folder and
-**series subfolder** (Perkenalan / Generasi Nabi / Siri Ramadan / …), and the cell holds a short
+**series subfolder** (same names as the tracker's Series column), and the cell holds a short
 `=HYPERLINK(...,"📄 Skrip")` / `"💬 Kapsyen"` link. Posters and videos go in `03 Poster` and
 `04 Video`, also by series, with links in their columns. **Only final videos go to Drive**: drafts are
 sent in the chat for review and passed to Rusydan by Ajmal outside Drive. Folder IDs, file
@@ -61,7 +64,7 @@ overwrite Published URL. Always re-read the Doc before building the video and bu
 Ajmal approved the JS014 look on 17 Dec 2026 and made it the template for the Generasi Nabi series:
 real public-domain photos of the places and early Qur'an manuscripts as photo cards (credit on screen),
 ayah cards with shaped Arabic + BM translation + source chip, kinetic type for hook/climax/closer,
-**no burnt-in subtitles**, no faces or figures. Read `references/story-video-template.md` before any
+**no subtitles in the draft** (added after the voice-over), no faces or figures. Read `references/story-video-template.md` before any
 Generasi Nabi episode and build from `scenes_story.py`.
 
 ## Video with Ajmal's voice (core loop)
@@ -71,15 +74,16 @@ Generasi Nabi episode and build from `scenes_story.py`.
 3. Render a **draft** with estimated timing so he can see it while recording (optional).
 4. When his recording arrives: `python3 voice_timing.py voice.m4a <key> timing.json` →
    `python3 render.py <key> --timing timing.json` → `python3 mix.py <key> voice.m4a`.
-5. QA stills, then send the MP4 + caption.
+   The final has subtitles (`"subs": True`, `"stage_dy": 0`) that match what was actually said.
+5. QA stills (subtitles cover nothing), then send the MP4 + caption.
 
 ## Always before delivering
 - Open every PNG / 4–6 video stills with Read and check: logo top-left, counter pill, nothing overlapping,
   headline line 2 lime, text inside safe zones, Arabic shaped correctly, source pills correct.
 - Re-read every fact against its source; list anything unverified as an exclusion in the report.
 - Send files with SendUserFile (carousel PNGs + caption.txt, or MP4 + caption). Report in Bahasa Malaysia.
-- Update the tracker row: links to the Script and Caption Docs (and Poster / Video once Ajmal has uploaded
-  them to Drive), Main Sources, Status and step ticks.
+- Update the tracker row: links to the Script (videos) and Caption Docs, Poster (carousels: Claude uploads after
+  "proceed"), Video (once Ajmal has uploaded it to Drive), Main Sources, Status and step ticks.
 
 ## Files
 - `references/` brand, content rules, workflow, Drive database (folder IDs + linking), poster guide, video guide, idea bank
