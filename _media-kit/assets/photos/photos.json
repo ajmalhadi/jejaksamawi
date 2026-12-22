@@ -262,5 +262,53 @@
   "source": "The Metropolitan Museum of Art, Open Access",
   "licence": "CC0 (public domain)",
   "url": "https://www.metmuseum.org/art/collection/search/321910"
+ },
+ "jerusalem_ducamp": {
+  "file": "met-263232-jerusalem-mosquee-d-omar.jpg",
+  "met_id": 263232,
+  "title": "Palestine. Jérusalem. Mosquée d'Omar",
+  "artist": "Maxime Du Camp",
+  "date": "August 20, 1850",
+  "credit_bm": "Maxime Du Camp, Baitulmaqdis, 1850",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/263232"
+ },
+ "aqsa_court": {
+  "file": "met-270443-jerusalem--court-of-the-mosque-of-omar.jpg",
+  "met_id": 270443,
+  "title": "Jerusalem, Court of the Mosque of Omar",
+  "artist": "John Anthony",
+  "date": "1857",
+  "credit_bm": "John Anthony, halaman kompleks al-Aqsa, 1857",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/270443"
+ },
+ "aqsa_salzmann": {
+  "file": "met-286903-jerusalem-mosquee-el-aksa.jpg",
+  "met_id": 286903,
+  "title": "Jérusalem, Enceinte du Temple, Mosquée El-Aksa, angle Sud-Ouest",
+  "artist": "Auguste Salzmann",
+  "date": "1854",
+  "credit_bm": "Auguste Salzmann, Masjid al-Aqsa, 1854",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/286903"
+ },
+ "haram_futuh": {
+  "file": "met-448692-futuh-al-haramain-masjid-al-haram.jpg",
+  "met_id": 448692,
+  "title": "Futuh al-Haramain (Description of the Holy Cities)",
+  "artist": "Muhi al-Din Lari",
+  "date": "mid-16th century",
+  "credit_bm": "manuskrip Futuh al-Haramain, abad ke-16",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/448692"
  }
 }
