@@ -57,6 +57,7 @@ overwrite Published URL. Always re-read the Doc before building the video and bu
 | Threads cover 4:5 / profile banner 3000×1000 | `build_threads_cover.py`, `build_threads_banner.py` | poster-guide |
 | TikTok / Reels / Threads video (1080×1920) | `scripts/video/` (`scripts.py` + scenes → `render.py` → `mix.py`) | `references/video-guide.md` |
 | **Story video: Generasi Nabi and any story/educational video** | `scripts/video/scenes_story.py` (copy `scenes_js014.py`), photos via `find_photos.py` | **`references/story-video-template.md`** |
+| **Threads text version (every item)** | short text from the script, ≤ 500 characters per post | `_rulebook/07-media.md`, "Threads version" |
 | Caption, hook, hashtags | `examples/captions/` as models | `references/ideas.md` |
 | New idea / series / design upgrade | — | `references/ideas.md` |
 

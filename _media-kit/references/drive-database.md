@@ -43,6 +43,7 @@ series only in `02 Kapsyen` and `03 Poster`.
 
 - Script: `JS0XX Skrip - <Working Title>` (Google Doc; one per script, Rusydan edits it in place)
 - Caption: `JS0XX Kapsyen - <Working Title>` (Google Doc)
+- Threads text: `JS0XX Threads - <Working Title>` (Google Doc, in the same `02 Kapsyen` series folder as the caption)
 - Poster/carousel: `JS0XX_poster_<n>.png`
 - Video (final only): `JS0XX_video.mp4`
 
@@ -56,9 +57,11 @@ In titles, write `1/2` as `bhg 1-2` and drop `:`, `'` and other punctuation.
 | Caption (Claude) | `=HYPERLINK("…/document/d/<id>/edit","💬 Kapsyen")` |
 | Poster | link to the PNG (or to the carousel's set) — label `🖼 Poster` |
 | Video | link to the final MP4 — label `▶ Tonton` |
+| Threads (Doc) | `=HYPERLINK("…/document/d/<id>/edit","🧵 Threads")` |
 | Asset / File | legacy note of local file names; drop once every link is in |
 
-Read the header row (row 4) before writing: columns may move.
+Read the header row (row 4) before writing: columns may move. Never insert a column
+before *Publish Date* (W): `tools/content-tracker/Performance.gs` reads A–W by position.
 
 ## Claude's steps for each piece
 
