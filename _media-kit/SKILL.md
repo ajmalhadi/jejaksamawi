@@ -22,7 +22,7 @@ see "Carousel pipeline" in `references/workflow.md`.
   syncs the video to the recorded voice and adds subtitles, **writes the caption + hashtags**, runs QA, and **saves both as Google Docs in the Drive database, linked from the tracker**.
 - **Rusydan**: reviews and **edits the script directly in its Google Doc** (one Doc per script, no separate
   draft/final), then records the voice-over. The Doc as he left it is what goes into the video and subtitles.
-- **Rusydan** also approves and uploads the videos. **Ajmal** sets the series and dates, and approves and uploads carousels.
+- **Rusydan** also approves the final video. **Ajmal** sets the series and dates, approves carousels, and posts everything.
 - Agents never post anything; a person uploads.
 
 ## Content tracker (Google Sheets, single source of truth)
@@ -49,7 +49,7 @@ overwrite Published URL. Always re-read the Doc before building the video and bu
 1. Read `references/content-rules.md` (non-negotiable rules), `references/brand.md` and `references/drive-database.md`.
 2. Run setup once per session: `bash scripts/setup.sh` (installs deps, registers bundled fonts).
 3. Look at the matching gallery sheet in `assets/gallery/` so the output matches the approved look.
-4. Follow `references/workflow.md` for the step order and the tracker status to report.
+4. Follow `references/workflow.md` (carousels) or `_rulebook/12-video-flow.md` (videos) for the step order and the tracker status to report.
 
 ## Pick the format
 | Ask | Build with | Guide |

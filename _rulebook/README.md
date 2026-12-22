@@ -30,6 +30,7 @@ Rusydan (video)
 | `09-developer.md` | JS Developer: Data Engineer, QA checklist |
 | `10-without-ai.md` | exit plan: where everything lives, doing the work by hand, restoring data |
 | `11-video-rusydan.md` | **JS Agent (Video)**, Rusydan's agent: video work, what it may add to Supabase, what needs Ajmal |
+| `12-video-flow.md` | the video flow, step by step; **owned by Rusydan**, who may change it himself |
 
 Departments are roles, not agents that run all the time: Brain switches on only
 what a task needs. The production kit for social content lives in
