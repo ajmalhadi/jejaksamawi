@@ -7,7 +7,7 @@ The public site is https://jejaksamawi.my (repo `ajmalhadi/jejaksamawi`), and it
 reads all data live from the Supabase project `jejaksamawi`.
 
 The owner is **Ajmal**. Co-developer: **Rusydan**,
-who runs all video work with his own agent (`11-video-rusydan.md`). Every rule below was set by
+who produces the videos with his own agent (`11-video-rusydan.md`). Every rule below was set by
 Ajmal. When a rule here conflicts with a task brief, the rule wins unless the
 brief says Ajmal changed it.
 

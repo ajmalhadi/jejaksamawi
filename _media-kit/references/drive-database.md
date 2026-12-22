@@ -106,7 +106,7 @@ before *Publish Date* (W): `tools/content-tracker/Performance.gs` reads A–W by
 
 ## Video hand-off (drafts stay out of Drive)
 
-Rusydan runs this with his own agent (`_rulebook/11-video-rusydan.md`); "Claude"
+Rusydan runs video production with his own agent (`_rulebook/11-video-rusydan.md`); "Claude"
 here means that agent.
 
 1. Claude renders the draft video and sends it **in Rusydan's chat** for review.
@@ -114,5 +114,5 @@ here means that agent.
 2. Rusydan records the voice-over from the script Doc and attaches it in the
    session for sync and subtitles.
 3. Claude delivers the finished video in the chat. Rusydan passes it to
-   Ajmal, who uploads **only this final video** to the item's folder from the jejaksamawi account, and Claude
+   Ajmal, who uploads **only this final video** to the item's folder from the jejaksamawi account, and Brain
    adds the link to the tracker's *Video* column.

@@ -1,6 +1,7 @@
 # Production workflow
 
-**Videos:** the flow is in `_rulebook/12-video-flow.md`, which Rusydan owns and may change.
+**Videos:** Brain prepares the content (`_rulebook/07-media.md`, "Video flow"), then Rusydan produces the video
+(`_rulebook/12-video-flow.md`, which he owns and may change).
 **Carousels:** Ajmal and Claude only (see "Carousel pipeline"). Nothing is posted by Claude.
 
 ## Carousel pipeline (Ajmal + Claude only, since 22 Dec 2026)
