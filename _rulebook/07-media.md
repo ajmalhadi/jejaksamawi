@@ -82,7 +82,7 @@ added to Supabase, so the cards on jejaksamawi.my stay in step with the content.
 1. Plan       — HOD: series, 5–7 items, dates from the calendar; wait for "proceed"
 2. Research   — facts from Supabase + new facts with sources
 3. Script     — Idea & Skrip: draft script/copy + caption → Docs in the Drive
-                database (series folder), linked in the tracker
+                database (item folder), linked in the tracker
 4. Audit      — new facts only → Research Auditor; sensitive → ustaz flag
 5. Rusydan    — edits the script Doc, records voice-over
 6. Build      — draft video from the edited script Doc (no subtitles); after the
@@ -112,6 +112,27 @@ Carousels and posters do **not** go through Rusydan, and there is no script Doc.
 Nothing goes to Drive, the tracker or Supabase before "proceed". Steps for saving
 are in `_media-kit/references/drive-database.md`.
 
+## Threads version (standing rule, since 22 Dec 2026)
+
+Every content item is prepared together with a **Threads text version**, in the
+same job as its TikTok/IG version, in the same planner row.
+
+**It needs only the script (or the carousel copy), never the finished video.** As
+soon as a fact-checked script exists, write the Threads text. If the video is late,
+the Threads post still goes out on the publish date.
+
+- Video → rewritten as short text, no video. Normally **one post of at most 500
+  characters**; a dense story may use 2–3 posts, never more.
+- Carousel → cover image only, plus a short text in the same style.
+- One strongest scene or fact, not a summary of the whole item. Storytelling
+  tone, short lines, first line is the hook. All rules in `content-rules.md` apply.
+- Sources and the jejaksamawi.my link go in the **first reply**, not the main post.
+- Drafted from the script/copy; re-checked against the script Doc after Rusydan's
+  edits. No new facts that are not in the audited script. If the row needs ustaz
+  review, the Threads text waits for it too.
+- Saved as a Doc next to the caption and linked in the tracker column *Threads (Doc)*
+  (`_media-kit/references/drive-database.md`). Carousels: only after "proceed".
+
 ## Media checklist (run on every item)
 
 Facts
@@ -137,7 +158,8 @@ Brand and build
 
 Publishing
 - [ ] File names follow the kit's naming
-- [ ] Script (videos only) and caption are Docs in the right Drive series folder (`_media-kit/references/drive-database.md`)
+- [ ] Script (videos only) and caption are Docs in the item's own Drive folder (`<series>/JS0XX - <title>`) (`_media-kit/references/drive-database.md`)
+- [ ] Threads version made (≤ 500 characters per post, sources in the first reply), matches the final script, linked in the tracker
 - [ ] Carousels: nothing saved to Drive before Ajmal said "proceed"
 - [ ] Tracker row: Script (videos only) and Caption links, Poster/Video links once uploaded, Main Sources, Status, step ticks
 - [ ] Once Rusydan has edited a script Doc (Status Voiceover or later), Claude does not change it unless asked; *Published URL* never overwritten

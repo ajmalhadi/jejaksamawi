@@ -33,10 +33,10 @@ Main Sources, Ustaz Review, Status, the Y/N step ticks (Script, Fact Check, Visu
 Poster, Video, Asset / File, Claude Review, Suggestion.
 
 **Tracker = dashboard, Drive = files (since 18 Dec 2026).** Scripts and captions are never typed into
-tracker cells. Each one is a Google Doc in the "Jejak Samawi Database" Drive folder, in its stage folder and
-**series subfolder** (same names as the tracker's Series column), and the cell holds a short
-`=HYPERLINK(...,"📄 Skrip")` / `"💬 Kapsyen"` link. Posters and videos go in `03 Poster` and
-`04 Video`, also by series, with links in their columns. **Only final videos go to Drive**: drafts are
+tracker cells. Each one is a Google Doc in the "Jejak Samawi Database" Drive folder, in the item's own folder
+(`<series>/JS0XX - <title>`, series names as in the tracker), and the cell holds a short
+`=HYPERLINK(...,"📄 Skrip")` / `"💬 Kapsyen"` link. Posters, the Threads text and the final
+video go in the **same item folder**, with links in their columns. **Only final videos go to Drive**: drafts are
 sent in the chat for review and passed to Rusydan by Ajmal outside Drive. Folder IDs, file
 names and the exact steps are in **`references/drive-database.md`**: read it before writing anything.
 Short fields (Hook, Main Sources, Status, ticks, Claude Review) stay as text in the row.
@@ -57,6 +57,7 @@ overwrite Published URL. Always re-read the Doc before building the video and bu
 | Threads cover 4:5 / profile banner 3000×1000 | `build_threads_cover.py`, `build_threads_banner.py` | poster-guide |
 | TikTok / Reels / Threads video (1080×1920) | `scripts/video/` (`scripts.py` + scenes → `render.py` → `mix.py`) | `references/video-guide.md` |
 | **Story video: Generasi Nabi and any story/educational video** | `scripts/video/scenes_story.py` (copy `scenes_js014.py`), photos via `find_photos.py` | **`references/story-video-template.md`** |
+| **Threads text version (every item)** | short text from the script, ≤ 500 characters per post | `_rulebook/07-media.md`, "Threads version" |
 | Caption, hook, hashtags | `examples/captions/` as models | `references/ideas.md` |
 | New idea / series / design upgrade | — | `references/ideas.md` |
 
