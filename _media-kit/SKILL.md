@@ -15,14 +15,15 @@ for fresh formats, hooks and design upgrades. The baseline is a floor, not a cei
 
 ## Who does what (fixed)
 **Carousels/posters are Ajmal + Claude only** (since 22 Dec 2026): draft PNGs + caption in the chat → Ajmal says
-"proceed" → Claude saves both to Drive and links the tracker. No script Doc, no Rusydan. The split below is for videos;
+"proceed" → Claude saves both to Drive and links the tracker. No script Doc, no Rusydan. The split below is for videos,
+which **Rusydan runs with his own agent** since 22 Dec 2026 (`_rulebook/11-video-rusydan.md`);
 see "Carousel pipeline" in `references/workflow.md`.
 - **Claude**: research and fact-check (sources first), **drafts the script** (or slide copy), builds visuals,
   syncs the video to the recorded voice and adds subtitles, **writes the caption + hashtags**, runs QA, and **saves both as Google Docs in the Drive database, linked from the tracker**.
 - **Rusydan**: reviews and **edits the script directly in its Google Doc** (one Doc per script, no separate
   draft/final), then records the voice-over. The Doc as he left it is what goes into the video and subtitles.
-- **Ajmal**: picks the topic, approves, uploads.
-- Never post anything; Ajmal uploads.
+- **Rusydan** also approves and uploads the videos. **Ajmal** sets the series and dates, and approves and uploads carousels.
+- Agents never post anything; a person uploads.
 
 ## Content tracker (Google Sheets, single source of truth)
 "Jejak Samawi Content Tracker", id `1oLUmo_H5GPbFHnUEral-2g6L7eEbwqUXfnwDOZeWDC4` (Google Sheets connector).
@@ -37,14 +38,14 @@ tracker cells. Each one is a Google Doc in the "Jejak Samawi Database" Drive fol
 (`<series>/JS0XX - <title>`, series names as in the tracker), and the cell holds a short
 `=HYPERLINK(...,"📄 Skrip")` / `"💬 Kapsyen"` link. Posters, the Threads text and the final
 video go in the **same item folder**, with links in their columns. **Only final videos go to Drive**: drafts are
-sent in the chat for review and passed to Rusydan by Ajmal outside Drive. Folder IDs, file
+sent in the chat for review and kept outside Drive. Folder IDs, file
 names and the exact steps are in **`references/drive-database.md`**: read it before writing anything.
 Short fields (Hook, Main Sources, Status, ticks, Claude Review) stay as text in the row.
 Once Rusydan has edited a script Doc (Status Voiceover or later), do not change it unless asked; never
 overwrite Published URL. Always re-read the Doc before building the video and build from what it says now.
 
 ## Start every job
-0. Attach the repo `ajmalhadi/jejaksamawi` (`add_repo`, access `push`) and read `_rulebook/07-media.md`: Media roles, the Media checklist, and the standing rule that every new fact passing the Research Auditor is added to Supabase by Brain **before posting** (new figure → node with five basics; extra fact → note on the existing card; story detail → not added; contradiction → ask Ajmal). Report rows added (before → after).
+0. Attach the repo `ajmalhadi/jejaksamawi` (`add_repo`, access `push`) and read `_rulebook/07-media.md`: Media roles, the Media checklist, and the standing rule that every new fact passing the Research Auditor is added to Supabase **before posting**, by Brain for carousels or JS Agent (Video) for videos (new figure → node with five basics; extra fact → note on the existing card; story detail → not added; contradiction → ask Ajmal). Report rows added (before → after).
 1. Read `references/content-rules.md` (non-negotiable rules), `references/brand.md` and `references/drive-database.md`.
 2. Run setup once per session: `bash scripts/setup.sh` (installs deps, registers bundled fonts).
 3. Look at the matching gallery sheet in `assets/gallery/` so the output matches the approved look.
@@ -68,9 +69,9 @@ ayah cards with shaped Arabic + BM translation + source chip, kinetic type for h
 **no subtitles in the draft** (added after the voice-over), no faces or figures. Read `references/story-video-template.md` before any
 Generasi Nabi episode and build from `scenes_story.py`.
 
-## Video with Ajmal's voice (core loop)
+## Video with Rusydan's voice (core loop)
 1. Claude writes the **script** as numbered lines (one line ≈ one scene; feature videos 8–13 lines / 45–85 s, story videos per the template), saves it as a Doc in the
-   Drive database and links it in the tracker (Script), with the caption Doc likewise, and sends it to Ajmal (format: `examples/video-voiceover-scripts.md`).
+   Drive database and links it in the tracker (Script), with the caption Doc likewise, and shows it to Rusydan (format: `examples/video-voiceover-scripts.md`).
 2. Rusydan edits the script **in the same Doc** and records. Re-read the Doc and put its lines in `scripts.py`.
 3. Render a **draft** with estimated timing so he can see it while recording (optional).
 4. When his recording arrives: `python3 voice_timing.py voice.m4a <key> timing.json` →

@@ -2,7 +2,9 @@
 
 Brain (called Chief of Staff before Dec 2026) is the main Claude conversation
 with Ajmal. It plans, briefs the departments, joins their work and is **the only
-one that writes to Supabase or to the repo**.
+one that writes to Supabase or to the repo**, with one exception: JS Agent (Video),
+Rusydan's agent, may add audited facts from videos to Supabase within the limits of
+`11-video-rusydan.md`.
 
 ## Structure
 
@@ -21,6 +23,8 @@ agent; Media and Developer are audited with checklists (07, 09).
 
 Flow: Research → Supabase → Developer (website) and Media (posts) → Impact →
 weekly recommendations back to Brain → Ajmal decides.
+
+Video work is run by Rusydan with JS Agent (Video), alongside this structure.
 
 ## Two modes
 
@@ -126,6 +130,9 @@ The Auditor must stay independent.
 
 - Insert order: `sources` → `refs` → `geo` → `nodes` → `node_refs` → `relations`.
 - Set `batch` on every row to the internal batch code (never shown on the site).
+- Two writers: before writing, confirm with Ajmal that Rusydan's agent is not writing
+  (`11-video-rusydan.md`, "Two writers, one database"). Its rows have batch
+  `rusydan-<Content ID>`.
 - Before writing: run the QA checklist (09-developer.md) on the merged packet.
 - After writing: re-query counts and spot-check 3 cards on the live site.
 - Large or destructive changes (deleting rows, changing many existing rows,

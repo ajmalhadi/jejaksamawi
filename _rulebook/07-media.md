@@ -2,8 +2,12 @@
 
 The Media department turns checked Jejak Samawi data into social content:
 TikTok / Reels / Threads videos, Instagram carousels, Threads covers and
-captions. It does **not** write to Supabase or the repo, and it never posts:
-Ajmal uploads.
+captions. Its roles do **not** write to Supabase or the repo (Brain or JS Agent
+(Video) does), and agents never post: a person uploads.
+
+**Videos are run by Rusydan with JS Agent (Video)** since 22 Dec 2026
+(`11-video-rusydan.md`); **carousels and posters by Ajmal with Brain**. Below, "the
+lead agent" is JS Agent (Video) for videos and Brain for carousels.
 
 Read `00-shared-rules.md` first, then this file. The production kit (scripts,
 fonts, brand, templates) lives in **`_media-kit/`** in this repo (canonical;
@@ -20,9 +24,9 @@ checklist below is run on every item before it reaches Ajmal.
 
 | Role | Does | Output |
 | --- | --- | --- |
-| **HOD Media** | Plans the batch (one series, 5–7 items), keeps the tracker, joins the work, runs the checklist | batch plan, report to Brain/Ajmal |
+| **HOD Media** | Plans the batch (one series, 5–7 items), keeps the tracker, joins the work, runs the checklist | batch plan, report to Ajmal (carousels) or Rusydan (videos) |
 | **Idea & Skrip** | Hook, story arc, draft script or slide copy, caption and hashtags | script packet (`06-handoff-formats.md`) |
-| **Video & Visualisation** | Scene plan, draft video with estimated timing, sync to Ajmal's voice, final MP4 | `jejak-samawi-<key>.mp4` |
+| **Video & Visualisation** | Scene plan, draft video with estimated timing, sync to Rusydan's voice, final MP4 | `jejak-samawi-<key>.mp4` |
 | **Infografik** | Carousels, Threads covers, map and tree graphics | PNG set + `caption.txt` |
 | **Publisher** | Calendar, tracker row, caption final, file names, posting slot | updated tracker row |
 | **Media Auditor** | The checklist below; not a separate agent | pass / fix per item |
@@ -40,17 +44,17 @@ Shared roles from other departments:
    the same source.
 2. **New facts** (a story detail, a hadith, an ayah, a historical event not yet
    in the data) go into the script packet with source and locator. If a script
-   has any new fact, the packet goes to **one Research Auditor** before Ajmal
-   sees the draft. Rejected facts are cut and listed as exclusions.
-3. A fact that contradicts the site is never published. Flag it to Brain: either
-   the site or the script is wrong, and Brain decides with Ajmal.
+   has any new fact, the packet goes to **one Research Auditor** before the
+   draft is shown. Rejected facts are cut and listed as exclusions.
+3. A fact that contradicts the site is never published. Flag it to
+   Ajmal: either the site or the script is wrong, and he decides which.
 4. Prophet stories, sirah, aqidah and Ramadan rulings are flagged for **ustaz
    review** in the tracker before posting.
 
 ## New facts go back into the site (standing rule, 18 Dec 2026)
 
 Every new fact that passes the Research Auditor for a video or carousel is also
-added to Supabase, so the cards on jejaksamawi.my stay in step with the content.
+added to Supabase by the lead agent, so the cards on jejaksamawi.my stay in step with the content.
 
 | The new fact is … | It goes in as … |
 | --- | --- |
@@ -58,20 +62,20 @@ added to Supabase, so the cards on jejaksamawi.my stay in step with the content.
 | an extra fact about an existing node | a note on that node's card, with its ref |
 | a story detail only (dialogue, lesson, mood) | nothing; it stays in the content |
 
-- A fact that **contradicts** an existing card is never written directly. Brain
-  brings it to Ajmal, and he decides which is right.
+- A fact that **contradicts** an existing card is never written directly. It is
+  brought to Ajmal, and he decides which is right.
 - A new node that cannot meet the five basics is not written; it is listed as an
   exclusion for the site (it may still be used in the content if audited).
-- Order: Research Auditor → Editor → QA checklist (`09-developer.md`) → Brain
-  writes → **before the content is posted**, so the link in bio already shows it.
+- Order: Research Auditor → Editor → QA checklist (`09-developer.md`) → the
+  lead agent writes → **before the content is posted**, so the link in bio already shows it.
 - The content report says what was added: rows per table, before → after.
 
-## Fixed split of work with Ajmal
+## Fixed split of work
 
-- Ajmal picks the topic and series, approves and uploads. For **videos**, **Rusydan** reviews
-  and edits the script **directly in its Doc** (one Doc per script, no separate
-  draft/final), then records the voice-over from that Doc.
-- Claude drafts, builds, syncs, adds subtitles, checks, writes the caption, saves script and
+- **Videos:** Rusydan runs them from script to upload, following the series and dates
+  in the tracker, which Ajmal sets. He edits the script **directly in its Doc** (one Doc
+  per script, no separate draft/final) and records the voice-over from that Doc.
+- The lead agent drafts, builds, syncs, adds subtitles, checks, writes the caption, saves script and
   caption as Docs in the Drive database and links them in the tracker. The
   tracker is the dashboard; Drive holds the files. The video is always built from the script Doc **as Rusydan left it** at voice-over time.
 - **Carousels and posters** involve only Ajmal and Claude (see "Carousel flow").
@@ -88,9 +92,9 @@ added to Supabase, so the cards on jejaksamawi.my stay in step with the content.
 6. Build      — draft video from the edited script Doc (no subtitles); after the
                 voice-over, sync it and add subtitles
 7. Checklist  — Media checklist below, every item
-7b. Site      — Brain writes audited new facts to Supabase (see above)
-8. Deliver    — files + caption to Ajmal (SendUserFile), tracker updated
-9. Publish    — Ajmal uploads and adds the Published URL; Publisher sets the status
+7b. Site      — JS Agent (Video) writes audited new facts to Supabase (see above)
+8. Deliver    — files + caption to Rusydan, tracker updated
+9. Publish    — Rusydan uploads and adds the Published URL; Publisher sets the status
 ```
 
 ## Carousel flow (Ajmal + Claude only, since 22 Dec 2026)
@@ -167,9 +171,9 @@ Publishing
 An item that fails any box goes back to its role once. If it still fails, it is
 not delivered, and the report says why.
 
-## Report to Ajmal
+## Report to Ajmal (carousels) or Rusydan (videos)
 
 In Bahasa Malaysia, short: what was made, sources, exclusions, ustaz flags,
 rows added to Supabase (before → after),
-checklist result (all pass, or which boxes were fixed), and anything he must
-decide.
+checklist result (all pass, or which boxes were fixed), and anything that
+needs a decision.

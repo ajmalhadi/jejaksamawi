@@ -93,7 +93,7 @@ before *Publish Date* (W): `tools/content-tracker/Performance.gs` reads A–W by
    history keeps the old text. Do not make a second Doc for a new version. Once
    Rusydan has edited it (Status Voiceover or later), Claude only reads it unless
    asked; before building a video, re-read it and build from what it says now.
-5. Videos: Claude delivers the file to Ajmal (SendUserFile); Ajmal uploads it from
+5. Videos: Claude delivers the file to Rusydan (SendUserFile); Rusydan uploads it from
    the jejaksamawi account to the item's folder; Claude then adds the link to the tracker.
 6. Carousels and posters: Claude shows the PNGs and caption in the chat. **Only after
    Ajmal says "proceed"**, Claude creates the item's folder (e.g. `JS287 - Tahun Baru`)
@@ -106,11 +106,13 @@ before *Publish Date* (W): `tools/content-tracker/Performance.gs` reads A–W by
 
 ## Video hand-off (drafts stay out of Drive)
 
-1. Claude renders the draft video and sends it **in the chat** (SendUserFile)
-   for Ajmal to review. Nothing goes to Drive yet.
-2. Ajmal approves, saves it on his phone and passes it to Rusydan (Telegram).
-3. Rusydan records the voice-over from the script Doc and sends the voiced
-   video back; Ajmal attaches it in a Claude session for sync and subtitles.
-4. Claude delivers the finished video in the chat. Ajmal uploads **only this
+Rusydan runs this with his own agent (`_rulebook/11-video-rusydan.md`); "Claude"
+here means that agent.
+
+1. Claude renders the draft video and sends it **in Rusydan's chat** for review.
+   Nothing goes to Drive yet.
+2. Rusydan records the voice-over from the script Doc and attaches it in the
+   session for sync and subtitles.
+3. Claude delivers the finished video in the chat. Rusydan uploads **only this
    final video** to the item's folder from the jejaksamawi account, and Claude
    adds the link to the tracker's *Video* column.

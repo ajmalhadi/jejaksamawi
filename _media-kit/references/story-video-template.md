@@ -55,7 +55,7 @@ Baris 4: QS …; Baris 15: Sahih al-Bukhari …
 `(jeda)` = about 2 s of silence; `est_dur()` adds 1.2 s for it and it is stripped from any subtitle.
 In `scripts.py` one line = one scene: `("scene_fn", "spoken text (jeda)")`.
 
-## Sources and checking (before the draft goes to Ajmal)
+## Sources and checking (before the draft goes to Rusydan)
 - Arabic text: `curl https://api.alquran.cloud/v1/ayah/<s>:<a>/quran-simple`; BM translation:
   `…/ms.basmeih` (Tafsir Pimpinan ar-Rahman). Quote only a short fragment on screen; ellipses mark cuts.
 - Hadis: check the number and wording on sunnah.com; say "hadis sahih" only for Bukhari/Muslim or a
