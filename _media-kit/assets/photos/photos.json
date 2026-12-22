@@ -202,5 +202,65 @@
   "source": "The Metropolitan Museum of Art, Open Access",
   "licence": "CC0 (public domain)",
   "url": "https://www.metmuseum.org/art/collection/search/327384"
+ },
+ "ushumgal_stele": {
+  "file": "met-329079-stele-of-ushumgal-and-shara-igizi-abzu.jpg",
+  "met_id": 329079,
+  "title": "Stele of Ushumgal and Shara-igizi-Abzu",
+  "artist": "",
+  "date": "2900–2700 BCE",
+  "credit_bm": "prasasti Ushumgal, c. 2900–2700 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/329079"
+ },
+ "gudea_cone": {
+  "file": "met-324015-votive-cone-with-cuneiform-inscription-o.jpg",
+  "met_id": 324015,
+  "title": "Votive cone with cuneiform inscription of Gudea: dedicated when Gudea built the Eninnu temple for the god Ningirsu",
+  "artist": "",
+  "date": "ca. 2090 BCE",
+  "credit_bm": "kon tanah liat Gudea, c. 2090 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/324015"
+ },
+ "sumer_vocab": {
+  "file": "met-321992-cuneiform-tablet--vocabulary-of-food-and.jpg",
+  "met_id": 321992,
+  "title": "Cuneiform tablet: vocabulary of food and drink terms, Urra=hubullu, tablet 23",
+  "artist": "",
+  "date": "ca. late 1st millennium BCE",
+  "credit_bm": "tablet kosa kata, akhir alaf pertama SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/321992"
+ },
+ "sumer_school": {
+  "file": "met-321878-cuneiform-tablet--student-exercise-table.jpg",
+  "met_id": 321878,
+  "title": "Cuneiform tablet: student exercise tablet",
+  "artist": "",
+  "date": "ca. 20th–16th century BCE",
+  "credit_bm": "tablet latihan pelajar, c. abad ke-20–16 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/321878"
+ },
+ "sumer_balag": {
+  "file": "met-321910-cuneiform-tablet--a-she-er-gi-ta--balag.jpg",
+  "met_id": 321910,
+  "title": "Cuneiform tablet: a-she-er gi-ta, balag to Innin/Ishtar",
+  "artist": "",
+  "date": "ca. 2nd–1st century BCE",
+  "credit_bm": "tablet ratapan, c. abad ke-2–1 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/321910"
  }
 }
