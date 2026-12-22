@@ -297,3 +297,126 @@ def source_pill(x, y, kind, label=None):
                     "legenda": "Legenda / hikayat", "nabi": "Nabi"}[kind]
     fill_ = LIME if kind == "nabi" else "none"
     return pill(x, y, lab, 26, outline=col, fill=fill_, tcolor=ONLIME if kind == "nabi" else col, padx=22)
+
+
+# ---------- photos (standard carousel look since 22 Dec 2026, first used in JS287) ----------
+PHOTO_DIR = os.environ.get("JS_PHOTOS", os.path.join(ASSETS, "photos"))
+
+
+def photo_info(key):
+    """Registry entry of a photo in assets/photos/photos.json (add new ones with find_photos.py)."""
+    import json
+    with open(os.path.join(PHOTO_DIR, "photos.json"), encoding="utf-8") as fh:
+        reg = json.load(fh)
+    if key not in reg:
+        raise KeyError(f"photo '{key}' is not in photos.json; add it with scripts/video/find_photos.py")
+    return reg[key]
+
+
+def photo_credit(key):
+    """On-screen credit: 'title, maker, date · The Met (CC0)'."""
+    o = photo_info(key)
+    where = "The Met" if "Metropolitan" in o.get("source", "") else o.get("source", "")
+    lic = "CC0" if "CC0" in o.get("licence", "") else o.get("licence", "")
+    return f"{o['credit_bm']} · {where} ({lic})"
+
+
+def _open_photo(key):
+    from PIL import Image
+    return Image.open(os.path.join(PHOTO_DIR, photo_info(key)["file"])).convert("RGB")
+
+
+def _embed(im, x, y, w, h, fmt="JPEG", extra=""):
+    import io
+    buf = io.BytesIO()
+    im.save(buf, fmt, **({"quality": 90} if fmt == "JPEG" else {}))
+    b64 = base64.b64encode(buf.getvalue()).decode()
+    return f'<image x="{x}" y="{y}" width="{w}" height="{h}" href="data:image/{fmt.lower()};base64,{b64}" {extra}/>'
+
+
+def photo_card(key, x, y, w, h, box=(0, 0, 1, 1)):
+    """Rounded photo card. box = crop (left, top, right, bottom) as fractions, then cover-fit to w x h."""
+    from PIL import Image
+    im = _open_photo(key)
+    a, b = im.size
+    im = im.crop((int(box[0] * a), int(box[1] * b), int(box[2] * a), int(box[3] * b)))
+    a, b = im.size
+    k = min(a / w, b / h)
+    cw, ch = w * k, h * k
+    im = im.crop((int((a - cw) / 2), int((b - ch) / 2), int((a + cw) / 2), int((b + ch) / 2)))
+    im = im.resize((int(w * 2), int(h * 2)), Image.LANCZOS)
+    cid = f"ph_{key}_{int(x)}_{int(y)}"
+    return (f'<defs><clipPath id="{cid}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="28"/></clipPath></defs>'
+            + _embed(im, x, y, w, h, extra=f'clip-path="url(#{cid})"')
+            + f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="28" fill="none" stroke="{LINE}" stroke-width="2"/>')
+
+
+def photo_ghost(key, x, y, h, op=0.8, cutout=True):
+    """Semi-transparent photo that melts into the background, in brand tones.
+    cutout=True : light subject on a plain, darker studio backdrop (busts, medals): backdrop removed.
+    cutout=False: places, manuscripts, anything else: whole photo kept, top and bottom fade."""
+    import numpy as np
+    from PIL import Image
+    im = _open_photo(key)
+    w = int(h * im.width / im.height)
+    im = im.resize((w, h), Image.LANCZOS)
+    g = np.asarray(im.convert("L"), float) / 255
+    rgb = lambda c: np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)], float)
+    col = rgb(BG) * (1 - g[..., None]) + rgb(TXT) * g[..., None]
+    yy, xx = np.mgrid[0:h, 0:w]
+    ramp = lambda v, span: np.clip(v / span, 0, 1)
+    a = ramp(xx / w - 0.04, 0.30) * ramp(1 - xx / w, 0.10) * ramp(yy / h, 0.08) * ramp(0.97 - yy / h, 0.32)
+    if not cutout:  # full-bleed place or manuscript: soft top and bottom only
+        a = ramp(yy / h, 0.30) * ramp(1 - yy / h, 0.40)
+    else:
+        e = int(w * 0.06)
+        side = (np.median(g[:, :e], axis=1)[:, None] * (1 - xx / w) + np.median(g[:, -e:], axis=1)[:, None] * (xx / w))
+        a = a * ramp(g - side - 0.07, 0.16) ** 0.8
+    rgba = np.dstack([col, 255 * a * op]).astype("uint8")
+    return _embed(Image.fromarray(rgba, "RGBA"), x, y, w, h, "PNG")
+
+
+def cover_photo(slug, eyebrow, l1, l2, sub, key, name, x=215, y=40, h=1290, op=0.8, cutout=True, size=160,
+                credit=None):
+    """Standard cover (renders itself as slide 1): photo_ghost behind, text low so the face stays clear.
+    name = bold label above the credit; credit = shorter credit when the registry one does not fit.
+    cutout=True : move the photo with x, y, h until the subject sits top right.
+    cutout=False: full-bleed place or manuscript, sized automatically (x, y, h are ignored)."""
+    credit = f"{credit} · {photo_credit(key).split(' · ')[-1]}" if credit else photo_credit(key)
+    if not cutout:
+        im = _open_photo(key)
+        h = max(900, math.ceil(W * im.height / im.width))
+        x, y = (W - int(h * im.width / im.height)) / 2, 0
+    deco = photo_ghost(key, x, y, h, op, cutout)
+    deco += (f'<defs><linearGradient id="cover_dk" x1="0" y1="0" x2="0" y2="1">'
+             f'<stop offset="0" stop-color="{BG}" stop-opacity="0"/><stop offset="0.35" stop-color="{BG}" stop-opacity="0.72"/>'
+             f'<stop offset="1" stop-color="{BG}" stop-opacity="0.94"/></linearGradient></defs>'
+             f'<rect x="0" y="560" width="{W}" height="{H - 560}" fill="url(#cover_dk)"/>')
+    deco += text(W - M, H - M - 30, name, 26, TXT2, "bold", "end")
+    deco += text(W - M, H - M + 6, credit, 26, MUTED, "normal", "end")
+    e, _, _ = pill(M, 640, eyebrow, 32)
+    hd, yb, _ = headline(845, l1, l2, size=size, lh=0.9)
+    p, yp = para(M, yb + 72, sub, 38, TXT, 780)
+    if yp > 1130:
+        print("WARNING slide 1: sub text is too long (keep it to 2 lines)")
+    if tw(credit, 26) > 620:
+        print("WARNING slide 1: photo credit runs into the button; pass a shorter credit=")
+    c, _, _ = pill(M, H - M - 92, "Leret  →", 32, outline=LIME, fill=LIME, tcolor=ONLIME, h=92, padx=40)
+    render_to(slug, 1, page(1, e + hd + p + c, deco))
+
+
+def sources(src, key=None):
+    """Bottom lines of a content slide: 'Sumber: ...' and, with a photo key, 'Gambar: ...'."""
+    lines = ["Sumber: " + src] + (["Gambar: " + photo_credit(key)] if key else [])
+    for ln in lines:
+        if tw(ln, 26) > TW + 4:
+            print("WARNING source line is wider than the slide:", ln)
+    ys = [H - M - 18, H - M + 20] if key else [H - M + 10]
+    return "".join(text(M, yy, ln, 26, MUTED) for yy, ln in zip(ys, lines))
+
+
+def check_fit(n, y_bottom, key=None):
+    """Warn when slide content (its lowest baseline or panel edge) would touch the source lines."""
+    limit = H - M - 18 - 40 if key else H - M + 10 - 40
+    if y_bottom > limit:
+        print(f"WARNING slide {n}: content ends at y={y_bottom:.0f}, limit is {limit}; shorten the text")

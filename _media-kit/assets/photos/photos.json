@@ -58,5 +58,77 @@
   "source": "The Metropolitan Museum of Art, Open Access",
   "licence": "CC0 (public domain)",
   "url": "https://www.metmuseum.org/art/collection/search/454662"
+ },
+ "caesar_bust": {
+  "file": "met-192717-julius-caesar.jpg",
+  "met_id": 192717,
+  "title": "Julius Caesar",
+  "artist": "Andrea di Pietro di Marco Ferrucci",
+  "date": "ca. 1512–14",
+  "credit_bm": "Andrea Ferrucci, c. 1512–14",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/192717"
+ },
+ "rome_forum": {
+  "file": "met-260950-the-roman-forum.jpg",
+  "met_id": 260950,
+  "title": "[The Roman Forum]",
+  "artist": "Félix Bonfils",
+  "date": "ca. 1870s",
+  "credit_bm": "Forum Rom, Félix Bonfils, c. 1870-an",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/260950"
+ },
+ "caesar_aureus": {
+  "file": "met-254853-gold-aureus-of-julius-caesar.jpg",
+  "met_id": 254853,
+  "title": "Gold aureus of Julius Caesar",
+  "artist": "",
+  "date": "46 BCE",
+  "credit_bm": "syiling emas Julius Caesar, 46 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/254853"
+ },
+ "celestial_globe": {
+  "file": "met-193606-celestial-globe-with-clockwork.jpg",
+  "met_id": 193606,
+  "title": "Celestial globe with clockwork",
+  "artist": "Gerhard Emmoser",
+  "date": "1579",
+  "credit_bm": "glob cakerawala, Gerhard Emmoser, 1579",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/193606"
+ },
+ "gregory13_medal": {
+  "file": "met-196786-pope-gregory-xiii--r--1572-85.jpg",
+  "met_id": 196786,
+  "title": "Pope Gregory XIII (r. 1572–85)",
+  "artist": "",
+  "date": "16th century",
+  "credit_bm": "pingat Paus Gregory XIII, abad ke-16",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/196786"
+ },
+ "astrolabe_zaman": {
+  "file": "met-451699-planispheric-astrolabe.jpg",
+  "met_id": 451699,
+  "title": "Planispheric Astrolabe",
+  "artist": "Muhammad Zaman al-Munajjim al-Asturlabi",
+  "date": "dated 1065 AH/1654–55 CE",
+  "credit_bm": "astrolab, Muhammad Zaman, 1654–55",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/451699"
  }
 }

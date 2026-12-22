@@ -20,6 +20,9 @@ Set by Ajmal across Nov–Dec 2026. Apply to every poster, video, caption and sc
 ## Depiction
 - **No faces or figures of prophets** or of people in prophet-story scenes. Use maps, trees, cards,
   type, abstract shapes, artefacts and places instead.
+- Same for the Companions (sahabah): no portrait or figure; use places, manuscripts and objects.
+- Other historical figures (rulers, popes, scientists): a licensed historical portrait, bust, coin or medal is
+  fine, credited on the slide.
 - Use "a.s." after prophets' names and "ﷺ" after Nabi Muhammad.
 - Baitulmaqdis is in Palestine; former Israel territory is shown and named as Palestine on any map.
 - Mark legend/hikayat/myth figures clearly as such (amber dotted style) so they are never mistaken for nas.

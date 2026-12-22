@@ -4,10 +4,27 @@ Engine: `scripts/poster/jslib.py` (SVG strings → PNG with cairosvg). Fonts and
 `assets/`. Run `bash scripts/setup.sh` once per session first.
 
 ## Make a new carousel
-1. `cp scripts/poster/template_carousel.py work/build_<slug>.py` and edit SLUG, N and the slides.
+0. **Photos first.** The photo look below is the standard for every carousel. Pick one cover photo and 2–5
+   photos for the slides: `python3 scripts/video/find_photos.py search "..."`, look at the image, then
+   `add <key> <met_id> "<credit in BM>"`, and set `people` in `photos.json`.
+1. `cp scripts/poster/template_carousel.py work/build_<slug>.py`, point its `sys.path` line at
+   `scripts/poster`, and edit SLUG, N, the photo keys and the text. Fix every `WARNING` it prints.
 2. `python3 work/build_<slug>.py out/` → `out/carousel-<slug>/<slug>-1..N.png`
 3. Look at every PNG (Read tool), fix overlaps, re-run. Write `caption.txt` next to the PNGs.
 4. Send all PNGs + caption with SendUserFile.
+
+## Standard carousel look (set by Ajmal, 22 Dec 2026; from JS287)
+Applies to **every new carousel**, all series. Full example: `scripts/poster/build_js287_1_januari.py`;
+look: `assets/gallery/poster-carousel-js287-template.jpg`.
+- **Cover**: one semi-transparent photo that melts into the dark background (`cover_photo`), text low so the
+  face or subject stays clear, credit bottom right.
+- **Content slides**: a photo card (`photo_card`) wherever a picture helps the story. The picture must belong
+  to the story (same person, place, period or object). Slides that are already full stay without one.
+- **Every photo is credited on its own slide** (`sources(src, key)`), and its licence is recorded in `photos.json`.
+- The credit says only what the museum record says. Do not call an object a portrait of someone unless the record does.
+- **Prophets and Companions: never a portrait or figure.** Use a place, manuscript or object with
+  `cutout=False`. See `content-rules.md`, Depiction.
+- No suitable licensed photo? Use `cover()` and the drawn decorations (`template_carousel_basic.py`).
 
 ## Reproduce / adapt the approved baseline
 | Script | Makes |
@@ -34,6 +51,11 @@ These reproduce the Duet PNGs pixel-for-pixel; copy a block from them when a new
 | `num_rows(top, [(title, desc)])` → `(svg, y_bottom)` | numbered steps in one panel |
 | `source_pill(x, y, kind)` | quran / hadis / riwayat / legenda / nabi pill in legend colours |
 | `arabic(x, y, text, size, anchor="end")` → `(svg, w, h)` | correctly shaped Arabic (Amiri via PIL+raqm) |
+| `photo_card(key, x, y, w, h, box)` | rounded photo card; `box` = crop in fractions |
+| `photo_ghost(key, x, y, h, op, cutout)` | semi-transparent photo in brand tones |
+| `cover_photo(slug, eyebrow, l1, l2, sub, key, name, ...)` | standard photo cover (renders itself as slide 1) |
+| `sources(src, key)` | bottom "Sumber" line, plus "Gambar" credit when a photo is used |
+| `check_fit(n, y_bottom, key)` | warns when content would touch the source lines |
 | `globe`, `network`, `tree_deco`, `river_deco`, `neuron_deco`, `grid` | decorations |
 
 Notes

@@ -53,7 +53,7 @@ overwrite Published URL. Always re-read the Doc before building the video and bu
 ## Pick the format
 | Ask | Build with | Guide |
 |---|---|---|
-| IG carousel / poster (1080×1350) | `scripts/poster/jslib.py` (copy `template_carousel.py`) | `references/poster-guide.md` |
+| IG carousel / poster (1080×1350) | `scripts/poster/jslib.py` (copy `template_carousel.py`: the standard photo look for every carousel) | `references/poster-guide.md` |
 | Threads cover 4:5 / profile banner 3000×1000 | `build_threads_cover.py`, `build_threads_banner.py` | poster-guide |
 | TikTok / Reels / Threads video (1080×1920) | `scripts/video/` (`scripts.py` + scenes → `render.py` → `mix.py`) | `references/video-guide.md` |
 | **Story video: Generasi Nabi and any story/educational video** | `scripts/video/scenes_story.py` (copy `scenes_js014.py`), photos via `find_photos.py` | **`references/story-video-template.md`** |
