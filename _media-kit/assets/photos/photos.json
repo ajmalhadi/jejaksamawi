@@ -130,5 +130,77 @@
   "source": "The Metropolitan Museum of Art, Open Access",
   "licence": "CC0 (public domain)",
   "url": "https://www.metmuseum.org/art/collection/search/451699"
+ },
+ "sumer_worshiper": {
+  "file": "met-323735-standing-male-worshiper.jpg",
+  "met_id": 323735,
+  "title": "Standing male worshiper",
+  "artist": "",
+  "date": "ca. 2900–2600 BCE",
+  "credit_bm": "arca pemuja lelaki, Eshnunna, c. 2900–2600 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/323735"
+ },
+ "sumer_tablet_barley": {
+  "file": "met-329081-proto-cuneiform-tablet-with-seal-impress.jpg",
+  "met_id": 329081,
+  "title": "Proto-Cuneiform tablet with seal impressions: administrative account of barley distribution with cylinder seal impression of a male figure, hunting dogs, and boars",
+  "artist": "",
+  "date": "ca. 3100–2900 BCE",
+  "credit_bm": "tablet agihan barli, c. 3100–2900 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/329081"
+ },
+ "sumer_tablet_malt": {
+  "file": "met-327385-cuneiform-tablet--administrative-account.jpg",
+  "met_id": 327385,
+  "title": "Cuneiform tablet: administrative account with entries concerning malt and barley groats",
+  "artist": "",
+  "date": "ca. 3100–2900 BCE",
+  "credit_bm": "tablet akaun malt dan barli, c. 3100–2900 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/327385"
+ },
+ "sumer_tablet_knives": {
+  "file": "met-325500-cuneiform-tablet--distribution-of-copper.jpg",
+  "met_id": 325500,
+  "title": "Cuneiform tablet: distribution of copper knives",
+  "artist": "",
+  "date": "ca. 2600–2350 BCE",
+  "credit_bm": "tablet agihan pisau tembaga, c. 2600–2350 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/325500"
+ },
+ "ur_headdress": {
+  "file": "met-322903-headdress.jpg",
+  "met_id": 322903,
+  "title": "Headdress",
+  "artist": "",
+  "date": "ca. 2600–2500 BCE",
+  "credit_bm": "hiasan kepala emas, Ur, c. 2600–2500 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/322903"
+ },
+ "sumer_tablet_emmer": {
+  "file": "met-327384-cuneiform-tablet--administrative-account.jpg",
+  "met_id": 327384,
+  "title": "Cuneiform tablet: administrative account concerning the distribution of barley and emmer",
+  "artist": "",
+  "date": "ca. 3100–2900 BCE",
+  "credit_bm": "tablet barli dan emmer, c. 3100–2900 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/327384"
  }
 }
