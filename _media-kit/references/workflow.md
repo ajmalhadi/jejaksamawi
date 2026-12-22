@@ -9,12 +9,12 @@ the voice-over from it. Claude does research, checking, visuals, sync, captions 
 |---|---|---|---|---|
 | 1 | Pick topic + series + format | Ajmal | tracker row | Idea |
 | 2 | Research pack: facts, sources (al-Quran/hadis first), Arabic text, dates, places, khilaf, exclusions | Claude | short brief in chat | Research |
-| 3 | Draft script → Doc in Drive `01 Skrip/<series>`, linked in tracker *Script*; Rusydan edits the same Doc | Claude → **Rusydan** | edited script Doc | Script |
+| 3 | Draft script → Doc in Drive `<series>/JS0XX - <title>`, linked in tracker *Script*; Rusydan edits the same Doc | Claude → **Rusydan** | edited script Doc | Script |
 | 4 | Fact check of the script against the research pack; flag ustaz review if sensitive | Claude (+ ustaz if flagged) | ✅ / fixes | Fact check |
 | 5 | Scene plan → **draft video** (estimated timing, no subtitles) | Claude | draft MP4 + numbered VO script | Visual |
 | 6 | Record voice-over from the script Doc (≈1 s pause between lines, one file per video) | **Rusydan** | voice file | Voiceover |
 | 7 | Sync to voice and add subtitles (`voice_timing.py` → `render.py --timing` → `mix.py`) | Claude | final MP4 | Editing |
-| 8 | QA (stills, facts, brand, rules) + caption + hashtags → Doc in Drive `02 Kapsyen/<series>`, linked in tracker *Caption (Claude)* | Claude | final files + caption | Review |
+| 8 | QA (stills, facts, brand, rules) + caption + hashtags → Doc in the same Drive item folder, linked in tracker *Caption (Claude)* | Claude | final files + caption | Review |
 | 9 | Approve, upload the files to Drive (jejaksamawi account) → Claude links them; schedule, post | Ajmal (+ Claude links) | live URL | Scheduled → Published |
 | 10 | Record metrics after 48 h / 7 days; note one learning | Ajmal (+ Claude to analyse) | Performance sheet | — |
 
@@ -28,7 +28,7 @@ the voice-over from it. Claude does research, checking, visuals, sync, captions 
 | 2 | Research pack + audit of new facts; flag ustaz review if sensitive | Claude | (unchanged) |
 | 3 | Slide copy, caption, PNGs, QA → shown in the chat with sources and exclusions | Claude | (unchanged) |
 | 4 | Changes, or "proceed" | Ajmal | (unchanged) |
-| 5 | Save PNGs to `03 Poster/<series>` and the caption Doc to `02 Kapsyen/<series>`; link both; tick the steps; audited new facts → Supabase | Claude | Scheduled |
+| 5 | Save PNGs, caption and Threads Docs together in `<series>/JS0XX - <title>`; link them; tick the steps; audited new facts → Supabase | Claude | Scheduled |
 | 6 | Post, add the Published URL | Ajmal | Published |
 
 No script Doc, no Rusydan, no voice-over (tick `-`). Nothing is written to Drive, the tracker or

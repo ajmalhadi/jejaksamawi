@@ -82,7 +82,7 @@ added to Supabase, so the cards on jejaksamawi.my stay in step with the content.
 1. Plan       — HOD: series, 5–7 items, dates from the calendar; wait for "proceed"
 2. Research   — facts from Supabase + new facts with sources
 3. Script     — Idea & Skrip: draft script/copy + caption → Docs in the Drive
-                database (series folder), linked in the tracker
+                database (item folder), linked in the tracker
 4. Audit      — new facts only → Research Auditor; sensitive → ustaz flag
 5. Rusydan    — edits the script Doc, records voice-over
 6. Build      — draft video from the edited script Doc (no subtitles); after the
@@ -158,7 +158,7 @@ Brand and build
 
 Publishing
 - [ ] File names follow the kit's naming
-- [ ] Script (videos only) and caption are Docs in the right Drive series folder (`_media-kit/references/drive-database.md`)
+- [ ] Script (videos only) and caption are Docs in the item's own Drive folder (`<series>/JS0XX - <title>`) (`_media-kit/references/drive-database.md`)
 - [ ] Threads version made (≤ 500 characters per post, sources in the first reply), matches the final script, linked in the tracker
 - [ ] Carousels: nothing saved to Drive before Ajmal said "proceed"
 - [ ] Tracker row: Script (videos only) and Caption links, Poster/Video links once uploaded, Main Sources, Status, step ticks

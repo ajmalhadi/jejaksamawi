@@ -33,10 +33,10 @@ Main Sources, Ustaz Review, Status, the Y/N step ticks (Script, Fact Check, Visu
 Poster, Video, Asset / File, Claude Review, Suggestion.
 
 **Tracker = dashboard, Drive = files (since 18 Dec 2026).** Scripts and captions are never typed into
-tracker cells. Each one is a Google Doc in the "Jejak Samawi Database" Drive folder, in its stage folder and
-**series subfolder** (same names as the tracker's Series column), and the cell holds a short
-`=HYPERLINK(...,"📄 Skrip")` / `"💬 Kapsyen"` link. Posters and videos go in `03 Poster` and
-`04 Video`, also by series, with links in their columns. **Only final videos go to Drive**: drafts are
+tracker cells. Each one is a Google Doc in the "Jejak Samawi Database" Drive folder, in the item's own folder
+(`<series>/JS0XX - <title>`, series names as in the tracker), and the cell holds a short
+`=HYPERLINK(...,"📄 Skrip")` / `"💬 Kapsyen"` link. Posters, the Threads text and the final
+video go in the **same item folder**, with links in their columns. **Only final videos go to Drive**: drafts are
 sent in the chat for review and passed to Rusydan by Ajmal outside Drive. Folder IDs, file
 names and the exact steps are in **`references/drive-database.md`**: read it before writing anything.
 Short fields (Hook, Main Sources, Status, ticks, Claude Review) stay as text in the row.

@@ -15,7 +15,7 @@ is and how a person does the work by hand.
 | Rules | `_rulebook/` | this repo |
 | Media kit | `_media-kit/` (canonical copy) | this repo |
 | Content plan and performance | "Jejak Samawi Content Tracker" (Google Sheets) | Ajmal (Google) |
-| Content files (scripts, captions, posters, videos) | Drive folder "Jejak Samawi Database", by stage and series (`_media-kit/references/drive-database.md`) | jejaksamawi@gmail.com |
+| Content files (scripts, captions, posters, videos) | Drive folder "Jejak Samawi Database", by series, one folder per item (`_media-kit/references/drive-database.md`) | jejaksamawi@gmail.com |
 | Analytics | GoatCounter, `jejaksamawi.goatcounter.com` | Ajmal |
 
 Things that live only inside Claude (chats, memory, Whiteboards, artifacts) are
