@@ -15,7 +15,8 @@ Stills: `assets/gallery/video-js014-matlamat.jpg`.
   Pimpinan ar-Rahman".
 - **Human emotion through type.** Kinetic headline for the hook, turning points and closer
   (`big_words`, last line lime); 2x2 emotion tiles (`word_grid`); short lime words that land one by one.
-- **No burnt-in subtitles** (`"subs": False`); Ajmal adds his own after recording. Stage moved down
+- **No subtitles in the draft** (`"subs": False`). After the voice-over, Claude adds them (`"subs": True`, `"stage_dy": 0` to make room for the subtitle box),
+  matching what was actually said; check on stills that they cover nothing. Stage moved down
   90 px (`"stage_dy": 90`). Keep y > 1600 empty for TikTok/Reels UI.
 - **No faces or figures** of prophets or of people in prophet scenes. Pick photos without people
   (registry field `people: false`). Prophets appear only as lime name nodes ("Yusuf a.s.").

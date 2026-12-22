@@ -5,7 +5,7 @@ Run `bash scripts/setup.sh` once. Work in an output folder (`JS_VIDEO_OUT`, defa
 `build/`, `music/`, `final/`, `preview/` are created there.
 
 Story videos (Generasi Nabi): follow `story-video-template.md`; per-video keys in `VIDEOS`:
-`"subs": False` (no burnt-in subtitles) and `"stage_dy": 90`. Lines may contain `(jeda)` for a longer pause.
+`"subs": False` for the draft (`True` for the final, after the voice-over) and `"stage_dy": 90` (`0` once subtitles are on). Lines may contain `(jeda)` for a longer pause.
 
 ## Structure
 | File | Role |

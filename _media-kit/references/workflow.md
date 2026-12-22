@@ -1,25 +1,37 @@
 # Production workflow
 
-Claude writes the script and the caption as Google Docs; Rusydan edits the script Doc directly and records
+**Videos:** Claude writes the script and the caption as Google Docs; Rusydan edits the script Doc directly and records
 the voice-over from it. Claude does research, checking, visuals, sync, captions and tracker updates.
-Nothing is posted by Claude.
+**Carousels:** Ajmal and Claude only (see "Carousel pipeline"). Nothing is posted by Claude.
 
-## Pipeline (one content item = one tracker row)
+## Video pipeline (one content item = one tracker row)
 | # | Step | Owner | Output | Tracker status |
 |---|---|---|---|---|
 | 1 | Pick topic + series + format | Ajmal | tracker row | Idea |
 | 2 | Research pack: facts, sources (al-Quran/hadis first), Arabic text, dates, places, khilaf, exclusions | Claude | short brief in chat | Research |
-| 3 | Draft script (video) or slide copy (carousel) → Doc in Drive `01 Skrip/<series>`, linked in tracker *Script*; Rusydan edits the same Doc | Claude → **Rusydan** | edited script Doc | Script |
+| 3 | Draft script → Doc in Drive `01 Skrip/<series>`, linked in tracker *Script*; Rusydan edits the same Doc | Claude → **Rusydan** | edited script Doc | Script |
 | 4 | Fact check of the script against the research pack; flag ustaz review if sensitive | Claude (+ ustaz if flagged) | ✅ / fixes | Fact check |
-| 5 | Scene plan / slide plan → **draft visuals** (estimated timing for video) | Claude | PNG set or draft MP4 + numbered VO script | Visual |
+| 5 | Scene plan → **draft video** (estimated timing, no subtitles) | Claude | draft MP4 + numbered VO script | Visual |
 | 6 | Record voice-over from the script Doc (≈1 s pause between lines, one file per video) | **Rusydan** | voice file | Voiceover |
-| 7 | Sync to voice (`voice_timing.py` → `render.py --timing` → `mix.py`) | Claude | final MP4 | Editing |
+| 7 | Sync to voice and add subtitles (`voice_timing.py` → `render.py --timing` → `mix.py`) | Claude | final MP4 | Editing |
 | 8 | QA (stills, facts, brand, rules) + caption + hashtags → Doc in Drive `02 Kapsyen/<series>`, linked in tracker *Caption (Claude)* | Claude | final files + caption | Review |
 | 9 | Approve, upload the files to Drive (jejaksamawi account) → Claude links them; schedule, post | Ajmal (+ Claude links) | live URL | Scheduled → Published |
 | 10 | Record metrics after 48 h / 7 days; note one learning | Ajmal (+ Claude to analyse) | Performance sheet | — |
 
-Carousels skip steps 6–7. A carousel and a video on the same topic share steps 2–4 (one research
-pack, two formats); post the carousel on IG and the video on TikTok/Reels on the same day.
+## Carousel pipeline (Ajmal + Claude only, since 22 Dec 2026)
+| # | Step | Owner | Tracker status |
+|---|---|---|---|
+| 1 | Name the item | Ajmal | Idea |
+| 2 | Research pack + audit of new facts; flag ustaz review if sensitive | Claude | (unchanged) |
+| 3 | Slide copy, caption, PNGs, QA → shown in the chat with sources and exclusions | Claude | (unchanged) |
+| 4 | Changes, or "proceed" | Ajmal | (unchanged) |
+| 5 | Save PNGs to `03 Poster/<series>` and the caption Doc to `02 Kapsyen/<series>`; link both; tick the steps; audited new facts → Supabase | Claude | Scheduled |
+| 6 | Post, add the Published URL | Ajmal | Published |
+
+No script Doc, no Rusydan, no voice-over (tick `-`). Nothing is written to Drive, the tracker or
+Supabase before "proceed".
+
+A carousel and a video on the same topic share one research pack; post the carousel on IG and the video on TikTok/Reels on the same day.
 
 ## Batch rhythm (protects study time)
 - One research session per **batch of 5–7 items** (one series), so facts are checked together.

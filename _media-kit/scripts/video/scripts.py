@@ -125,8 +125,8 @@ VIDEOS["js014-matlamat"] = {
   "pill": "Perkenalan",
   "title_pill": "Perkenalan",
   "art": "art_js014",
-  "subs": False,        # story videos: no burnt-in subtitles (Ajmal adds his own when editing)
-  "stage_dy": 90,       # no subtitle box, so the stage sits 90 px lower
+  "subs": False,        # story-video draft: no subtitles; set True for the final, after the voice-over
+  "stage_dy": 90,       # no subtitle box, so the stage sits 90 px lower; set 0 when subs is True
   "lines": [
    ("z_hook", "Mengapa Jejak Samawi dibina?"),
    ("z_single", "Kita biasa mendengar kisah para nabi sebagai kisah yang berdiri sendiri. Satu nama. Satu mukjizat. Satu pengajaran."),
