@@ -310,5 +310,41 @@
   "source": "The Metropolitan Museum of Art, Open Access",
   "licence": "CC0 (public domain)",
   "url": "https://www.metmuseum.org/art/collection/search/448692"
+ },
+ "atrahasis_tablet": {
+  "file": "met-321999-cuneiform-tablet--atra-hasis--babylonian.jpg",
+  "met_id": 321999,
+  "title": "Cuneiform tablet: Atra-hasis, Babylonian flood myth",
+  "artist": "",
+  "date": "ca. 7th–6th century BCE",
+  "credit_bm": "Tablet Atra-hasis, Babylonia, c. abad ke-7–6 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/321999"
+ },
+ "flood_cast": {
+  "file": "met-322133-cast-reconstruction-of-babylonian-flood.jpg",
+  "met_id": 322133,
+  "title": "Cast reconstruction of Babylonian Flood Tablet",
+  "artist": "",
+  "date": "19th century, after 7th century BCE original",
+  "credit_bm": "Rekonstruksi moden Tablet Banjir, abad ke-19",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/322133"
+ },
+ "amarna_assur": {
+  "file": "met-544695-amarna-letter--royal-letter-from-ashur-u.jpg",
+  "met_id": 544695,
+  "title": "Amarna letter: Royal Letter from Ashur-uballit, the king of Assyria, to the king of Egypt",
+  "artist": "",
+  "date": "ca. 1347–1330 BCE",
+  "credit_bm": "Surat Ashur-uballit ke Mesir, c. 1347–1330 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/544695"
  }
 }
