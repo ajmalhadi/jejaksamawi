@@ -76,9 +76,11 @@ Read the header row (row 4) before writing: columns may move.
 5. Videos: Claude delivers the file to Ajmal (SendUserFile); Ajmal uploads it from
    the jejaksamawi account to the right folder; Claude then adds the link to the tracker.
 6. Carousels and posters: Claude shows the PNGs and caption in the chat. **Only after
-   Ajmal says "proceed"**, Claude uploads each PNG itself with `create_file`
-   (`contentMimeType: image/png`, `parentId` = the series folder in `03 Poster`,
-   `base64Content` = the file reference), saves the caption Doc and links both. There is
+   Ajmal says "proceed"**, Claude creates a folder named with the Content ID (e.g. `JS287`)
+   in the series folder of `03 Poster`, uploads each PNG into it with `create_file`
+   (`contentMimeType: image/png`, **`disableConversionToGoogleType: true`**, otherwise Drive turns
+   the PNG into an empty Google Doc; `base64Content` = the file reference), saves the caption Doc
+   and links both. The *Poster* cell links to that folder. There is
    no script Doc. These PNGs are owned by `ajmalhadi03` (small, fine). If an upload
    fails, send the files and ask Ajmal to upload them.
 
