@@ -41,7 +41,8 @@ Data (before writing)
 - [ ] Five basics filled or correctly marked on every new node
 - [ ] `yr` + `yrsrc` or `era` on every node; dashed links have `dis`
 - [ ] No "bin/binti/anak" in `n`; no phase or batch words in any site text
-- [ ] Every node has at least one ref; every ref has a locator
+- [ ] Every node has at least one ref; every ref has a locator (web pages
+      without page numbers excepted, 00-shared-rules.md)
 - [ ] Map present, or the card listed as an exclusion
 - [ ] Backup run first if the write is large or changes existing rows
 
