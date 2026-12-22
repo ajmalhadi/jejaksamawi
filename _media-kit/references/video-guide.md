@@ -21,8 +21,8 @@ Story videos (Generasi Nabi): follow `story-video-template.md`; per-video keys i
 | `kit.py` | tokens, easing (`eo`, `eio`, `back`, `win`), `text`, `para`, `panel`, `chip`, `callout`, `button3d`, `pointer`, `node`, `search_bar`, `slider`, `checkbox`, `logo`, `glow`, `line`, `curve`, `pin`... |
 | `worlds.py` | `globe` (countries, heat, highlight), `geo_xy`, `pin`, `tree` (Pokok Induk), `lanes` (Sungai Bangsa), `forest` (Evolusi Bahasa 3D) |
 | `render.py` | timeline + frame drawing + parallel encode; `--preview t1,t2` stills; `--timing file.json` |
-| `voice_timing.py` | finds each line in Ajmal's recording → timing JSON |
-| `mix.py` | adds generated music (and Ajmal's voice, with ducking) → `final/` |
+| `voice_timing.py` | finds each line in Rusydan's recording → timing JSON |
+| `mix.py` | adds generated music (and Rusydan's voice, with ducking) → `final/` |
 | `music.py` | licence-free ambient music generator (seeded per video) |
 
 Frame layout: header (logo, "Jejak Samawi", pill, progress bar) above y 260; stage 260–1380;
@@ -35,7 +35,7 @@ subtitle box ends at y ≈ 1520; keep y > 1600 empty (TikTok/Reels UI).
    worlds components. Each scene animates in within ~0.5 s and stays readable for the whole line.
 3. Previews: `python3 render.py <key> --preview mid` (one still per scene) → look at them with Read.
 4. Draft (estimated timing): `python3 render.py <key>` then `python3 mix.py <key>` (music only).
-   Send Ajmal the draft + numbered VO script (`python3 scripts.py` prints estimated durations).
+   Send Rusydan the draft + numbered VO script (`python3 scripts.py` prints estimated durations).
 5. With his voice: `python3 voice_timing.py voice.m4a <key> timing.json` (prints each line's time;
    check they line up), then `python3 render.py <key> --timing timing.json` and
    `python3 mix.py <key> voice.m4a` (voice loudness-normalised, music ducked under the voice).
@@ -46,7 +46,7 @@ Speed: a 50-second video renders in about 1 minute here (4 workers). Render once
 ## voice_timing tips
 - Needs about as many pauses as lines. If it finds too few chunks: `--noise -40` or `--min-gap 0.35`.
   If lines are split mid-sentence it merges the shortest gaps automatically.
-- If Ajmal repeated a line, cut the bad take first (`ffmpeg -ss/-to`), or ask him which line.
+- If Rusydan repeated a line, cut the bad take first (`ffmpeg -ss/-to`), or ask him which line.
 - Subtitles show the text in `scripts.py`: make it match what he actually said.
 
 ## Scene ideas beyond UI demos

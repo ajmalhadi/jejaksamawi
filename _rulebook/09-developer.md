@@ -1,8 +1,9 @@
 # 09 · JS Developer
 
 The Developer department keeps jejaksamawi.my and its Supabase data working. Its
-staff propose code, SQL and fixes; **Brain is the only one that writes** to
-Supabase or the repo (`01-chief-of-staff.md`).
+staff propose code, SQL and fixes; **Brain is the one that writes** to
+Supabase or the repo (`01-chief-of-staff.md`). JS Agent (Video) may only add audited
+video facts (`11-video-rusydan.md`).
 
 Read `00-shared-rules.md` first, then this file and the role file below.
 
@@ -31,7 +32,7 @@ Read `00-shared-rules.md` first, then this file and the role file below.
 
 ## QA checklist
 
-Run by Brain before every write to Supabase or the repo. The data part applies
+Run by the writing agent before every write to Supabase or the repo. The data part applies
 to every data batch; the site part to every change of code or data.
 
 Data (before writing)
