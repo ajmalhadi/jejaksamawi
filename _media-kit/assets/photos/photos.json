@@ -347,6 +347,42 @@
   "licence": "CC0 (public domain)",
   "url": "https://www.metmuseum.org/art/collection/search/544695"
  },
+ "akkad_head": {
+  "file": "met-329077-head-of-a-ruler.jpg",
+  "met_id": 329077,
+  "title": "Head of a ruler",
+  "artist": "",
+  "date": "ca. 2300–2000 BCE",
+  "credit_bm": "kepala seorang pemerintah, c. 2300–2000 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/329077"
+ },
+ "akkad_seal_hunt": {
+  "file": "met-329090-cylinder-seal-and-modern-impression--hun.jpg",
+  "met_id": 329090,
+  "title": "Cylinder seal and modern impression: hunting scene",
+  "artist": "",
+  "date": "ca. 2250–2150 BCE",
+  "credit_bm": "meterai silinder Balu-ili, c. 2250–2150 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/329090"
+ },
+ "akkad_tablet_bitumen": {
+  "file": "met-321721-cuneiform-tablet--account-text-concernin.jpg",
+  "met_id": 321721,
+  "title": "Cuneiform tablet: account text concerning bitumen, Quradum archive",
+  "artist": "",
+  "date": "ca. 2350–2150 BCE",
+  "credit_bm": "tablet akaun bitumen, c. 2350–2150 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/321721"
+ },
  "elam_bull": {
   "file": "met-329074-kneeling-bull-holding-a-spouted-vessel.jpg",
   "met_id": 329074,
@@ -406,6 +442,66 @@
   "source": "The Metropolitan Museum of Art, Open Access",
   "licence": "CC0 (public domain)",
   "url": "https://www.metmuseum.org/art/collection/search/323792"
+ },
+ "kanaan_jar": {
+  "file": "met-328935-canaanite-jar.jpg",
+  "met_id": 328935,
+  "title": "Canaanite jar",
+  "artist": "",
+  "date": "ca. 1500–1400 BCE",
+  "credit_bm": "Tempayan Kanaan, c. 1500–1400 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/328935"
+ },
+ "kanaan_deity": {
+  "file": "met-322889-enthroned-deity.jpg",
+  "met_id": 322889,
+  "title": "Enthroned deity",
+  "artist": "",
+  "date": "ca. 14th–13th century BCE",
+  "credit_bm": "Patung dewa Kanaan, c. abad ke-14–13 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/322889"
+ },
+ "jericho_frith": {
+  "file": "met-260960-the-fountain-of-jerico-and-probable-site.jpg",
+  "met_id": 260960,
+  "title": "The Fountain of Jerico and Probable Site of the City",
+  "artist": "Francis Frith",
+  "date": "ca. 1857",
+  "credit_bm": "Francis Frith, mata air Jericho, c. 1857",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/260960"
+ },
+ "amarna_tyre": {
+  "file": "met-544696-amarna-letter--royal-letter-from-abi-mil.jpg",
+  "met_id": 544696,
+  "title": "Amarna letter: Royal Letter from Abi-milku of Tyre to the king of Egypt",
+  "artist": "",
+  "date": "ca. 1347–1330 BCE",
+  "credit_bm": "Surat Abi-milku dari Tyre, c. 1347–1330 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/544696"
+ },
+ "kanaan_scarab": {
+  "file": "met-544664-canaanite-scarab-with-two-men-and-a-lion.jpg",
+  "met_id": 544664,
+  "title": "Canaanite Scarab with Two Men and a Lion",
+  "artist": "",
+  "date": "ca. 1648–1540 B.C.",
+  "credit_bm": "Skarab Kanaan, c. 1648–1540 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/544664"
  },
  "xerxes_jar": {
   "file": "met-543949-jar-with-the-name-of-xerxes-the-great-in.jpg",
