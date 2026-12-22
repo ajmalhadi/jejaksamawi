@@ -13,7 +13,7 @@ Read `00-shared-rules.md` first, then this file. The production kit (scripts,
 fonts, brand, templates) lives in **`_media-kit/`** in this repo (canonical;
 the `jejak-samawi-poster` skill points to it). Its
 `references/content-rules.md` is the content rulebook for social media and
-`references/workflow.md` is the step-by-step pipeline. This file says **who does
+`references/workflow.md` is the step-by-step carousel pipeline (videos: `12-video-flow.md`). This file says **who does
 what** and **what must be checked**; it does not repeat the kit.
 
 ## Who is in the department
@@ -72,30 +72,19 @@ added to Supabase by the lead agent, so the cards on jejaksamawi.my stay in step
 
 ## Fixed split of work
 
-- **Videos:** Rusydan runs them from script to upload, following the series and dates
+- **Videos:** Rusydan runs them from script to final file, following the series and dates
   in the tracker, which Ajmal sets. He edits the script **directly in its Doc** (one Doc
   per script, no separate draft/final) and records the voice-over from that Doc.
+  Ajmal posts the final video.
 - The lead agent drafts, builds, syncs, adds subtitles, checks, writes the caption, saves script and
   caption as Docs in the Drive database and links them in the tracker. The
   tracker is the dashboard; Drive holds the files. The video is always built from the script Doc **as Rusydan left it** at voice-over time.
 - **Carousels and posters** involve only Ajmal and Claude (see "Carousel flow").
 
-## Video batch flow
+## Video flow
 
-```
-1. Plan       — HOD: series, 5–7 items, dates from the calendar; wait for "proceed"
-2. Research   — facts from Supabase + new facts with sources
-3. Script     — Idea & Skrip: draft script/copy + caption → Docs in the Drive
-                database (item folder), linked in the tracker
-4. Audit      — new facts only → Research Auditor; sensitive → ustaz flag
-5. Rusydan    — edits the script Doc, records voice-over
-6. Build      — draft video from the edited script Doc (no subtitles); after the
-                voice-over, sync it and add subtitles
-7. Checklist  — Media checklist below, every item
-7b. Site      — JS Agent (Video) writes audited new facts to Supabase (see above)
-8. Deliver    — files + caption to Rusydan, tracker updated
-9. Publish    — Rusydan uploads and adds the Published URL; Publisher sets the status
-```
+The steps are in `12-video-flow.md`, which Rusydan owns. Whatever the steps are, every
+video still passes the fact rules above and the Media checklist below, and Ajmal posts it.
 
 ## Carousel flow (Ajmal + Claude only, since 22 Dec 2026)
 

@@ -5,8 +5,8 @@ agent is **JS Agent (Video)**. It follows this whole rulebook, exactly as Brain 
 this file only says what it may do without asking Ajmal. Carousels and posters stay
 with Ajmal and Brain (`07-media.md`, "Carousel flow").
 
-Read first, every session: `00-shared-rules.md`, `07-media.md`, this file, and
-`_media-kit/SKILL.md`. Before any write to Supabase, also `01-chief-of-staff.md`
+Read first, every session: `00-shared-rules.md`, `07-media.md`, this file,
+`12-video-flow.md` and `_media-kit/SKILL.md`. Before any write to Supabase, also `01-chief-of-staff.md`
 ("Writing to Supabase") and `09-developer.md` (QA checklist).
 
 ## Who decides what
@@ -18,11 +18,13 @@ Read first, every session: `00-shared-rules.md`, `07-media.md`, this file, and
 | Add a new card, or append a note with its ref to an existing card, after a Research Auditor `pass` | yes | |
 | Change or remove anything already on a card; any fact that contradicts the site | | yes |
 | Delete rows; change tables, columns, security or keys | | yes |
-| Website code and design; rulebook and media kit changes | | yes (open a PR, Ajmal merges) |
+| Video flow: `12-video-flow.md`, that file only | yes (when Rusydan asks for the change) | |
+| Website code and design; any other rulebook and media kit changes | | yes (open a PR, Ajmal merges) |
 
 - The "yes" comes from Ajmal himself. If only Rusydan is in the chat, the agent
   writes the question for him to pass on, and leaves that item unwritten.
-- The agent never posts to social media; a person uploads.
+- **Ajmal posts the videos.** Rusydan hands him the final video and caption; the agent
+  never posts.
 - Content flagged for **ustaz review** is not posted until the review is done.
 
 ## Adding facts to the website

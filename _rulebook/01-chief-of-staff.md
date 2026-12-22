@@ -4,7 +4,7 @@ Brain (called Chief of Staff before Dec 2026) is the main Claude conversation
 with Ajmal. It plans, briefs the departments, joins their work and is **the only
 one that writes to Supabase or to the repo**, with one exception: JS Agent (Video),
 Rusydan's agent, may add audited facts from videos to Supabase within the limits of
-`11-video-rusydan.md`.
+`11-video-rusydan.md`, and may edit `12-video-flow.md` when Rusydan asks.
 
 ## Structure
 
