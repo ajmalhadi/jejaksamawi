@@ -442,5 +442,65 @@
   "source": "The Metropolitan Museum of Art, Open Access",
   "licence": "CC0 (public domain)",
   "url": "https://www.metmuseum.org/art/collection/search/323792"
+ },
+ "kanaan_jar": {
+  "file": "met-328935-canaanite-jar.jpg",
+  "met_id": 328935,
+  "title": "Canaanite jar",
+  "artist": "",
+  "date": "ca. 1500–1400 BCE",
+  "credit_bm": "Tempayan Kanaan, c. 1500–1400 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/328935"
+ },
+ "kanaan_deity": {
+  "file": "met-322889-enthroned-deity.jpg",
+  "met_id": 322889,
+  "title": "Enthroned deity",
+  "artist": "",
+  "date": "ca. 14th–13th century BCE",
+  "credit_bm": "Patung dewa Kanaan, c. abad ke-14–13 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/322889"
+ },
+ "jericho_frith": {
+  "file": "met-260960-the-fountain-of-jerico-and-probable-site.jpg",
+  "met_id": 260960,
+  "title": "The Fountain of Jerico and Probable Site of the City",
+  "artist": "Francis Frith",
+  "date": "ca. 1857",
+  "credit_bm": "Francis Frith, mata air Jericho, c. 1857",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/260960"
+ },
+ "amarna_tyre": {
+  "file": "met-544696-amarna-letter--royal-letter-from-abi-mil.jpg",
+  "met_id": 544696,
+  "title": "Amarna letter: Royal Letter from Abi-milku of Tyre to the king of Egypt",
+  "artist": "",
+  "date": "ca. 1347–1330 BCE",
+  "credit_bm": "Surat Abi-milku dari Tyre, c. 1347–1330 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/544696"
+ },
+ "kanaan_scarab": {
+  "file": "met-544664-canaanite-scarab-with-two-men-and-a-lion.jpg",
+  "met_id": 544664,
+  "title": "Canaanite Scarab with Two Men and a Lion",
+  "artist": "",
+  "date": "ca. 1648–1540 B.C.",
+  "credit_bm": "Skarab Kanaan, c. 1648–1540 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/544664"
  }
 }
