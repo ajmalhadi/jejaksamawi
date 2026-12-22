@@ -262,5 +262,41 @@
   "source": "The Metropolitan Museum of Art, Open Access",
   "licence": "CC0 (public domain)",
   "url": "https://www.metmuseum.org/art/collection/search/321910"
+ },
+ "akkad_head": {
+  "file": "met-329077-head-of-a-ruler.jpg",
+  "met_id": 329077,
+  "title": "Head of a ruler",
+  "artist": "",
+  "date": "ca. 2300–2000 BCE",
+  "credit_bm": "kepala seorang pemerintah, c. 2300–2000 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/329077"
+ },
+ "akkad_seal_hunt": {
+  "file": "met-329090-cylinder-seal-and-modern-impression--hun.jpg",
+  "met_id": 329090,
+  "title": "Cylinder seal and modern impression: hunting scene",
+  "artist": "",
+  "date": "ca. 2250–2150 BCE",
+  "credit_bm": "meterai silinder Balu-ili, c. 2250–2150 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/329090"
+ },
+ "akkad_tablet_bitumen": {
+  "file": "met-321721-cuneiform-tablet--account-text-concernin.jpg",
+  "met_id": 321721,
+  "title": "Cuneiform tablet: account text concerning bitumen, Quradum archive",
+  "artist": "",
+  "date": "ca. 2350–2150 BCE",
+  "credit_bm": "tablet akaun bitumen, c. 2350–2150 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/321721"
  }
 }
