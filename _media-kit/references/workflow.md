@@ -19,7 +19,7 @@ the voice-over from it. Claude does research, checking, visuals, sync, captions 
 | 10 | Record metrics after 48 h / 7 days; note one learning | Ajmal (+ Claude to analyse) | Performance sheet | — |
 
 **Every item, video or carousel, also gets a Threads text version** in the same job (rules: `_rulebook/07-media.md`,
-"Threads version"). Draft it with the caption; re-check it against the final script before posting.
+"Threads version"). It needs only the script, not the video. Draft it with the caption; re-check it against the final script before posting.
 
 ## Carousel pipeline (Ajmal + Claude only, since 22 Dec 2026)
 | # | Step | Owner | Tracker status |

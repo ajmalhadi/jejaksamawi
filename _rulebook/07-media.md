@@ -115,7 +115,11 @@ are in `_media-kit/references/drive-database.md`.
 ## Threads version (standing rule, since 22 Dec 2026)
 
 Every content item is prepared together with a **Threads text version**, in the
-same job as its TikTok/IG version. Same planner row, same publish date.
+same job as its TikTok/IG version, in the same planner row.
+
+**It needs only the script (or the carousel copy), never the finished video.** As
+soon as a fact-checked script exists, write the Threads text. If the video is late,
+the Threads post still goes out on the publish date.
 
 - Video → rewritten as short text, no video. Normally **one post of at most 500
   characters**; a dense story may use 2–3 posts, never more.
