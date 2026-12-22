@@ -310,5 +310,65 @@
   "source": "The Metropolitan Museum of Art, Open Access",
   "licence": "CC0 (public domain)",
   "url": "https://www.metmuseum.org/art/collection/search/448692"
+ },
+ "elam_bull": {
+  "file": "met-329074-kneeling-bull-holding-a-spouted-vessel.jpg",
+  "met_id": 329074,
+  "title": "Kneeling bull holding a spouted vessel",
+  "artist": "",
+  "date": "ca. 3100–2900 BCE",
+  "credit_bm": "lembu perak melutut, c. 3100–2900 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/329074"
+ },
+ "elam_plaque": {
+  "file": "met-324680-wall-plaque.jpg",
+  "met_id": 324680,
+  "title": "Wall plaque",
+  "artist": "",
+  "date": "ca. 1340–1300 BCE",
+  "credit_bm": "plak dinding, Chogha Zanbil, c. 1340–1300 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/324680"
+ },
+ "elam_helmet": {
+  "file": "met-325584-helmet-with-divine-figures-beneath-a-bir.jpg",
+  "met_id": 325584,
+  "title": "Helmet with divine figures beneath a bird with outstretched wings",
+  "artist": "",
+  "date": "ca. 1500–1100 BCE",
+  "credit_bm": "topi keledar Elam, c. 1500–1100 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/325584"
+ },
+ "elam_tablet": {
+  "file": "met-323243-cuneiform-tablet-impressed-with-seals--a.jpg",
+  "met_id": 323243,
+  "title": "Cuneiform tablet impressed with seals: administrative document inscribed in Achaemenid Elamite",
+  "artist": "",
+  "date": "ca. 500 BCE",
+  "credit_bm": "tablet pentadbiran bahasa Elam, c. 500 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/323243"
+ },
+ "elam_beaker": {
+  "file": "met-323792-beaker-with-a-checkerboard-design.jpg",
+  "met_id": 323792,
+  "title": "Beaker with a checkerboard design",
+  "artist": "",
+  "date": "ca. early to mid-4th millennium BCE",
+  "credit_bm": "bikar bercat dari Susa, alaf ke-4 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/323792"
  }
 }
