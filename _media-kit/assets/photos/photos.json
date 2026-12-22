@@ -565,5 +565,77 @@
   "licence": "domain awam",
   "rights": "No known restrictions on publication",
   "url": "https://www.loc.gov/item/2017660028/"
+ },
+ "hyksos_khayan": {
+  "file": "met-544426-scarab-with-the-name-of-the-hyksos-king.jpg",
+  "met_id": 544426,
+  "title": "Scarab with the Name of the Hyksos King Khayan",
+  "artist": "",
+  "date": "ca. 1620–1581 B.C.",
+  "credit_bm": "Skarab bernama raja Hyksos Khayan, c. 1620–1581 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/544426"
+ },
+ "hyksos_apophis": {
+  "file": "met-544428-cowroid-seal-amulet-with-the-name-of-the.jpg",
+  "met_id": 544428,
+  "title": "Cowroid Seal Amulet with the Name of the Hyksos King Apophis",
+  "artist": "",
+  "date": "ca. 1581–1541 B.C.",
+  "credit_bm": "Azimat meterai Apophis, c. 1581–1541 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/544428"
+ },
+ "hyksos_ring": {
+  "file": "met-545722-scarab-finger-ring-inscribed-for-auserre.jpg",
+  "met_id": 545722,
+  "title": "Scarab Finger Ring Inscribed for Auserre (Apophis)",
+  "artist": "",
+  "date": "ca. 1581–1541 B.C.",
+  "credit_bm": "Cincin skarab Auserre (Apophis), c. 1581–1541 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/545722"
+ },
+ "aamu_shu": {
+  "file": "met-544548-leaders-of-the-aamu-of-shu.jpg",
+  "met_id": 544548,
+  "title": "Leaders of the Aamu of Shu",
+  "artist": "Norman de Garis Davies",
+  "date": "ca. 1887–1878 B.C.",
+  "credit_bm": "Makam Khnumhotep, salinan N. de G. Davies",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/544548"
+ },
+ "chariot_tablet": {
+  "file": "met-548483-tablet-with-chariot-scene.jpg",
+  "met_id": 548483,
+  "title": "Tablet with Chariot Scene",
+  "artist": "",
+  "date": "ca. 1396–1386 BCE",
+  "credit_bm": "Tablet bergambar kereta kuda, c. 1396–1386 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/548483"
+ },
+ "ahmose_head": {
+  "file": "met-547950-head-of-ahmose-i.jpg",
+  "met_id": 547950,
+  "title": "Head of Ahmose I",
+  "artist": "",
+  "date": "ca. 1550–1525 BCE",
+  "credit_bm": "Kepala Ahmose I, c. 1550–1525 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/547950"
  }
 }
