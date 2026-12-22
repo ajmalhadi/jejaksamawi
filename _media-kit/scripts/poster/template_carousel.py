@@ -106,5 +106,6 @@ J.check_fit(6, yp, KEY)
 J.render(SLUG, 6, J.page(6, h + card + ar + tr + sp + ref + ph + p + J.sources("al-Quran; terjemahan Abdullah Basmeih", KEY)))
 
 # 7 CTA -------------------------------------------------------------------
-J.cta_slide(SLUG, "[Terokai]", "[topik ini]", J.globe(900, 1250, 380, 0.45))
+# Name the exact topic of this carousel, e.g. "Terokai kisah" / "bangsa Sumeria"; never a generic line.
+J.cta_slide(SLUG, "Terokai kisah", "[bangsa / bahasa / topik ini]", J.globe(900, 1250, 380, 0.45))
 print("done ->", os.path.join(OUT, f"carousel-{SLUG}"))

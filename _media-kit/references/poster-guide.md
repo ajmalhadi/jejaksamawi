@@ -24,6 +24,8 @@ look: `assets/gallery/poster-carousel-js287-template.jpg`.
 - The credit says only what the museum record says. Do not call an object a portrait of someone unless the record does.
 - **Prophets and Companions: never a portrait or figure.** Use a place, manuscript or object with
   `cutout=False`. See `content-rules.md`, Depiction.
+- **Final slide names the exact topic** (set by Ajmal, 22 Dec 2026): "Terokai kisah" / "bangsa Sumeria", not a generic
+  "bangsa manusia". The caption CTA uses the same wording. Applies to every carousel.
 - No suitable licensed photo? Use `cover()` and the drawn decorations (`template_carousel_basic.py`).
 
 ## Reproduce / adapt the approved baseline
