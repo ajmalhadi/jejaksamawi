@@ -751,5 +751,41 @@
   "source": "The Metropolitan Museum of Art, Open Access",
   "licence": "CC0 (public domain)",
   "url": "https://www.metmuseum.org/art/collection/search/39583"
+ },
+ "pompeii_jupiter": {
+  "file": "met-785777-temple-of-jupiter--pompeii.jpg",
+  "met_id": 785777,
+  "title": "Temple of Jupiter, Pompeii",
+  "artist": "Alfred-Nicolas Normand",
+  "date": "1851",
+  "credit_bm": "Kuil Jupiter, Pompeii, A.-N. Normand, 1851",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/785777"
+ },
+ "jabal_ikmah": {
+  "file": "unesco-jabal-ikmah-1.jpg",
+  "title": "Inscriptions and Petroglyphs at Jabal Ikmah",
+  "artist": "Jonathan Rashad / UNESCO",
+  "date": "March 2023",
+  "credit_bm": "Jabal Ikmah, al-‘Ula, J. Rashad, 2023",
+  "people": false,
+  "source": "UNESCO",
+  "licence": "CC BY 4.0",
+  "url": "https://www.worldhistory.org/image/20347/inscriptions-and-petroglyphs-at-jabal-ikmah/"
+ },
+ "azraq_camels": {
+  "file": "loc-15318-azraq-camels.jpg",
+  "loc_id": "2019706098",
+  "title": "El-Azrak & Wadi Sirhan in the Arabian Desert. Watering camels at el-Azrak. Bedouin camels from the desert",
+  "artist": "American Colony (Jerusalem), Photo Department",
+  "date": "1926",
+  "credit_bm": "Unta di al-Azraq, Jordan, 1926",
+  "people": false,
+  "source": "Lib. of Congress",
+  "licence": "domain awam",
+  "rights": "No known restrictions on publication",
+  "url": "https://www.loc.gov/item/2019706098/"
  }
 }
