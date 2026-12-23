@@ -787,5 +787,91 @@
   "licence": "domain awam",
   "rights": "No known restrictions on publication",
   "url": "https://www.loc.gov/item/2019706098/"
+ },
+ "assyria_lamassu": {
+  "file": "met-322608-human-headed-winged-bull--lamassu.jpg",
+  "met_id": 322608,
+  "title": "Human-headed winged bull (lamassu)",
+  "artist": "",
+  "date": "ca. 883–859 BCE",
+  "credit_bm": "Lamassu, Kalhu (Nimrud), c. 883–859 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/322608"
+ },
+ "assyria_caravan": {
+  "file": "met-325851-cuneiform-tablet--caravan-account.jpg",
+  "met_id": 325851,
+  "title": "Cuneiform tablet: caravan account",
+  "artist": "",
+  "date": "ca. 20th–19th century BCE",
+  "credit_bm": "Akaun karavan, Kültepe, c. abad ke-20–19 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/325851"
+ },
+ "assyria_letter": {
+  "file": "met-326712-cuneiform-tablet-with-a-small-second-tab.jpg",
+  "met_id": 326712,
+  "title": "Cuneiform tablet with a small second tablet: private letter",
+  "artist": "",
+  "date": "ca. 20th–19th century BCE",
+  "credit_bm": "Surat dan sampulnya, c. abad ke-20–19 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/326712"
+ },
+ "assyria_siege": {
+  "file": "met-324434-battle-scene-of-assyrians-storming-a-cit.jpg",
+  "met_id": 324434,
+  "title": "Battle scene of Assyrians storming a citadel",
+  "artist": "",
+  "date": "ca. 704–681 BCE",
+  "credit_bm": "Relief kepungan kota, Niniwe, c. 704–681 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/324434"
+ },
+ "assyria_captives": {
+  "file": "met-322624-relief--procession-of-captives.jpg",
+  "met_id": 322624,
+  "title": "Relief: procession of captives",
+  "artist": "",
+  "date": "ca. 704–681 BCE",
+  "credit_bm": "Relief barisan tawanan, Niniwe, c. 704–681 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/322624"
+ },
+ "nineveh_mounds": {
+  "file": "loc-16223-nineveh-mounds.jpg",
+  "loc_id": "2019707001",
+  "title": "Iraq. Nineveh. \"The Glory of Kingdoms.\" Mounds covering ancient site taken from a distance",
+  "artist": "American Colony (Jerusalem), Photo Department",
+  "date": "1932",
+  "credit_bm": "Tapak Niniwe dari jauh, 1932",
+  "people": false,
+  "source": "Lib. of Congress",
+  "licence": "domain awam",
+  "rights": "No known restrictions on publication",
+  "url": "https://www.loc.gov/item/2019707001/"
+ },
+ "nebi_yunus_1932": {
+  "file": "loc-16226-nebi-yunus.jpg",
+  "loc_id": "2019707004",
+  "title": "Iraq. Nineveh. \"The Glory of Kingdoms.\" Nebi Yunis, tomb of the prophet Jonah, not far from Nineveh",
+  "artist": "American Colony (Jerusalem), Photo Department",
+  "date": "1932",
+  "credit_bm": "Nebi Yunus, Niniwe, 1932",
+  "people": false,
+  "source": "Lib. of Congress",
+  "licence": "domain awam",
+  "rights": "No known restrictions on publication",
+  "url": "https://www.loc.gov/item/2019707004/"
  }
 }
