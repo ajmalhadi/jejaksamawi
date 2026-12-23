@@ -240,7 +240,7 @@ main.tabs{position:relative;display:block;padding-block:0 60px;overflow-y:clip}
 .tag{background:none!important;border:0!important;padding:0 2px!important;font-size:11.5px;font-weight:700}
 .tag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px}
 .legend-tags{gap:6px 16px}
-.legend-tags .tag{font-size:12.5px;font-weight:600}
+.legend-tags .tag{font-size:12.5px;font-weight:600;white-space:normal;min-width:0;overflow-wrap:anywhere}
 @media (max-width:700px){.brand{display:none}}
 /* Refresh button: only in the installed app (no browser reload button there) */
 .nrefresh{display:none;margin-left:auto;flex:none;width:36px;height:36px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink-2);cursor:pointer}
@@ -432,7 +432,7 @@ footer{color:var(--muted);font-size:13px;padding-bottom:40px}
 .sitefoot a:hover{color:var(--lime);text-decoration:underline}
 .sitelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin:0 0 10px}
 .sitelinks a{font-weight:600}
-@media (max-width:900px){.sim{grid-template-columns:1fr}#map{height:420px}}
+@media (max-width:900px){.sim{grid-template-columns:minmax(0,1fr)}#map{height:420px}}
 
 /* --- Jejak Samawi additions --- */
 .card[hidden]{display:none}
@@ -495,8 +495,11 @@ footer{color:var(--muted);font-size:13px;padding-bottom:40px}
 .mtcard.mtfull{position:fixed;inset:0;z-index:60;border-radius:0;border:0}
 .mtcard.mtfull .mtstage{flex:1;height:auto}
 body.noscroll{overflow:hidden}
-@media (max-width:900px){.treesim.treemode{grid-template-columns:1fr}.mtstage{height:520px}}
-@media (max-width:600px){.tsearch{order:-1;width:100%;flex:1 1 100%}}
+@media (max-width:900px){.treesim.treemode{grid-template-columns:minmax(0,1fr)}.mtstage{height:520px}}
+@media (max-width:600px){.tsearch{order:-1;width:100%;flex:1 1 100%}
+/* Phone: zoom buttons sit beside the title, the three text buttons share one row below */
+#mtCard .mthead{gap:10px 8px}#mtCard .ttl{flex:1 1 calc(100% - 96px)}#mtTools{display:contents}#mtTools button{flex:1 1 26%;padding:0 4px;font-size:12.5px}
+#mtTools button[data-a="out"],#mtTools button[data-a="in"]{flex:0 0 40px;height:40px;font-size:15px}}
 
 
 
@@ -527,7 +530,7 @@ body.noscroll{overflow:hidden}
 
 
 
-@media (max-width:900px){.treesim{grid-template-columns:1fr}.fig-detail{position:static}}
+@media (max-width:900px){.treesim{grid-template-columns:minmax(0,1fr)}.fig-detail{position:static}}
 @media (max-width:600px){.ddl{grid-template-columns:1fr}.ddl dt{margin-top:6px}.dar{font-size:30px}}
 /* ---------- Card photos ---------- */
 .phbox{margin:12px 0 4px}
@@ -1975,7 +1978,7 @@ function mtSelect(id,center){
   const mb=document.getElementById('mtMore'); if(mb) mb.onclick=()=>{ mtFull(false); document.getElementById('gdetail').scrollIntoView({behavior:'smooth',block:'start'}); };
 }
 function mtFull(on){ mt.full=on; document.getElementById('mtCard').classList.toggle('mtfull',on); document.body.classList.toggle('noscroll',on);
-  document.getElementById('mtFullBtn').textContent=on?'Tutup skrin penuh':'Skrin penuh'; document.getElementById('mtSheet').hidden=true; setTimeout(()=>{ if(mt.sel) mtFocus(mt.sel); else mtApply(); },30); }
+  const fbtn=document.getElementById('mtFullBtn'); fbtn.textContent=on?'Tutup':'Skrin penuh'; fbtn.title=on?'Tutup skrin penuh':''; document.getElementById('mtSheet').hidden=true; setTimeout(()=>{ if(mt.sel) mtFocus(mt.sel); else mtApply(); },30); }
 {
   const svg=document.getElementById('mtSvg'); let drag=null, moved=false; const pts=new Map(); let pinch=null;
   svg.addEventListener('pointerdown',e=>{ pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); svg.setPointerCapture(e.pointerId); moved=false;
