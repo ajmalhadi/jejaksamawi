@@ -63,6 +63,37 @@ Jadual Bangsa and the Rujukan tab):
   `.github/scripts/build_pages.py`; regenerate it from there after changing a
   source or locator, never edit the text by hand.
 
+### References still missing a locator (set by Ajmal, 23 Dec 2026)
+
+A citation that names its source but not the exact place in it (page, volume,
+entry or inscription number) goes **straight into the Google Sheet
+"Jejak Samawi - Senarai Rujukan Perlu Dicari"**, tab `Semakan`, in the same
+session it is found. No need to ask first. Ajmal works through the list at his
+own pace.
+Sheet id: `1thVPjxOv0gkjeNDbMKW3Lyo7U81j3rw-l9DZOAp3h9k`.
+
+- **What goes in:** a citation already on the site without its locator, or a work
+  that must be opened in print before a fact can be used. Web pages and entries
+  that need no locator (above) do not go in.
+- **One row per work.** Look for the title and for its citation id in `ID rujukan`
+  first. If the work is there, update its row; otherwise add a row at the bottom
+  with the next number.
+- **Fill in:** `No.`, `Buku`, `Penulis`, `Kad` (number of cards affected),
+  `ID rujukan` (`#<refs id>`, the citation row, not the `sources` id; several are
+  separated by commas), `Yang perlu dicari` (chapter, entry or names to look up),
+  `Tarikh masuk`, and `Kemajuan` = `Belum`. Leave the library and shop columns
+  empty if they have not been checked; `–` means checked and not found.
+- **Listing is not verification.** The audit rules do not change: a new fact that
+  cannot be checked is still an exclusion, even when its book is on the list.
+- **When Ajmal brings back the page:** check that it supports the claim, write the
+  locator to the citation row (QA checklist, `09-developer.md`), then set
+  `Kemajuan` to `Selesai`. One citation row is often shared by many cards: cards
+  that rest on different pages each need a citation row with their own locator.
+  If the page says something different or nothing, report it to Ajmal before
+  changing the card.
+- JS Agent (Video) without access to the sheet puts the same details in its report
+  for Ajmal to pass to Brain.
+
 ## 2. Every card has five basics
 
 **Nama, Bangsa, Bahasa, Peta, Tarikh.**
