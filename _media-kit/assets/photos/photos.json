@@ -873,5 +873,65 @@
   "licence": "domain awam",
   "rights": "No known restrictions on publication",
   "url": "https://www.loc.gov/item/2019707004/"
+ },
+ "assyria_winged": {
+  "file": "met-321613-relief-panel.jpg",
+  "met_id": 321613,
+  "title": "Relief panel",
+  "artist": "",
+  "date": "ca. 883–859 BCE",
+  "credit_bm": "Relief Assyria, Nimrud, c. 883–859 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/321613"
+ },
+ "lion_weight": {
+  "file": "met-891626-lion.jpg",
+  "met_id": 891626,
+  "title": "Lion",
+  "artist": "",
+  "date": "1882",
+  "credit_bm": "Singa porselin, 1882, meniru pemberat Nimrud",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/891626"
+ },
+ "elephantine_ducamp": {
+  "file": "met-287159-elephantine.jpg",
+  "met_id": 287159,
+  "title": "Vue de l'île d'Eléphantine, en face d'Assouan",
+  "artist": "Maxime Du Camp",
+  "date": "April 17, 1850",
+  "credit_bm": "Maxime Du Camp, Pulau Elephantine, 1850",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/287159"
+ },
+ "palmyra_relief": {
+  "file": "met-322378-funerary-relief.jpg",
+  "met_id": 322378,
+  "title": "Funerary relief",
+  "artist": "",
+  "date": "ca. 181",
+  "credit_bm": "Relief makam, Palmyra, c. 181 M",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/322378"
+ },
+ "assyria_boat": {
+  "file": "met-322612-relief-fragment--assyrian-soldier-conduc.jpg",
+  "met_id": 322612,
+  "title": "Relief fragment: Assyrian soldier conducting captives across the water",
+  "artist": "",
+  "date": "ca. 668–627 BCE",
+  "credit_bm": "Tawanan Assyria, relief, c. 668–627 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/322612"
  }
 }
