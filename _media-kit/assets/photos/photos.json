@@ -714,5 +714,42 @@
   "licence": "domain awam",
   "rights": "No known restrictions on publication",
   "url": "https://www.loc.gov/item/2014648764/"
+ },
+ "ming_dragon_jar": {
+  "file": "met-39666-jar-with-dragon.jpg",
+  "met_id": 39666,
+  "title": "Jar with dragon",
+  "artist": "",
+  "date": "early 15th century",
+  "credit_bm": "Tempayan naga, dinasti Ming, zaman Xuande (1426–35)",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/39666"
+ },
+ "malacca_1865": {
+  "file": "met-728330-the-town-of-malacca.jpg",
+  "met_id": 728330,
+  "title": "The Town of Malacca",
+  "artist": "John Thomson",
+  "date": "1865",
+  "credit_bm": "John Thomson, Bandar Melaka, 1865",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/728330",
+  "note": "Cropped from the album page to the photograph only"
+ },
+ "nanjing_pagoda_tile": {
+  "file": "met-39583-door-frame-tile-with-elephant-from-the.jpg",
+  "met_id": 39583,
+  "title": "Door frame tile with elephant from the \"Porcelain Pagoda\"",
+  "artist": "",
+  "date": "ca. 1412–30",
+  "credit_bm": "Jubin pintu Pagoda Porselin, Nanjing, c. 1412–30",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/39583"
  }
 }
