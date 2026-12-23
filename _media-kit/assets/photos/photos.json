@@ -637,5 +637,65 @@
   "source": "The Metropolitan Museum of Art, Open Access",
   "licence": "CC0 (public domain)",
   "url": "https://www.metmuseum.org/art/collection/search/547950"
+ },
+ "alexander_cartouche": {
+  "file": "met-551617-block-with-cartouche-of-alexander-the-gr.jpg",
+  "met_id": 551617,
+  "title": "Block with cartouche of Alexander the Great or his son Alexander IV of Macedon",
+  "artist": "",
+  "date": "332–305 BCE",
+  "credit_bm": "Blok dengan kartuš Iskandar Agung atau anaknya, Iskandar IV, 332–305 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/551617"
+ },
+ "philae_kiosk": {
+  "file": "met-286143-the-hypaethral-temple--philae.jpg",
+  "met_id": 286143,
+  "title": "The Hypaethral Temple, Philae",
+  "artist": "Francis Frith",
+  "date": "1858",
+  "credit_bm": "Francis Frith, Kuil Hypaethral, Philae, 1858",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/286143"
+ },
+ "rosetta_copy": {
+  "file": "met-821166-copy-of-the-rosetta-stone.jpg",
+  "met_id": 821166,
+  "title": "[Copy of the Rosetta Stone]",
+  "artist": "John Jabez Edwin Mayall",
+  "date": "1846–52",
+  "credit_bm": "J. J. E. Mayall, salinan Batu Rosetta, 1846–52",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/821166"
+ },
+ "scribe_palette": {
+  "file": "met-544302-scribe-s-palette-and-brushes.jpg",
+  "met_id": 544302,
+  "title": "Scribe's Palette and Brushes",
+  "artist": "",
+  "date": "664–332 BCE",
+  "credit_bm": "Palet jurutulis dan berus, 664–332 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/544302"
+ },
+ "coptic_leaves": {
+  "file": "met-479379-leaves-from-a-coptic-manuscript.jpg",
+  "met_id": 479379,
+  "title": "Leaves from a Coptic Manuscript",
+  "artist": "",
+  "date": "6th–14th century (?)",
+  "credit_bm": "Helaian manuskrip Qibti, c. abad ke-6–14 M",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/479379"
  }
 }
