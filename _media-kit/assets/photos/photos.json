@@ -637,5 +637,82 @@
   "source": "The Metropolitan Museum of Art, Open Access",
   "licence": "CC0 (public domain)",
   "url": "https://www.metmuseum.org/art/collection/search/547950"
+ },
+ "nabataea_camel": {
+  "file": "met-322592-camel-and-riders.jpg",
+  "met_id": 322592,
+  "title": "Camel and riders",
+  "artist": "",
+  "date": "ca. 1st century BCE–1st century CE",
+  "credit_bm": "Unta dan penunggang, perak, abad ke-1 SM–1 M",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/322592"
+ },
+ "petra_khazneh": {
+  "file": "loc-06882-petra-khazneh-front.jpg",
+  "loc_id": "2019698254",
+  "title": "Petra. Front view of Temple of el-Khazneh",
+  "artist": "American Colony (Jerusalem), Photo Department",
+  "date": "between 1898 and 1914",
+  "credit_bm": "Khazneh, Petra, c. 1898–1914",
+  "people": false,
+  "source": "Lib. of Congress",
+  "licence": "domain awam",
+  "rights": "No known restrictions on publication",
+  "url": "https://www.loc.gov/item/2019698254/"
+ },
+ "petra_khazneh_side": {
+  "file": "loc-06884-petra-khazneh-side.jpg",
+  "loc_id": "2019698252",
+  "title": "Petra. Temple of el-Khazneh [from the southeast]",
+  "artist": "American Colony (Jerusalem), Photo Department",
+  "date": "between 1898 and 1914",
+  "credit_bm": "Khazneh, Petra, c. 1898–1914",
+  "people": false,
+  "source": "Lib. of Congress",
+  "licence": "domain awam",
+  "rights": "No known restrictions on publication",
+  "url": "https://www.loc.gov/item/2019698252/"
+ },
+ "petra_siq": {
+  "file": "loc-06876-petra-siq.jpg",
+  "loc_id": "2019698284",
+  "title": "Petra. Sik and first glimpse of Temple of el-Khazneh",
+  "artist": "American Colony (Jerusalem), Photo Department",
+  "date": "between 1898 and 1914",
+  "credit_bm": "Laluan Siq, Petra, c. 1898–1914",
+  "people": false,
+  "source": "Lib. of Congress",
+  "licence": "domain awam",
+  "rights": "No known restrictions on publication",
+  "url": "https://www.loc.gov/item/2019698284/"
+ },
+ "petra_canal": {
+  "file": "loc-03074-petra-siq-canal.jpg",
+  "loc_id": "2019696369",
+  "title": "Petra (Wadi Musa). In es-Siq. Showing water canal along the cliff wall",
+  "artist": "American Colony (Jerusalem), Photo Department",
+  "date": "approximately 1920 to 1933",
+  "credit_bm": "Saluran air di Siq, c. 1920–1933",
+  "people": true,
+  "source": "Lib. of Congress",
+  "licence": "domain awam",
+  "rights": "No known restrictions on publication",
+  "url": "https://www.loc.gov/item/2019696369/"
+ },
+ "hegra_tombs": {
+  "file": "loc-38146-hegra-tombs.jpg",
+  "loc_id": "2014648764",
+  "title": "Ruinenstadt el Ḥiğr (oder Madâin Ṣâleḥ)",
+  "artist": "Moritz, B. (Bernhard)",
+  "date": "published 1916 (caption dated 1914)",
+  "credit_bm": "Makam al-Hijr, B. Moritz, 1916",
+  "people": true,
+  "source": "Lib. of Congress",
+  "licence": "domain awam",
+  "rights": "No known restrictions on publication",
+  "url": "https://www.loc.gov/item/2014648764/"
  }
 }
