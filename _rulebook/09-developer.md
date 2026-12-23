@@ -43,6 +43,8 @@ Data (before writing)
 - [ ] No "bin/binti/anak" in `n`; no phase or batch words in any site text
 - [ ] Every node has at least one ref; every ref has a locator (web pages
       without page numbers excepted, 00-shared-rules.md)
+- [ ] Any existing citation found without its locator is on the list in
+      00-shared-rules.md §1, "References still missing a locator"
 - [ ] Map present, or the card listed as an exclusion
 - [ ] Backup run first if the write is large or changes existing rows
 
