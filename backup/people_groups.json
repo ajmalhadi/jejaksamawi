@@ -11,6 +11,7 @@
 {"id": "indiabarat", "name": "India Barat & Deccan", "ord": 15, "region_id": "asiaselatan", "updated_at": "2026-12-20T09:42:57.821092+00:00"},
 {"id": "indiaselatan", "name": "India Selatan & Sri Lanka", "ord": 20, "region_id": "asiaselatan", "updated_at": "2026-12-20T09:16:02.10118+00:00"},
 {"id": "indiautara", "name": "Lembah Indus & India Utara", "ord": 10, "region_id": "asiaselatan", "updated_at": "2026-12-20T09:16:02.10118+00:00"},
+{"id": "kaukasusutara", "name": "Kaukasus Utara & Dagestan", "ord": 25, "region_id": "asiabarat", "updated_at": "2026-12-24T11:01:59.58242+00:00"},
 {"id": "koreajepun", "name": "Korea & Jepun", "ord": 20, "region_id": "asiatimur", "updated_at": "2026-12-15T11:08:01.448827+00:00"},
 {"id": "levant", "name": "Levant (Syam)", "ord": 30, "region_id": "asiabarat", "updated_at": "2026-12-15T07:11:06.959273+00:00"},
 {"id": "med", "name": "Mediterranean Timur", "ord": 10, "region_id": "eropah", "updated_at": "2026-12-15T07:11:06.959273+00:00"},
