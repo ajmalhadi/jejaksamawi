@@ -144,7 +144,7 @@ the Threads post still goes out on the publish date.
 ## Hooks (standing rule, since 24 Dec 2026)
 
 Every item gets **3 hook options** (at most 12 words each, sourced); Ajmal picks one. Rules,
-the six types and where to record the choice: `_media-kit/references/hook-guide.md`.
+the seven types and where to record the choice: `_media-kit/references/hook-guide.md`.
 
 ## Media checklist (run on every item)
 

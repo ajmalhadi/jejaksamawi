@@ -17,7 +17,9 @@ The strongest pattern for Jejak Samawi: **one strange, specific, sourced fact, t
 6. **Write 3 options per item**, of at least two different types; Ajmal picks one. Record the chosen
    type, and compare types after 15–20 published videos.
 
-## Six types, in order of preference
+## Seven types
+The first six are in order of preference; `bayangkan` is strong but limited (see its rules below).
+
 | Code | Type | Example | Fits |
 |---|---|---|---|
 | `fakta-ganjil` | Strange fact | "Mereka meminta mukjizat. Bila ia datang, mereka membunuhnya." | Generasi Nabi |
@@ -26,8 +28,20 @@ The strongest pattern for Jejak Samawi: **one strange, specific, sourced fact, t
 | `salah-faham` | Misconception | "Ibrani, Israil, Yahudi. Ramai sangka semuanya sama." | history series, peoples |
 | `petikan` | Challenging quote | "Kaum ini bertanya: siapa lebih kuat daripada kami?" (QS 41:15) | earlier peoples |
 | `soalan` | Specific question | "Kenapa 1 Januari?" | special days, languages |
+| `bayangkan` | Viewer in the situation | "Bayangkan anda perlu menghanyutkan bayi sendiri ke sungai." (QS 28:7) | Generasi Nabi, history |
 
 Numbers come from the source, never from the site's current counts.
+
+## Rules for `bayangkan` (approved by Ajmal, 24 Dec 2026)
+Put the viewer in the **situation**, never in the role of the prophet himself.
+Yes: "Bayangkan satu kota berkumpul untuk membakar anda, seorang diri."
+No: "Bayangkan anda Nabi Ibrahim, dicampak ke dalam api."
+
+1. Only a situation that is in the source. Never invent a prophet's feelings or words.
+2. Not for revelation, miracles, or sensitive trials (for example Yusuf a.s. and the wife of al-'Aziz).
+3. Prefer the viewpoint of the people around the prophet: mother, child, followers or his people.
+4. At most one in five videos of a series.
+5. Ustaz review as usual; ask the ustaz to confirm the adab of this type as well.
 
 ## Avoid
 - "Anda takkan percaya…", "Rahsia yang disembunyikan…" and other clickbait.
