@@ -129,7 +129,7 @@ Media can use the topic.
   "format": "video | carousel",
   "hook": "First line (the option Ajmal picked; empty until then)",
   "hook_options": [
-    { "text": "At most 12 words", "type": "fakta-ganjil | nombor-kontras | tengah-babak | salah-faham | petikan | soalan",
+    { "text": "At most 12 words", "type": "fakta-ganjil | nombor-kontras | tengah-babak | salah-faham | petikan | soalan | bayangkan",
       "facts": ["f1"] }
   ],
   "lines": [

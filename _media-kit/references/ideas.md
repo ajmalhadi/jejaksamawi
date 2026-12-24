@@ -19,7 +19,7 @@ research pack and a source check before it is produced. Offer 2–3 options; Ajm
 | **Siri Ramadan** (8 Feb – 9 Mar 2027, expected) | fasting in the samawi traditions; women in the Quran and sirah; the last ten nights and the revealed books | daily, finish before Ramadan | `ex_ayah`, `ex_era` |
 
 ## Hooks
-Rules, the six hook types and examples: **`hook-guide.md`**.
+Rules, the seven hook types and examples: **`hook-guide.md`**.
 
 ## Design upgrades to try (keep the brand, raise the craft)
 - **Kinetic type cover**: headline words drop in one by one (`ex_hook`), lime on the key word.
