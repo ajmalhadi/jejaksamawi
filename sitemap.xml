@@ -5124,6 +5124,7 @@
   <url><loc>https://jejaksamawi.my/peta-induk/iran/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/peta-induk/iraq/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/peta-induk/itali/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/peta-induk/jepun/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/peta-induk/jerman/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/peta-induk/jordan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/peta-induk/kazakhstan/</loc><priority>0.5</priority></url>
@@ -5162,6 +5163,7 @@
   <url><loc>https://jejaksamawi.my/peta-induk/ukraine/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/peta-induk/united-kingdom/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/peta-induk/uzbekistan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/peta-induk/vietnam/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/peta-induk/yaman/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/peta-induk/yunani/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/aannepada/</loc><priority>0.5</priority></url>
@@ -5667,7 +5669,9 @@
   <url><loc>https://jejaksamawi.my/tokoh/amarya1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/amarya2/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/amasis/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/amasya/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/amataziz/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/amaterasu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/amatmughith/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/amatullahwalid2/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/amdanbayyin/</loc><priority>0.5</priority></url>
@@ -5796,11 +5800,15 @@
   <url><loc>https://jejaksamawi.my/tokoh/apilkinmari/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/apilsin/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/apkallu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/apkhazos/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/apries/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/aqil/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/aqsunqurhajib/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/aramaneak/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/aramayis/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/aramkemuel/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/arammadara/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/aranalbania/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/arandishan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/arcesius/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ardamulissu/</loc><priority>0.5</priority></url>
@@ -6501,6 +6509,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/butvydas/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/buya/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/buzazu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/buzhu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/by_fanakhusraw/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/by_kuhi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/by_shiranshah/</loc><priority>0.5</priority></url>
@@ -6606,6 +6615,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/cepheus/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/cerdic/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/cevadoria/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/chafu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/chaghatai/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/chaghri/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/chandragupta/</loc><priority>0.5</priority></url>
@@ -6668,6 +6678,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/danaus/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/dandapani/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/danel/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/danfu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/danial/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/danielhisdai/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/dardanus/</loc><priority>0.5</priority></url>
@@ -7082,6 +7093,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/ganga/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ganjdareh/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ganweriwala/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/gaoyu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/gardabos/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/gashera/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/gassuliyawiya/</loc><priority>0.5</priority></url>
@@ -7094,6 +7106,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/gebremeskel/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/gedikahmed/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/gediminas/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/gegham/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/gemebawa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/gemeenlila/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/gemeninlila/</loc><priority>0.5</priority></url>
@@ -7142,6 +7155,9 @@
   <url><loc>https://jejaksamawi.my/tokoh/glaucuscr/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/gobeklitepe/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/gomer/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/gongfei/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/gongliu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/gongshuzulei/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/gorgophone/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/gotamarahugana/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/gothus/</loc><priority>0.5</priority></url>
@@ -7449,6 +7465,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/hilalasad/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hildegard/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hilkia/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/himiko/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/himyar/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hind/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hindabihalah/</loc><priority>0.5</priority></url>
@@ -7489,6 +7506,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/hn_yarbu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hocasadeddin/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hongwu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/hoori/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/horaha/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/horemheb/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/horilotan/</loc><priority>0.5</priority></url>
@@ -7542,10 +7560,12 @@
   <url><loc>https://jejaksamawi.my/tokoh/hs_zaid/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hu_jafar/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/huangdi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/huangpu_zhou/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hubairah/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hud/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hughcapet/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hughgreat/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/huiyu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hujrakil/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hujrharith/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hul/</loc><priority>0.5</priority></url>
@@ -7737,6 +7757,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/ildeniz/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ilina/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ilkuu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/illyrius/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/iltanibabylon/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/iltasadum/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ilulu/</loc><priority>0.5</priority></url>
@@ -7890,6 +7911,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/iuput2/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ivan4/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/iyazuz/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/iyo_wa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/izebel/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/izzdinalqami/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/j_abdulkarim/</loc><priority>0.5</priority></url>
@@ -7964,12 +7986,15 @@
   <url><loc>https://jejaksamawi.my/tokoh/jayatsena/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jazaziz/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jazwalid/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jepunbangsa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jericho/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jhr_sulaiman/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jhukar/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jiahu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jie/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jijak/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jili/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jimmu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jm_amr/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jm_habib/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jm_hudhafah/</loc><priority>0.5</priority></url>
@@ -7979,10 +8004,12 @@
   <url><loc>https://jejaksamawi.my/tokoh/jm_wahb/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jogaila/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/johnsigismund/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jomon/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jr_jarwal/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jr_malik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jr_musayyab/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jr_rabiah/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/ju_zhou/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/juanbarcelona/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/juancarlos1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/juba2/</loc><priority>0.5</priority></url>
@@ -8998,6 +9025,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/marwanasghar/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/marwanhisyam/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/marwanumar2/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/maryafith/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/maryam/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/maryammustasim/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/maryhungary/</loc><priority>0.5</priority></url>
@@ -9534,6 +9562,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/nimlota/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ninalla/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ninbanda/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/ninigi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ninsun/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ninurtaapilekur/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ninurtatukultiashur/</loc><priority>0.5</priority></url>
@@ -9599,6 +9628,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/orhanmehmed1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/orucreis/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/oryxnome/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/oshihomimi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/osman1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/osman2/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/osman3/</loc><priority>0.5</priority></url>
@@ -9976,6 +10006,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/qilijarslan3/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/qilijarslanhama/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/qinan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/qingjie/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/qinshihuang/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/qixia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/quraibah/</loc><priority>0.5</priority></url>
@@ -10089,6 +10120,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/riyah/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/robert1fr/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/romanus/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/romanvlach/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ruben/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/rudamun/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/rudolf1/</loc><priority>0.5</priority></url>
@@ -10436,6 +10468,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/sirajuddin/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/sirin/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/siruktuh/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/sisak/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/sita/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/sitamun/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/sithathoriunet/</loc><priority>0.5</priority></url>
@@ -10642,13 +10675,16 @@
   <url><loc>https://jejaksamawi.my/tokoh/tahmasb/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/tahmuras/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/tai/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/taibo/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/taiding1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/taiding2/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/taigeng/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/taijia/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/taijiang/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/taim/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/taima/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/tairah/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/tairen/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/taiwu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/takelot1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/takelot2/</loc><priority>0.5</priority></url>
@@ -10897,6 +10933,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/udibangsa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/udulkalama/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ufair/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/ugayafukiaezu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ugrasena/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/uhub/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/ukabah/</loc><priority>0.5</priority></url>
@@ -11085,6 +11122,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/videha/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/vidura/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/viduratha/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vietbangsa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/vijayalaya/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/vikarna/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/vikukshi/</loc><priority>0.5</priority></url>
@@ -11095,10 +11133,59 @@
   <url><loc>https://jejaksamawi.my/tokoh/vivasvat/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/vlachbangsa/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/vladislaus2bh/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vlahata/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/vm_bernard/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/vm_heribert1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/vm_pepin1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/vm_pepin2/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_anduong/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_anhte/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_auco/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_canhung/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_caonuong/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_cuthi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_delai/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_deminh/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_denghi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_dongdinhquan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_duongdinhnghe/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_duongtamkha/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_duongthi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_hungvuong/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_khuchao/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_khucthuadu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_khucthuamy/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_kienduc/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_kieucongtien/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_kinhduong/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_laclong/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_lactuongmelinh/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_lynamde/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_lyongtrong/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_lyphattu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_lythienbao/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_mychau/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_namhung/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_ngoman/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_ngoquyen/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_nhalang/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_phungan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_phunghai/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_phunghung/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_thanlong/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_thisach/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_trieuda/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_trieuho/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_trieuhung/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_trieuquangphuc/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_trieutuc/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_trongthuy/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_trungnhi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_trungtrac/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_vutien/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_xuongngap/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_xuongvan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/vn_xuongxi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/vukachranic/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/vukbrankovic/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/vukkosaca/</loc><priority>0.5</priority></url>
@@ -11230,6 +11317,8 @@
   <url><loc>https://jejaksamawi.my/tokoh/yavsi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/yawan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/yayati/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/yayoi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/yayu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/yazid1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/yazid2/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/yazid3/</loc><priority>0.5</priority></url>
@@ -11361,6 +11450,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/zhenghe/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/zhongding/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/zhongren/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/zhongyong/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/zhuanxu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/zhugui/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/zhuren/</loc><priority>0.5</priority></url>
