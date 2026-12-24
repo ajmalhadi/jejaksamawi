@@ -933,5 +933,103 @@
   "source": "The Metropolitan Museum of Art, Open Access",
   "licence": "CC0 (public domain)",
   "url": "https://www.metmuseum.org/art/collection/search/322612"
+ },
+ "kush_king": {
+  "file": "met-545027-statue-of-a-kneeling-kushite-king.jpg",
+  "met_id": 545027,
+  "title": "Statue of a kneeling Kushite king",
+  "artist": "",
+  "date": "ca. 721–664 BCE",
+  "credit_bm": "Arca raja Kush berlutut, c. 721–664 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/545027"
+ },
+ "kerma_beaker": {
+  "file": "met-545772-classic-kerma-beaker.jpg",
+  "met_id": 545772,
+  "title": "Classic Kerma Beaker",
+  "artist": "",
+  "date": "ca. 1802–1640 B.C.",
+  "credit_bm": "Bikar Kerma Klasik, c. 1802–1640 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/545772"
+ },
+ "huy_tribute": {
+  "file": "met-548571-nubian-tribute-presented-to-the-king--to.jpg",
+  "met_id": 548571,
+  "title": "Nubian Tribute Presented to the King, Tomb of Huy",
+  "artist": "Charles K. Wilkinson",
+  "date": "1923–27; original ca. 1347–1318 BCE",
+  "credit_bm": "Salinan makam Huy, C. K. Wilkinson, 1923–27",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/548571"
+ },
+ "kush_archer_ring": {
+  "file": "met-573599-archer-s-ring.jpg",
+  "met_id": 573599,
+  "title": "Archer's ring",
+  "artist": "",
+  "date": "300 B.C.–A.D. 350",
+  "credit_bm": "Cincin pemanah, Faras, 300 SM–350 M",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/573599"
+ },
+ "taharqa_shabti": {
+  "file": "met-544883-shabti-of-taharqo.jpg",
+  "met_id": 544883,
+  "title": "Shabti of Taharqo",
+  "artist": "",
+  "date": "690–664 BCE",
+  "credit_bm": "Shabti Taharqa, 690–664 SM",
+  "people": true,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/544883"
+ },
+ "kush_ram": {
+  "file": "met-547771-ram-s-head--amulet.jpg",
+  "met_id": 547771,
+  "title": "Ram's-head  Amulet",
+  "artist": "",
+  "date": "ca. 721–664 BCE",
+  "credit_bm": "Azimat kepala biri-biri, c. 721–664 SM",
+  "people": false,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "licence": "CC0 (public domain)",
+  "url": "https://www.metmuseum.org/art/collection/search/547771"
+ },
+ "meroe_pyramids": {
+  "file": "ia-budge-1907-meroe-pyramids-west.jpg",
+  "title": "View of the Pyramids of Meroe (western sides)",
+  "artist": "E. A. Wallis Budge, The Egyptian Sudan, vol. 1, p. 273",
+  "date": "1907",
+  "credit_bm": "Piramid Meroe",
+  "people": false,
+  "source": "Budge (1907), jil. 1",
+  "licence": "domain awam",
+  "rights": "Published 1907, London; author E. A. Wallis Budge died 1934",
+  "url": "https://archive.org/details/egyptiansudanits01budg",
+  "scan": "Internet Archive"
+ },
+ "meroe_queen": {
+  "file": "ia-budge-1907-queen-meroe-pyramid-6.jpg",
+  "title": "The Queen of Meroe who built Pyramid No. 6 spearing captives (left side of chapel pylon), from Lepsius, Denkmaeler, Abth. V, Bl. 40",
+  "artist": "after Lepsius, in Budge, The Egyptian Sudan, vol. 1",
+  "date": "1849-59 / 1907",
+  "credit_bm": "Hiasan, ratu Meroe (piramid no. 6)",
+  "people": true,
+  "source": "Lepsius",
+  "licence": "domain awam",
+  "rights": "Published 1907, London; author E. A. Wallis Budge died 1934",
+  "url": "https://archive.org/details/egyptiansudanits01budg",
+  "scan": "Internet Archive"
  }
 }
