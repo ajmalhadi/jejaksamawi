@@ -1397,6 +1397,17 @@ const LANGS={
   got:['Goth',["Indo-Eropah", "Jermanik", "Jermanik Timur"],'Glottolog, "Gothic" (goth1244)'],
   non:['Norse Kuno',["Indo-Eropah", "Jermanik", "Jermanik Utara"],'Glottolog, "Old Norse" (oldn1244)'],
   hun:['Hungary (Magyar)',["Uralik", "Hungarik"],'Glottolog, "Hungarian" (hung1274)'],
+  ava:['Avar (Dagestan)',["Nakh-Daghestan", "Daghestan", "Avar-Andik-Tsezik"],'Glottolog, "Avar" (avar1256)'],
+  dar:['Dargwa',["Nakh-Daghestan", "Daghestan", "Dargwik"],'Glottolog, "Dargwic" (darg1242)'],
+  lbe:['Lak',["Nakh-Daghestan", "Daghestan"],'Glottolog, "Lak" (lakk1252)'],
+  lez:['Lezgi',["Nakh-Daghestan", "Daghestan", "Lezgik", "Samur", "Samur Timur", "Tabasaran-Aghul-Lezgi", "Aghul-Lezgi"],'Glottolog, "Lezgian" (lezg1247)'],
+  udi:['Udi',["Nakh-Daghestan", "Daghestan", "Lezgik", "Samur", "Samur Timur", "Udi-Aghwan"],'Glottolog, "Udi" (udii1243)'],
+  che:['Chechen',["Nakh-Daghestan", "Nakh", "Chechen-Ingush"],'Glottolog, "Chechen" (chec1245)'],
+  inh:['Ingush',["Nakh-Daghestan", "Nakh", "Chechen-Ingush"],'Glottolog, "Ingush" (ingu1240)'],
+  ady:['Circassia (Adyghe dan Kabardia)',["Kaukasus Barat Laut (Abkhaz-Adyghe)", "Circassia"],'Glottolog, "Circassian" (circ1239)'],
+  abk:['Abkhaz',["Kaukasus Barat Laut (Abkhaz-Adyghe)", "Abkhaz-Abaza"],'Glottolog, "Abkhaz" (abkh1244)'],
+  kat:['Georgia',["Kartvelia", "Georgia-Zan", "Georgik"],'Glottolog, "Georgian" (nucl1302)'],
+  kum:['Kumyk',["Turkik", "Turkik Umum", "Kipchak-Turkestan", "Kipchak", "Kipchak Barat Laut", "Kipchak Barat", "Kipchak Kaukasus"],'Glottolog, "Kumyk" (kumy1244)'],
   oss:['Ossetia',["Indo-Eropah", "Indo-Eropah Klasik", "Indo-Iran", "Iran-Nuristani", "Iran", "Ossetik"],'Glottolog, "Modern Ossetic" (osse1243)'],
   chv:['Chuvash',["Turkik", "Bolgar"],'Glottolog, "Chuvash" (chuv1255)'],
   xpc:['Pecheneg',["Turkik", "Turkik Umum", "Kipchak-Turkestan", "Kipchak", "Kipchak Tidak Terkelas"],'Glottolog, "Pecheneg" (pech1242)'],
@@ -2711,7 +2722,7 @@ function jbInit(){
 // ---------- Sungai Bangsa (peoples as timeline lanes, grouped by world region) ----------
 // Each lane is one people (bangsa). Phases are names or language stages of the same people.
 // Years: negative = SM. fz:'a'|'b'|'ab' marks a fuzzy start/end. kini:true = still exists.
-const SG_FAM={semitik:['Semitik','#E8B04B'],mesir:['Mesir (Afro-Asia)','#F38C75'],berber:['Berber (Afro-Asia)','#C8A27A'],iran:['Iran (Indo-Eropah)','#9CC8FF'],anatolia:['Anatolia (Indo-Eropah)','#7E9CF0'],phrygia:['Phrygia (Indo-Eropah)','#C4A6F0'],armenia:['Armenia (Indo-Eropah)','#B9A4FF'],yunani:['Yunani (Indo-Eropah)','#5FC9D8'],turkik:['Turkik','#FF7A7A'],austronesia:['Austronesia','#FFE17A'],austroasia:['Austroasia','#B9D46A'],hurri:['Hurri-Urartu','#A5DDAF'],mongolik:['Mongolik','#F59AD3'],taikadai:['Tai-Kadai','#4FD1A5'],sinotibet:['Sino-Tibet','#D98A3D'],italik:['Italik (Indo-Eropah)','#E8607F'],kelt:['Kelt (Indo-Eropah)','#5DBB63'],jermanik:['Jermanik (Indo-Eropah)','#3C8DDB'],slavik:['Slavik (Indo-Eropah)','#B07CE0'],baltik:['Baltik (Indo-Eropah)','#A3B18A'],indoarya:['Indo-Arya (Indo-Eropah)','#FF9F1C'],dravida:['Dravida','#D4A5A5'],uralik:['Uralik','#B5835A'],tungusik:['Tungusik','#7A86FF'],koreanik:['Koreanik','#F7C6E0'],japonik:['Japonik','#F2F2B0'],hmongmien:['Hmong-Mien','#E76F51'],isolat:['Isolat / tidak terkelas','#9BA7B6']};
+const SG_FAM={semitik:['Semitik','#E8B04B'],mesir:['Mesir (Afro-Asia)','#F38C75'],berber:['Berber (Afro-Asia)','#C8A27A'],iran:['Iran (Indo-Eropah)','#9CC8FF'],anatolia:['Anatolia (Indo-Eropah)','#7E9CF0'],phrygia:['Phrygia (Indo-Eropah)','#C4A6F0'],armenia:['Armenia (Indo-Eropah)','#B9A4FF'],yunani:['Yunani (Indo-Eropah)','#5FC9D8'],turkik:['Turkik','#FF7A7A'],austronesia:['Austronesia','#FFE17A'],austroasia:['Austroasia','#B9D46A'],hurri:['Hurri-Urartu','#A5DDAF'],mongolik:['Mongolik','#F59AD3'],taikadai:['Tai-Kadai','#4FD1A5'],sinotibet:['Sino-Tibet','#D98A3D'],italik:['Italik (Indo-Eropah)','#E8607F'],kelt:['Kelt (Indo-Eropah)','#5DBB63'],jermanik:['Jermanik (Indo-Eropah)','#3C8DDB'],slavik:['Slavik (Indo-Eropah)','#B07CE0'],baltik:['Baltik (Indo-Eropah)','#A3B18A'],indoarya:['Indo-Arya (Indo-Eropah)','#FF9F1C'],dravida:['Dravida','#D4A5A5'],uralik:['Uralik','#B5835A'],tungusik:['Tungusik','#7A86FF'],koreanik:['Koreanik','#F7C6E0'],japonik:['Japonik','#F2F2B0'],hmongmien:['Hmong-Mien','#E76F51'],nakhdaghestan:['Nakh-Daghestan','#C2479B'],kaukasusbaratlaut:['Kaukasus Barat Laut','#9DAA3F'],kartvelia:['Kartvelia','#3FA796'],isolat:['Isolat / tidak terkelas','#9BA7B6']};
 const SG_LT={serap:['Diserap / digantikan','#9BA7B6',''],pecah:['Bercabang','#DCEB94',''],gabung:['Bergabung / memerintah','#DCEB94','6 3'],bahasa:['Tukar bahasa','#F1BC62','2 3'],dakwaan:['Dakwaan kesinambungan','#C9B8F5','1 4'],pewaris:['Pewaris wilayah','#5FC9D8','8 4']};
 // Lane data lives in Supabase (people_regions, people_groups, peoples, people_phases, people_links); see sgLoad().
 let SG_REG=[], SG_GRP=[], SG=[], SGL=[], sgBy={};
