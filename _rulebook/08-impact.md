@@ -70,7 +70,7 @@ Content Tracker → Performance sheet (Apps Script: tools/content-tracker/Perfor
 
 Every Sunday evening (scheduled task, before Monday's posting), covering the 7 days
 to Sunday. In Bahasa Malaysia, one
-screen, in the format in `06-handoff-formats.md` ("Weekly impact report"):
+screen (plus the hook analysis), in the format in `06-handoff-formats.md` ("Weekly impact report"):
 
 - the 3 headline numbers (site visitors, total video views, follows) with change
   against the previous week
@@ -79,11 +79,46 @@ screen, in the format in `06-handoff-formats.md` ("Weekly impact report"):
 - **at most 3 recommendations**, each one of: a topic, a format or a posting
   time, and what it should improve
 - signals to watch (not yet enough data)
+- **hook analysis** (next section)
+
+## Hook analysis (every week, set by Ajmal 24 Dec 2026)
+
+Goal: find out which hooks work, which do not, and what to do in the coming videos.
+Hook types and rules: `_media-kit/references/hook-guide.md`. The type of each item is in the
+Content Planner column **Jenis Hook** (AG), the text in **Hook** (J). `pra-peraturan` = made before
+the hook rules; use it only as the baseline.
+
+1. **Log every video posted in the 7 days**: Content ID, hook, type, and per platform the views at
+   48 h, engagement rate, and for Instagram Reels the average watch time
+   (`social_daily.extra.ig_reels_avg_watch_time`, in milliseconds). TikTok gives no watch time or 3-second retention
+   through the API: list it as missing unless Ajmal supplies it from TikTok Studio.
+   A TikTok post with `extra.duration` = 0 is a photo post, not a video.
+2. **Compare each video** with the median of the earlier posts of its own series, platform and
+   format (48 h against 48 h). Too young for a 48 h number → wait for next week's report. No earlier
+   posts in the series → use the `pra-peraturan` median and say so.
+3. **Verdict per hook type**, cumulative over all weeks, per platform:
+
+   | Verdict | When |
+   | --- | --- |
+   | Berkesan | 3 or more videos, and the type's median is at least 25% above the comparison median |
+   | Kurang berkesan | 3 or more videos, and at least 25% below |
+   | Setara | 3 or more videos, in between |
+   | Isyarat awal | fewer than 3 videos: say which way it leans, no verdict |
+
+   Topic, posting time and length also move views. If one of them explains the result
+   better than the hook, say so.
+4. **At most 2 hook suggestions for videos due in the next 14 days**, naming the Content ID, the
+   present hook, the suggested hook (within the hook guide) and the number behind it. Do not suggest a
+   change for an item whose Status is Voiceover or later. Suggestions only: Ajmal decides, Brain writes.
+5. After 15–20 videos with a recorded type, add one ranking of all types so far.
+
+If no video was posted or none is old enough, write that in one line and stop there.
 
 ## Where the report goes
 
 1. One row in the **Laporan** sheet of the Content Tracker (columns match the
-   format in `06-handoff-formats.md`).
+   format in `06-handoff-formats.md`). Hook analysis goes in column **P, Analisis hook**: the
+   week's videos, the verdict per type, then the suggestions.
 2. The same one-screen summary by e-mail to **jejaksamawi@gmail.com**.
 
 The recommendations are for Ajmal to decide (Brain adds its own view when he

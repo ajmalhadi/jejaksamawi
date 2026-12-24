@@ -166,6 +166,13 @@ report in the usual format with targets like `fact:f1`.
   "recommendations": [
     { "type": "topic | format | time", "change": "What to do", "expected": "What it should improve" }
   ],
+  "hooks": {
+    "videos": [ { "content_id": "JS0xx", "hook": "Text", "type": "bayangkan", "platform": "tiktok",
+                  "views_48h": 0, "vs_median": "+0%", "engagement_rate": "0%", "avg_watch_s": null } ],
+    "types":  [ { "type": "bayangkan", "platform": "tiktok", "n": 0,
+                  "verdict": "Berkesan | Setara | Kurang berkesan | Isyarat awal" } ],
+    "suggestions": [ { "content_id": "JS0xx", "current": "Text", "suggested": "Text", "why": "Number behind it" } ]
+  },
   "watch": ["Signal with too little data so far"],
   "missing": ["Numbers that were not available"]
 }
