@@ -127,7 +127,11 @@ Media can use the topic.
   "content_id": "JS021",
   "series": "Generasi Nabi",
   "format": "video | carousel",
-  "hook": "First line",
+  "hook": "First line (the option Ajmal picked; empty until then)",
+  "hook_options": [
+    { "text": "At most 12 words", "type": "fakta-ganjil | nombor-kontras | tengah-babak | salah-faham | petikan | soalan",
+      "facts": ["f1"] }
+  ],
   "lines": [
     { "n": 1, "text": "Script line or slide copy", "facts": ["f1"] }
   ],

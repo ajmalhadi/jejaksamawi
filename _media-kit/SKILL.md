@@ -58,7 +58,8 @@ overwrite Published URL. Always re-read the Doc before building the video and bu
 | TikTok / Reels / Threads video (1080×1920) | `scripts/video/` (`scripts.py` + scenes → `render.py` → `mix.py`) | `references/video-guide.md` |
 | **Story video: Generasi Nabi and any story/educational video** | `scripts/video/scenes_story.py` (copy `scenes_js014.py`), photos via `find_photos.py` | **`references/story-video-template.md`** |
 | **Threads text version (every item)** | short text from the script, ≤ 500 characters per post | `_rulebook/07-media.md`, "Threads version" |
-| Caption, hook, hashtags | `examples/captions/` as models | `references/ideas.md` |
+| Hook (3 options per item) | six hook types | **`references/hook-guide.md`** |
+| Caption, hashtags | `examples/captions/` as models | `references/ideas.md` |
 | New idea / series / design upgrade | — | `references/ideas.md` |
 
 ## Story-video template (default for Generasi Nabi)

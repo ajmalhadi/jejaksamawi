@@ -18,13 +18,8 @@ research pack and a source check before it is produced. Offer 2–3 options; Ajm
 | **Sungai Bangsa / Evolusi Bahasa shorts** | one people or one language family's story in 30 s, no lists of current data | video | `lanes`, `forest` |
 | **Siri Ramadan** (8 Feb – 9 Mar 2027, expected) | fasting in the samawi traditions; women in the Quran and sirah; the last ten nights and the revealed books | daily, finish before Ramadan | `ex_ayah`, `ex_era` |
 
-## Hooks that fit the brand (first 2 seconds)
-- A question the viewer can't answer yet: "Siapa nenek moyang bangsa Arab?"
-- A contrast: "Satu nama, tiga kitab."
-- A place: "Di bumi inilah…" + map zoom.
-- A number from the source (never the site's current counts): "40 malam…" (QS al-A'raf 7:142).
-- "Ramai sangka…" (myth-buster opening).
-Keep it on screen as text too; many people watch muted.
+## Hooks
+Rules, the six hook types and examples: **`hook-guide.md`**.
 
 ## Design upgrades to try (keep the brand, raise the craft)
 - **Kinetic type cover**: headline words drop in one by one (`ex_hook`), lime on the key word.

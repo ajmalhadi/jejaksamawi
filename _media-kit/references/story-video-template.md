@@ -29,7 +29,7 @@ Show the human side and the lesson.
 
 | Babak | Purpose | Scene blocks |
 |---|---|---|
-| 1 Hook | a question or a moment of tension | `big_words` (or a photo card + one line) |
+| 1 Hook | a strange fact or a moment of tension, at most 12 words (`hook-guide.md`) | `big_words` (or a photo card + one line) |
 | 2 Zaman & tempat | where and when; who else was there | `place_card`, `mini_globe_card`, `era_bar` |
 | 3 Bangsa & bahasa | peoples and languages of the time | chips / `lanes()` / `forest()` tiles |
 | 4 Kisah naik | the story builds | photo cards, `quote_card`, drawn scenes |

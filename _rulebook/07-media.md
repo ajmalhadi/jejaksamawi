@@ -141,7 +141,18 @@ the Threads post still goes out on the publish date.
 - Saved as a Doc next to the caption and linked in the tracker column *Threads (Doc)*
   (`_media-kit/references/drive-database.md`). Carousels: only after "proceed".
 
+## Hooks (standing rule, since 24 Dec 2026)
+
+Every item gets **3 hook options** (at most 12 words each, sourced); Ajmal picks one. Rules,
+the six types and where to record the choice: `_media-kit/references/hook-guide.md`.
+
 ## Media checklist (run on every item)
+
+Hook (`_media-kit/references/hook-guide.md`)
+- [ ] At most 12 words, one idea, sourced; no logo, greeting or "Dalam video ini…" before it
+- [ ] Hook text on screen from the first frame; videos: movement within the first second
+- [ ] The item really answers its hook
+- [ ] Ajmal picked it from 3 options; type recorded
 
 Facts
 - [ ] Every claim on screen or in the caption has a source shown (slide chip or caption)
