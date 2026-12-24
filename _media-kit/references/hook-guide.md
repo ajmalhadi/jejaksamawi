@@ -51,10 +51,10 @@ No: "Bayangkan anda Nabi Ibrahim, dicampak ke dalam api."
 ## Where it is recorded
 - **Options:** shown to Ajmal in the chat with their type and source. In the script packet:
   `hook_options` (`_rulebook/06-handoff-formats.md`).
-- **Chosen hook:** tracker column *Hook*, and line 1 of the script Doc. Its type goes in the first line of
+- **Chosen hook:** tracker column *Hook*, and line 1 of the script Doc. Its type goes in the tracker column *Jenis Hook* (AG) and in the first line of
   the script Doc (carousels: the caption Doc) as `Jenis hook: <code>`.
 - A script Doc that Rusydan has already edited is not changed for a new hook unless Ajmal asks.
 
 ## Comparing
-After 15–20 published videos, compare views and engagement by type, within the same platform and series.
-Add 3-second retention when that figure is available. Topic also affects views, so treat a small sample as a hint, not proof.
+JS Impact reports every week which hook types work (`_rulebook/08-impact.md`, "Hook analysis"). Read the latest
+*Analisis hook* in the tracker sheet *Laporan* before writing new options, and lean towards the types that work.
