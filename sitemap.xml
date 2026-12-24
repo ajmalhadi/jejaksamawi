@@ -5115,6 +5115,7 @@
   <url><loc>https://jejaksamawi.my/peta-induk/bulgaria/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/peta-induk/china/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/peta-induk/cyprus/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/peta-induk/filipina/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/peta-induk/georgia/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/peta-induk/greece/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/peta-induk/habsyah/</loc><priority>0.5</priority></url>
@@ -5539,6 +5540,8 @@
   <url><loc>https://jejaksamawi.my/tokoh/akan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/akbar2/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/akbarmgh/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/akechi_mitsuhide/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/akechi_mitsutsuna/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/akhbor/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/akhenaten/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/akhnar/</loc><priority>0.5</priority></url>
@@ -7512,6 +7515,12 @@
   <url><loc>https://jejaksamawi.my/tokoh/horilotan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/horusbird/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hoseaking/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/hosokawa_fujitaka/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/hosokawa_gracia/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/hosokawa_okiaki/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/hosokawa_tadaoki/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/hosokawa_tadataka/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/hosokawa_tadatoshi/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hotepsekhemwy/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/houji/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/hranavukovic/</loc><priority>0.5</priority></url>
@@ -7898,6 +7907,8 @@
   <url><loc>https://jejaksamawi.my/tokoh/ismihanmurad4/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/israelaksum/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/issuarik/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/isteri_fujitaka/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/isteri_mitsuhide/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/isteriasingt3/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/isya2/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/isyak/</loc><priority>0.5</priority></url>
@@ -8005,6 +8016,72 @@
   <url><loc>https://jejaksamawi.my/tokoh/jogaila/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/johnsigismund/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jomon/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_amatarashi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_amatoyotsu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_anko/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_annei/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_ari/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_ashida/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_buretsu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_chuai/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_futaji/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_haehime/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_hanzei/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_hibasuhime/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_hikoimasu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_himetatara/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_hosohime/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_ichinobe/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_ihoki/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_ikagashikome/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_ikishimimi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_inabi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_ingyo/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_isuzuyori/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_itoku/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_iwanohime/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_jingu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_kaika/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_kamokimi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_karahime/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_kasuga/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_keiko/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_kenzo/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_koan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_kogen/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_korei/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_kosho/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_kotoshironushi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_kurohime/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_michinoushi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_mimakihime/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_nakatsuhime/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_ninken/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_nintoku/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_nunasoko/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_ohesoki/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_ohiko/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_ojin/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_okinaga/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_ome/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_onakatsu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_oshihime/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_richu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_seimu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_seinei/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_sotsuhiko/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_suinin/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_suizei/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_sujin/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_takanuka/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_tsubura/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_utsushikome/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_wakanuke/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_yamatotakeru/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_yasakairihiko/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_yasakairihime/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_yosotarashi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/jp_yuryaku/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jr_jarwal/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jr_malik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/jr_musayyab/</loc><priority>0.5</priority></url>
@@ -8685,6 +8762,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/kurdbey/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/kurigalzu1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/kurigalzu2/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/kuroda_yono/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/kuru/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/kuruepik/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/kurum/</loc><priority>0.5</priority></url>
@@ -9183,6 +9261,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/mitanni/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mitanniarya/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mithi/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/mitsubuchi_harukazu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/miza/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mizan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/mk_abdsyams/</loc><priority>0.5</priority></url>
@@ -9454,6 +9533,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/najavatsyamil/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/najjar/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/najmaddinayyub/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/nakamura_kanji/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/nakhtbh/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/nakhum/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/naksidil/</loc><priority>0.5</priority></url>
@@ -9588,6 +9668,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/numan3/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/numanabushamir/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/numanaswad/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/numata_mitsukane/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/nun/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/nuradad/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/nuraddinmahmud/</loc><priority>0.5</priority></url>
@@ -10686,6 +10767,12 @@
   <url><loc>https://jejaksamawi.my/tokoh/tairah/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/tairen/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/taiwu/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/takayama_jujiro/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/takayama_justa/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/takayama_lucia/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/takayama_maria/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/takayama_ukon/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/takayama_zusho/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/takelot1/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/takelot2/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/takelot3/</loc><priority>0.5</priority></url>
@@ -10860,6 +10947,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/trg_zainal3/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/troilus/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/tros/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/tsumaki_norihiro/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/tubal/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/tubalkain/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/tubtiyamuta/</loc><priority>0.5</priority></url>
@@ -11277,6 +11365,8 @@
   <url><loc>https://jejaksamawi.my/tokoh/yalam/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/yalbay/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/yama/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/yamada_sohen10/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/yamada_torajiro/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/yamancandar/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/yamhadcity/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/yami/</loc><priority>0.5</priority></url>
@@ -11345,6 +11435,7 @@
   <url><loc>https://jejaksamawi.my/tokoh/yobab/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/yobabyoktan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/yohanan/</loc><priority>0.5</priority></url>
+  <url><loc>https://jejaksamawi.my/tokoh/yokoyama_yasuharu/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/yoksan/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/yongji/</loc><priority>0.5</priority></url>
   <url><loc>https://jejaksamawi.my/tokoh/yongle/</loc><priority>0.5</priority></url>
