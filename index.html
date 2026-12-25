@@ -2109,7 +2109,7 @@ const REGANCH={adam:'nabi',prasejarah:'pra',indusmature:'asias',manu:'asias',alu
  ismail:'arab',madyan:'arab',ishaq:'levant',eis:'levant',asfar:'yunani',rumbangsa:'yunani',prk_abduljalil:'nusa',
  sahleselassie:'afrika',kusy:'afrika',raamah:'arab',namrud:'meso',akkadcity:'meso',misraim:'mesir',baysar:'mesir',dardanus:'yunani',
  nimlota:'mesir',qut:'afrika',kanaanham:'levant',amori:'meso',hiwi:'meso',seir:'levant',yawan:'yunani',gomer:'eropah',
- kimad:'timur',turk:'asias',alanus:'eropah',rajasuran:'nusa',tunhabib:'nusa',p_husain:'nusa',sharifali:'nusa',aidrusaceh:'nusa',caralnc:'amerika',kerma:'afrika',minoan:'yunani'};
+ kimad:'timur',turk:'asias',og_dibyavku:'asias',alanus:'eropah',rajasuran:'nusa',tunhabib:'nusa',p_husain:'nusa',sharifali:'nusa',aidrusaceh:'nusa',caralnc:'amerika',kerma:'afrika',minoan:'yunani'};
 const NODEBYID=new Map(P.map(p=>[p.id,p]));
 const regOf=id=>{ let i=id,g=0; while(i&&NODEBYID.has(i)&&g++<400){ if(REGANCH[i]) return REGANCH[i]; const q=NODEBYID.get(i); i=q.parent||q.side; } return 'nabi'; };
 const normRef=r=>r.toLowerCase().replace(/^the /,'').replace(/[“”"'‘’«»]/g,'').replace(/\bentri /g,'').replace(/[\s.,;:]+/g,' ').trim();
